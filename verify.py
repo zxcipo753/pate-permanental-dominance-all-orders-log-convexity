@@ -6,6 +6,7 @@ are given in the paper. These finite computations do not prove them.
 """
 import argparse
 import json
+from dataclasses import dataclass
 from itertools import product
 from fractions import Fraction as F
 from math import comb, factorial
@@ -155,18 +156,19 @@ class Audit:
             "symbolic_identities": 64, "scalar_sign_certificates": 6,
             "rational_switch_points": 5850, "rank_one_intervals": 40,
             "pair_intervals": 30, "pair_integer_cross_checks": 12,
-            "weighted_pair_intervals": 30,
+            "weighted_pair_intervals": 30, "inverse_shift_indices": 9,
             "cycle_flux_equalities": 180, "cycle_moments": 160,
             "cycle_centers": 120, "cycle_sphere_witnesses": 20,
             "padded_pair_centers": 144, "polynomial_families": 7,
             "derivative_levels": 57, "small_switch_points": 1911,
             "small_endpoint_pairs": 49, "boundary_separations": 2,
             "falling_terms": 80, "resolvent_matrices": 42,
-            "complex_scalings": 1, "formal_ode_samples": 729,
+            "complex_scalings": 1, "complex_resolvent_matrices": 3,
+            "complex_euler_directions": 6, "formal_ode_samples": 729,
             "worked_enclosures": 2,
         }
         require(self.totals == expected, "incomplete positive test coverage")
-        require(len(self.mutations) == len(self.diagnostics) == len(self.labels) == 129,
+        require(len(self.mutations) == len(self.diagnostics) == len(self.labels) == 133,
                 "negative control coverage")
         require(set(self.mutations) ==
                 {"NC-%03d" % k for k in range(1, len(self.labels)+1)},
@@ -544,6 +546,34 @@ def pair_bounds(s, q, x=1, y=1):
     return lower, deficits, g0, error, upper
 
 
+def inverse_shift(audit):
+    """Check the rising-factorial ratio in the inverse moment numerator."""
+    s, j = variables("s j")
+    ratio = s*(s+j)**-1
+    step = (s+j)*(s+j+1)**-1
+    audit.identity("pair inverse moment shift", ratio*step, s*(s+j+1)**-1,
+                   ("use the forward shape instead of the inverse shift",
+                    ratio**-1*step))
+
+    def rising(x, n):
+        value = Expr(1)
+        for k in range(n):
+            value *= x+k
+        return value
+
+    # Start at r_0 = 1. Compare the iterated recurrence with the closed
+    # form, then check the latter against two independent finite products.
+    r = Expr(1)
+    for n in range(9):
+        if n:
+            r *= (s+n-1)*(s+n)**-1
+        closed = s*(s+n)**-1
+        equal(r, closed, "inverse shift recurrence at j=" + str(n))
+        equal(rising(1+s, n)*closed, rising(s, n),
+              "inverse shift products at j=" + str(n))
+        audit.count("inverse_shift_indices")
+
+
 def real_cases(audit):
     v, h, a, b, c, q = variables("v h a b c q")
     recurrence = q*(v+h)**2*(a+b*h+c*h*h)
@@ -553,10 +583,7 @@ def real_cases(audit):
     audit.identity("pair Taylor recurrence", recurrence, formula,
                    ("suppress the cross derivative", formula-4*q*v*b),
                    ("interpret the second coefficient as the derivative", formula*F(1,2)))
-    s0, j = variables("s j")
-    audit.identity("pair inverse moment shift", (s0+j)*s0*(s0+j)**-1, s0,
-                   ("use the forward shape instead of the inverse shift",
-                    (s0+j)**2*s0**-1))
+    inverse_shift(audit)
     powers = (F(1,20), F(1,3), F(3,4), F(1), F(5,4), F(2),
               F(7,2), F(11), F(73,4), F(36))
     for s in powers:
@@ -1033,6 +1060,73 @@ def shift(matrix, a):
             for i, row in enumerate(matrix)]
 
 
+def column_sum(N, i):
+    return sum(row[i] for row in N)
+
+
+def contraction(N, h):
+    return sum(column_sum(N, i)*x for i, x in enumerate(h))
+
+
+def euler_entry(H, N, h, i, j):
+    """Entry j of -H N E_ii h, for comparison with differentiation."""
+    return -sum(H[j][k]*N[k][i] for k in range(len(N)))*h[i]
+
+
+@dataclass(frozen=True)
+class Dual:
+    """u + v epsilon, with Gaussian rational coefficients and epsilon^2 = 0."""
+    value: tuple
+    tangent: tuple = (F(0), F(0))
+
+    def __add__(self, other):
+        other = dual(other)
+        return Dual(gadd(self.value, other.value),
+                    gadd(self.tangent, other.tangent))
+
+    __radd__ = __add__
+
+    def __neg__(self):
+        return Dual(gscale(-1, self.value), gscale(-1, self.tangent))
+
+    def __sub__(self, other):
+        return self + (-dual(other))
+
+    def __mul__(self, other):
+        other = dual(other)
+        return Dual(gmul(self.value, other.value),
+                    gadd(gmul(self.tangent, other.value),
+                         gmul(self.value, other.tangent)))
+
+    __rmul__ = __mul__
+
+    def reciprocal(self):
+        require(self.value != ZERO, "zero constant term in dual reciprocal")
+        inv = gscale(F(gnorm(self.value))**-1, gconj(self.value))
+        return Dual(inv, gscale(-1, gmul(gmul(inv, inv), self.tangent)))
+
+
+def dual(x):
+    return x if isinstance(x, Dual) else Dual((F(x), F(0)))
+
+
+def dual_inverse(matrix):
+    # The perturbed matrix need not be Hermitian. Use all four entries.
+    (p, q), (r, s) = matrix
+    scale = (p*s-q*r).reciprocal()
+    result = [[s*scale, -q*scale], [-r*scale, p*scale]]
+    unit = [list(map(dual, row)) for row in eye(2)]
+    require(product_matrix(matrix, result) == unit, "complex dual inverse product")
+    return result
+
+
+def from_block(matrix):
+    """Read the complex entries from the two left blocks of a real matrix."""
+    m = len(matrix)//2
+    return [[Dual((F(matrix[i][j]), F(matrix[i+m][j]))) for j in range(m)]
+            for i in range(m)]
+
+
 def complex_scaling(audit):
     # Realify a Hermitian matrix with off-diagonal entry (3+4i)/10.
     def block(re, im):
@@ -1058,21 +1152,78 @@ def complex_scaling(audit):
     require(N[0][3] != 0 and total(N) != total(wrong), "nonreal scaling fixture")
     audit.reject("complex scaling | interchange the two diagonal factors",
                  equal, total(N), total(wrong))
-    a = F(1,4)
-    H = inverse(shift(N, a))
-    h = [row[0]+row[1] for row in H]
-    d = [H[i][i] for i in range(2)]
-    require(all(p < (u+a)**-1 for p, u in zip(d, (5, 10))),
-            "complex strict harmonic Jensen")
-    require(sum(p*p for p in h[2:]) > 0, "nonreal resolvent action")
-    prod = product_matrix(H, N)
-    for i in range(2):
-        require(prod[i][i] == 1-a*d[i] and prod[i+2][i] == 0,
-                "complex Euler diagonal multiplier")
-    gap = sum((p-q)**2 for p, q in zip(h, d+[0,0]))
-    require(2*sum(p*q for p, q in zip(h,d)) ==
-            sum(p*p for p in h+d)-gap, "Hermitian polarization")
     audit.count("complex_scalings")
+    diagonal = from_block(Z)
+    return [diagonal[i][i] for i in range(2)], from_block(prec), N
+
+
+def complex_euler(audit, z, precision, block_N):
+    """Differentiate directly, using real block inverses for the base values."""
+    m = len(z)
+    N = from_block(block_N)
+    zbar = [Dual(gconj(x.value)) for x in z]
+    directions = []
+    for i in range(m):
+        # Perturb only the holomorphic coordinate. Evaluate the quadratic
+        # form as zbar^T (precision z), independently of the scaled matrix.
+        w = z.copy()
+        w[i] = Dual(z[i].value, z[i].value)
+        energy = sum(b*sum(p*x for p, x in zip(row, w))
+                     for b, row in zip(zbar, precision))
+        require(energy.tangent == column_sum(N, i).value,
+                "Euler derivative of quadratic form")
+        perturbed = [[zbar[j]*precision[j][k]*w[k] for k in range(m)]
+                     for j in range(m)]
+        require([[Dual(x.value) for x in row] for row in perturbed] == N,
+                "complex diagonal scaling versus block product")
+        dN = [[x.tangent for x in row] for row in perturbed]
+        require(dN == [[x.value if k == i else ZERO for k, x in enumerate(row)]
+                       for row in N], "Euler derivative N E_ii")
+        directions.append(perturbed)
+        if i == 0:
+            audit.reject("quadratic Euler derivative | use the row sum",
+                         require, energy.tangent == sum(N[i]).value)
+            left = [[x.value if j == i else ZERO for x in row]
+                    for j, row in enumerate(N)]
+            audit.reject("matrix Euler derivative | use E_ii N instead of N E_ii",
+                         require, dN == left)
+
+    for a in (F(1,4), F(1), F(7,2)):
+        H = from_block(inverse(shift(block_N, a)))
+        h = list(map(sum, H))
+        d = [H[i][i].value[0] for i in range(m)]
+        prod = product_matrix(H, N)
+        for i in range(m):
+            require(H[i][i] == dual(d[i]) and 0 < d[i] < (gnorm(z[i].value)+a)**-1,
+                    "complex strict harmonic Jensen")
+            require(prod[i][i] == dual(1-a*d[i]), "complex Euler diagonal multiplier")
+        require(any(x.value[1] for x in h), "nonreal resolvent action")
+        lhs = contraction(N, h)
+        rhs = dual(m)-a*sum(h)
+        require(lhs.value[1] == 0 and lhs == rhs,
+                "complex directional resolvent identity")
+        gap = sum(gnorm((x-p).value) for x, p in zip(h, d))
+        require(2*sum(p*x.value[0] for p, x in zip(d, h)) ==
+                sum(p*p for p in d)+sum(gnorm(x.value) for x in h)-gap,
+                "Hermitian polarization")
+        if a == F(1,4):
+            wrong = sum(sum(row)*x for row, x in zip(N, h))
+            audit.reject("directional resolvent | contract the row sums",
+                         require, wrong == rhs)
+        for i, perturbed in enumerate(directions):
+            resolvent = dual_inverse(shift(perturbed, a))
+            require([[Dual(x.value) for x in row] for row in resolvent] == H,
+                    "dual resolvent versus block inverse")
+            dh = [sum(row).tangent for row in resolvent]
+            require(dh == [euler_entry(H, N, h, i, j).value for j in range(m)],
+                    "full Euler derivative of h")
+            require(dh[i] == ((a*d[i]-1)*h[i]).value, "Euler derivative of h_i")
+            if i == 0 and a == F(1,4):
+                transposed = list(zip(*N))
+                audit.reject("Euler coordinate | transpose N in -(H N)_ii h_i",
+                             require, dh[i] == euler_entry(H, transposed, h, i, i).value)
+            audit.count("complex_euler_directions")
+        audit.count("complex_resolvent_matrices")
 
 
 def resolvent_cases(audit):
@@ -1093,14 +1244,14 @@ def resolvent_cases(audit):
             d = [H[i][i] for i in range(m)]
             require(all(0 < w < (x*x+a)**-1 for w, x in zip(d,z)),
                     "strict harmonic Jensen")
-            lhs = sum(h[i]*sum(row[i] for row in N) for i in range(m))
+            lhs = contraction(N, h)
             require(lhs == m-a*sum(h), "directional resolvent identity")
             dh = 2*sum(x*y for x,y in zip(d,h))
             require(dh == sum(x*x+y*y-(x-y)**2 for x,y in zip(d,h)),
                     "resolvent polarization")
             for i in range(m):
-                deriv = -sum(H[i][k]*N[k][i] for k in range(m))*h[i]
-                require(deriv == (a*d[i]-1)*h[i], "Euler derivative of h")
+                deriv = euler_entry(H, N, h, i, i)
+                require(deriv == (a*d[i]-1)*h[i], "real Euler simplification")
             if m == 2 and sign == 1 and a == 1:
                 audit.reject("harmonic Jensen | replace strictness by equality",
                              equal, d[0], (z[0]**2+a)**-1)
@@ -1111,7 +1262,7 @@ def resolvent_cases(audit):
                 audit.reject("Euler coordinate | drop the identity term",
                              equal, deriv, a*d[-1]*h[-1])
             audit.count("resolvent_matrices")
-    complex_scaling(audit)
+    fixture = complex_scaling(audit)
 
     # The data here are formal variables, not sampled expectations.
     for a,s,kp,k0p,diff,gap in product((F(1,4), F(1), F(3)), repeat=6):
@@ -1140,6 +1291,7 @@ def resolvent_cases(audit):
     # On 1/2 <= a <= 1 <= b <= 2, integrate in a over length 1/2.
     require(F(1,2)*F(1,2) == F(1,4) and 2*(2-F(1,2)) <= 4,
             "resolvent gap rectangle")
+    complex_euler(audit, *fixture)
 
 
 def main():

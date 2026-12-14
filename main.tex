@@ -65,9 +65,11 @@ the expected resolvent of a diagonally scaled precision matrix.
 Let \(M=(v_i^*v_j)_{i,j=1}^m\) be a complex Hermitian positive
 semidefinite matrix of order \(m\ge1\). Write
 \(P=\per(M)=\sum_{\sigma\in S_m}\prod_i M_{i,\sigma(i)}\) and let
-\(J_k\) denote the \(k\times k\) all-ones matrix. How does the permanent change when
-each vector is repeated \(k\) times? In 1984 Pate~\cite{Pate} proposed
-the inequality
+\(J_k\) denote the \(k\times k\) all-ones matrix. How does the
+permanent change when each vector is repeated \(k\) times? As
+recorded by F.~Zhang~\cite{FZhang}, Section~7, equation~(19),
+Pate~\cite{Pate} proved the case \(k=2\) in 1984 and proposed
+the general inequality
 \begin{equation}\label{eq:pate}
  \per(J_k\otimes M)\ \ge\ (k!)^m P^k,\qquad k=1,2,\ldots .
 \end{equation}
@@ -136,8 +138,8 @@ Marcus~\cite{Marcus63} gives \(P\ge\prod_i M_{ii}\). In particular the
 target in the upper half of \eqref{eq:sandwich} retains information
 lost by comparing the sphere maximum with the product of squared
 lengths. The broader tensor conjecture of Liang, So and
-Zhang~\cite{ZLS} asks, for positive semidefinite \(A,B\) of orders
-\(n,m\), whether
+Zhang~\cite{ZLS} (pp.~840--844) asks, for positive semidefinite
+\(A,B\) of orders \(n,m\), whether
 \begin{equation}\label{eq:LSZ}
  \per(A\otimes B)\ \ge\ \per(A)^m\per(B)^n .
 \end{equation}
@@ -152,9 +154,11 @@ rank-one factor with positive diagonal is diagonally congruent to
 settles this specialization. The case of two arbitrary positive
 semidefinite factors lies beyond its scope.
 
-As recorded by F.~Zhang~\cite{FZhang}, equation~(19),
-Pate proved the case \(k=2\), and the case \(m=2\) appears
-in~\cite{ZLS}. For rank-one \(M\) with positive diagonal this reduces to
+In \eqref{eq:pate}, Pate's proof~\cite{Pate} fixes the replication
+number \(k=2\) and allows any Gram matrix order \(m\). The case
+of order \(m=2\) with arbitrary \(k\) is recorded in~\cite{ZLS}
+(pp.~840--844). For rank-one \(M\) with positive diagonal,
+\eqref{eq:pate} reduces to
 \((mk)!\ge(k!)^m(m!)^k\), also a consequence of Brualdi's inequality.
 Chalmers~\cite{Chalmers} proved \eqref{eq:pate} in order three.
 Eriksson reports another order-three proof~\cite{ErikssonTwo}
@@ -1660,8 +1664,9 @@ It follows from \eqref{eq:matching} and \eqref{eq:traces} that
 \end{equation}
 For example, two coincident unit forms give \(p=z_1^2/\sqrt2\).
 The three trace squares are \(1,4,1\), and \eqref{eq:first}
-gives \(Q_2/P^2=3/2\). The middle matrix has rank one instead
-of the available two.
+gives \(Q_2/P^2=3/2\). In the minimal one-dimensional span,
+\(C_1\) is a \(1\times1\) matrix. Its rank is one, strictly below
+the combinatorial upper bound \(\binom{2}{1}=2\).
 
 In general equality forces equality at \(j=1\). All nonzero
 eigenvalues of \(C_1^*C_1\) must then equal one and their number
@@ -1692,14 +1697,15 @@ finite differences.
 The program represents a rational expression by two sparse
 polynomials over \(\mathbb Q\). It differentiates by the quotient
 rule and checks identities by comparing all coefficients after
-clearing denominators. For example, for an arbitrary value and
-first two derivatives of \(\beta\) at \(u\), it inserts
+clearing denominators. For example, given the value and first two
+derivatives of \(\beta\) at \(u\), it substitutes the Taylor polynomial
 \[
  \beta_0+(X\bar X-u)\beta_1+
             \tfrac12(X\bar X-u)^2\beta_2
 \]
-into the differential operator in \eqref{eq:weakop}, differentiates
-in independent variables \(X,\bar X\), then sets \(\bar X=u/X\).
+for \(\beta(X\bar X)\) in \(U_0=X\beta(X\bar X)\). It then applies
+the operator in \eqref{eq:weakop}, treating \(X,\bar X\) as
+independent variables, and sets \(\bar X=u/X\).
 The result must be
 \(X(\beta_0+(u-s-2-r)\beta_1-u\beta_2)\).
 Other coefficient checks cover the kernel equation, the comparison
@@ -1721,8 +1727,11 @@ denominators, integrations by parts and limiting operations.
 
 \subsection{Coincident factors}
 
-For \(m\) identical unit forms, the tilted squared radius has
-shape \(1+ms\), so
+For \(m\) identical unit forms, \(|X_1|^2\) under \(\mu_s\) has a
+gamma distribution of shape \(1+ms\). In a larger ambient space
+\(\C^d\), the tilt leaves the \(d-1\) orthogonal Gaussian coordinates
+unchanged, so the full squared radius has gamma shape \(d+ms\).
+The common coordinate alone gives
 \begin{equation}\label{eq:coincident}
  Q_s=\frac{\Gamma(1+ms)}{\Gamma(1+s)^m},\qquad
  L''(s)=m^2\psi'(1+ms)-m\ps,\qquad D(s)=m-1 .
@@ -1842,6 +1851,12 @@ one exponent lowered give
  s_i E_\alpha |X_i|^{-2}
        =\frac{\sum_{j\ge0} A_j(t)s_i/(s_i+j)}{(1-q)G(t)} .
 \end{equation}
+With \(s=s_i\), the factor \(s/(s+j)\) in \eqref{eq:shift} is the ratio
+\(r_j=(s)_j/(1+s)_j\). Starting from \(r_0=1\), the program checks
+the recurrence \(r_j=r_{j-1}(s+j-1)/(s+j)\) against the closed form
+and expands both products to verify \((1+s)_j r_j=(s)_j\)
+for \(0\le j\le8\).
+
 The Taylor coefficients of \(A_j(t+h)\) in \(h\) are nonnegative.
 Write \(a_{j,r}\) for the coefficient of \(h^r\), \(r=0,1,2\).
 For \(j>n\), the sum of these first three coefficients is
@@ -1969,15 +1984,42 @@ For \eqref{eq:ode} the program checks the symbolic subtraction,
 the integrating factor and \(729\) rational substitutions in the
 two unsubtracted equations. These substitutions test an algebraic
 identity with formal inputs. They do not approximate expectations.
-The pointwise tests use orders \(2,3,4,5,8,10,13\), unit diagonal,
-\(M_{ij}=\pm(-1)^{i+j}/m\) for \(i\ne j\) with a common sign,
-and shifts \(1/4,1,7/2\). Strict diagonal dominance gives positive
-definiteness. Exact inversion checks \eqref{eq:harmonic} with
-strict inequality, the resolvent identity, polarization and
-\eqref{eq:euler}. In a separate complex example the off-diagonal
-entry is \((3+4\ii)/10\) and \(z=(1+2\ii,3-\ii)^{\mathsf T}\).
-Real block matrices implement complex multiplication and detect
-interchanging the two diagonal factors in \eqref{eq:N}.
+
+The real symmetric tests use orders \(2,3,4,5,8,10,13\), unit
+diagonal and \(M_{ij}=\pm(-1)^{i+j}/m\) for \(i\ne j\) with a
+common sign. Strict diagonal dominance gives positive definiteness.
+At shifts \(a=1/4,1,7/2\) the \(42\) exact inversions check strict
+inequality in \eqref{eq:harmonic}, polarization, the simplification
+\(-(HN)_{ii}h_i=(ad_i-1)h_i\) in \eqref{eq:euler} and the
+directional resolvent identity
+\[
+ \sum_i(\one^*N)_i h_i=m-a\one^*h .
+\]
+
+To distinguish column sums from row sums, take the Hermitian
+matrix of order two with unit diagonal and \(M_{12}=(3+4\ii)/10\),
+and set \(z=(1+2\ii,3-\ii)^{\mathsf T}\). The first column and
+first row of \(N\) sum to \((38-34\ii)/15\) and \((38+34\ii)/15\),
+respectively. Working with dual numbers over \(\mathbb Q(\ii)\),
+the program replaces each \(z_i\) in turn by \(z_i(1+\varepsilon)\),
+holding \(\bar z\) fixed and taking \(\varepsilon^2=0\).
+It propagates the coefficient of \(\varepsilon\) through the
+quadratic form, the scaling \eqref{eq:N}, the two-by-two inverse
+and \(h=H\one\), checking
+\[
+ R_i(z^*M^{-1}z)=(\one^*N)_i,\quad R_iN=NE_{ii},\quad
+ R_i h=-HNE_{ii}h,\quad R_i h_i=(ad_i-1)h_i .
+\]
+At each of the three shifts, inversion of a real block matrix
+independently gives the constant term of \(H\). The program also
+checks strict inequality in \eqref{eq:harmonic}, the directional
+identity above, the reality of its left side and Hermitian polarization
+\[
+ 2\re(\mathbf d^*h)=\norm{\mathbf d}^2+\norm h^2-\norm{h-\mathbf d}^2 .
+\]
+Negative controls reject row sums in either occurrence, left
+multiplication by \(E_{ii}\), transposing \(N\) in \(HN\) and
+interchanging the diagonal factors in \eqref{eq:N}.
 
 For the matrices \eqref{eq:Cj} the program uses Gaussian integer
 coefficients and the unnormalized \(f\). In a row pairing the
@@ -2079,6 +2121,6 @@ F.~Zhang, J.~Liang and W.~So, Two conjectures on permanents,
 in J.~A. Dias da Silva, Report on Second Conference of the International
 Linear Algebra Society (Lisbon, 1992),
 \href{https://doi.org/10.1016/0024-3795(94)90513-4}{\emph{Linear Algebra Appl.}
-\textbf{197/198} (1994), 791--844}.
+\textbf{197/198} (1994), 791--844} (pp.~840--844).
 \end{thebibliography}
 \end{document}

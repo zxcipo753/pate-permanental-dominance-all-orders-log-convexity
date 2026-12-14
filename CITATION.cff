@@ -14,7 +14,7 @@ contact:
   - family-names: Peng
     given-names: Qian
     email: "qianpeng@student.unimelb.edu.au"
-version: "1.0.0"
+version: "1.1.0"
 date-released: "2026-12-14"
 license: MIT
 repository-code: "https://github.com/zxcipo753/pate-permanental-dominance-all-orders-log-convexity"
@@ -31,4 +31,4 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0008-3096-1669"
   year: 2026
   date-released: "2026-12-14"
-  version: "1.0.0"
+  version: "1.1.0"

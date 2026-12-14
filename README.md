@@ -30,39 +30,46 @@ python3 -O -I -B -W error verify.py --mode all
 
 Every mode runs the full calculation. The names are `quick`, `standard` (default), `full`, `neg_controls`, `selfcheck` and `all`. Each emits the same compact, sorted ASCII JSON object followed by one LF. A failed check raises `Rejected` even under `-O`.
 
-The following command reproduces the summary from the exact standard output, including the final LF in both the byte count and the digest.
+The following command reports the byte count and SHA-256 of standard output with and without the final LF.
 
 ```sh
 python3 -O -I -W error -B verify.py --mode all | python3 -I -B -c '
 import hashlib, json, sys
 raw = sys.stdin.buffer.read()
 report = json.loads(raw)
+payload = raw.removesuffix(b"\n")
 print("canonical_bytes=" + str(len(raw)))
 print("canonical_sha256=" + hashlib.sha256(raw).hexdigest())
+print("canonical_bytes_without_lf=" + str(len(payload)))
+print("canonical_sha256_without_lf=" + hashlib.sha256(payload).hexdigest())
 print("negative_controls=" + str(report["negative_controls"]))
 print(report["status"])'
 ```
 
 ```text
-canonical_bytes=14950
-canonical_sha256=cb946578b6eaaa44bfda47e4dacd810a22143eefd3a9f45d98021019df781e93
-negative_controls=129
+canonical_bytes=15274
+canonical_sha256=b3d54e60e364297556cb8a88c69d4272448568756e316a2fa69c613388c3cd3e
+canonical_bytes_without_lf=15273
+canonical_sha256_without_lf=807d3b4d72d582975b041511dd0511daeb0031d74a6a8bb4d08309a3714d741a
+negative_controls=133
 PASS
 ```
-
-The JSON object alone, excluding the LF, is 14,949 bytes with SHA-256 `fa5c5da2a7bcb5e4b03d3675f4d0952d8b43547a5a712e91a6d1c2b3050b8b45`.
 
 ## Scope of the exact calculations
 
 The proofs of Theorems 1–4 are purely analytic. Section 9 explains how `verify.py` checks the following finite calculations with integers and rational numbers.
 
-- 64 symbolic identities, including the gamma equation, residual energy, radial margin, pair-series transformation and resolvent subtraction, plus 5,850 rational branch evaluations.
-- 40 coincident-factor, 30 equal-pair and 30 unequal-ray enclosures, 12 integer cross-checks and two counterexamples to extending $D(s)/(12s^2)$ below one.
-- 42 real resolvent matrices of orders 2, 3, 4, 5, 8, 10 and 13, one complex scaling example and 729 formal differential-equation substitutions.
-- Two independent cycle expansions for orders 7, 8, 9, 10 and 12, with 180 coefficient comparisons, 120 midpoint tests and 20 sphere witnesses. Orthogonal extensions of pairs give 144 more midpoint tests.
+- 64 symbolic identities, including the gamma equation, residual energy, radial margin, pair-series transformation and resolvent subtraction. The weak operator acts on $U_0=X\beta(X\bar X)$ with the Taylor polynomial substituted for $\beta$. There are six scalar sign checks, 49 endpoint comparisons and 5,850 rational branch evaluations, including 1,911 below one.
+- For the inverse shift, the verifier starts with $r_0=1$ and iterates $r_j=r_{j-1}(s+j-1)/(s+j)$. At all nine indices $j=0,\ldots,8$ it compares with $s/(s+j)$ and expands the two rising factorials to check $(1+s)_j r_j=(s)_j$.
+- 40 coincident-factor, 30 equal-pair and 30 unequal-ray enclosures, 12 integer cross-checks, 80 falling-series terms, two worked enclosures and two counterexamples to extending $D(s)/(12s^2)$ below one.
+- 42 real symmetric resolvents of orders 2, 3, 4, 5, 8, 10 and 13 at shifts $a=1/4,1,7/2$. Exact inversion checks the strict harmonic Jensen bound, the directional contraction $\sum_i(\mathbf{1}^*N)_i h_i=m-a\mathbf{1}^*h$, polarization and the simplification $-(HN)_{ii}h_i=(ad_i-1)h_i$.
+- One Hermitian example with unit diagonal, $M_{12}=(3+4\mathrm{i})/10$ and $z=(1+2\mathrm{i},3-\mathrm{i})^{\mathsf T}$. At the same three shifts, the verifier checks strict harmonic Jensen, Hermitian polarization and the real value of the column contraction.
+- For each complex coordinate, the substitution $z_i\mapsto z_i(1+\varepsilon)$ holds $\bar z$ fixed and uses $\varepsilon^2=0$ over $\mathbb Q(\mathrm{i})$. The coefficients give $R_i(z^*M^{-1}z)=(\mathbf{1}^*N)_i$ and $R_iN=NE_{ii}$ entry by entry. In all six combinations of coordinate and shift, direct inversion in dual numbers checks $R_i h=-HNE_{ii}h$ and $R_i h_i=(ad_i-1)h_i$. A real block inverse independently checks the constant term of $H$.
+- 729 formal rational substitutions check the subtraction of the resolvent equations. They do not evaluate expectations.
+- Two independent cycle expansions for orders 7, 8, 9, 10 and 12, with 180 coefficient comparisons, 160 moments, 120 midpoint tests and 20 sphere witnesses. Orthogonal extensions of pairs give 144 more midpoint tests.
 - 57 derivative levels in seven Gaussian-integer polynomial families, compared with direct multiplication and Ryser permanents.
 
-The JSON includes a distinct diagnostic for each prescribed negative control, from `NC-001` through `NC-129`. These checks cover the indicated identities and examples. The domain, integration and limit arguments are proved in the manuscript.
+The JSON includes 133 distinct diagnostics, from `NC-001` through `NC-133`. The complex example rejects swapping the diagonal factors (`NC-125`), using a row sum in the quadratic derivative (`NC-130`), using $E_{ii}N$ (`NC-131`), contracting the row sums (`NC-132`) and substituting $N^{\mathsf T}$ in $-(HN)_{ii}h_i$ (`NC-133`). The domain, integration and limit arguments are proved in the manuscript.
 
 ## Author Contributions and Use of AI
 
