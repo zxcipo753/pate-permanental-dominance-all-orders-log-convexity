@@ -1,0 +1,33 @@
+{
+  "title": "Log-Convexity of Normalized Complex Gaussian Moments and Resolution of the Pate and Yuan–Parrilo Permanental Conjectures",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-14",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
+    }
+  ],
+  "description": "<p>Let M = (v<sub>i</sub><sup>*</sup>v<sub>j</sub>)<sub>i,j=1</sub><sup>m</sup> be a complex Hermitian positive semidefinite Gram matrix of arbitrary order m ≥ 1 and arbitrary rank d ≥ 1, with f(z) = ∏<sub>i=1</sub><sup>m</sup> v<sub>i</sub><sup>*</sup>z and normalized complex Gaussian moments Q<sub>s</sub> = E|f(Z)|<sup>2s</sup> / Γ(1+s)<sup>m</sup> for s &gt; 0 and Q<sub>0</sub> = 1. When all v<sub>i</sub> ≠ 0, we prove that L(s) = log Q<sub>s</sub> is convex on [0, ∞), smooth on (0, ∞), and strictly convex with L″(s) &gt; 0 for every s &gt; 0 if and only if M is nondiagonal. With normalized linear forms X<sub>i</sub> = v<sub>i</sub><sup>*</sup>Z/‖v<sub>i</sub>‖ and tilted expectations E<sub>s</sub> under the weight proportional to |f|<sup>2s</sup>, each inverse-moment deficit D<sub>i</sub>(s) = 1 − s E<sub>s</sub>|X<sub>i</sub>|<sup>−2</sup> is nonnegative for all s &gt; 0 (strictly positive if and only if v<sub>i</sub> is nonorthogonal to some other v<sub>j</sub>), and we establish the explicit quantitative curvature lower bounds L″(s) ≥ (12s<sup>2</sup>)<sup>−1</sup> ∑<sub>i=1</sub><sup>m</sup> D<sub>i</sub>(s) for all real s ≥ 1 and L″(s) ≥ C(s) ∑<sub>i=1</sub><sup>m</sup> D<sub>i</sub>(s) for all s ∈ (0, 1), where C(s) &gt; 0 satisfies lim<sub>s↓0</sub> C(s) = 1/24. The proof constructs a complex-gradient variance test with a linear Riesz solution operator, isolates the single-factor gamma solution, retains the full derivative energy of the residual via a radial multiplier, and relies only on scalar gamma identities and circular-mean monotonicity of holomorphic products without phase assumptions.</p><p>As immediate consequences, for every complex Hermitian positive semidefinite matrix M of arbitrary order m ≥ 1 and arbitrary rank d ≥ 1 (allowing zero diagonal entries, linear dependence, and repeated rows), the normalized Kronecker moments Q<sub>k</sub> = per(J<sub>k</sub> ⊗ M)/(k!)<sup>m</sup> satisfy integer log-convexity Q<sub>k−1</sub>Q<sub>k+1</sub> ≥ Q<sub>k</sub><sup>2</sup> for all k ≥ 1, continuous supermultiplicativity Q<sub>x+y</sub> ≥ Q<sub>x</sub>Q<sub>y</sub> for all x, y ≥ 0, successive monotonicity Q<sub>s+1</sub> ≥ per(M)Q<sub>s</sub> for all s ≥ 0, and real power dominance Q<sub>t</sub> ≥ per(M)<sup>t</sup> for all t ≥ 1. This completely resolves Pate’s 1984 permanental dominance conjecture per(J<sub>k</sub> ⊗ M) ≥ (k!)<sup>m</sup>(per M)<sup>k</sup> for all m, d, k ≥ 1 and, via the root limit Q<sub>k</sub><sup>1/k</sup> → R(M) = max<sub>‖z‖<sup>2</sup>=m</sub> |f(z)|<sup>2</sup>, resolves the Yuan–Parrilo sphere dominance conjecture per(M) ≤ R(M), completing the sandwich (m!/m<sup>m</sup>)R(M) ≤ per(M) ≤ R(M) together with the exact diagonal equality characterization when M has positive diagonal.</p><p>We further extend the log-convexity and quantitative curvature bounds to arbitrary fixed positive rays of unequal exponents, and present an independent first-order proof of the slope inequality L′(s) ≤ log R(M) and sphere dominance for all positive-diagonal Hermitian positive semidefinite matrices via Hadamard three-lines interpolation and a tilted matrix-resolvent differential inequality with an explicit strict gap off the diagonal.</p>",
+  "language": "eng",
+  "license": "MIT",
+  "access_right": "open",
+  "keywords": [
+    "permanent",
+    "positive semidefinite matrices",
+    "Pate conjecture",
+    "Yuan–Parrilo conjecture",
+    "Kronecker product",
+    "complex Gaussian moments",
+    "log-convexity",
+    "symmetric tensors"
+  ]
+}
