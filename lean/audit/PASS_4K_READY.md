@@ -55,4 +55,3 @@ Plus 28/28 component theorems (including `monomial_pairing`, `gaussian_matching`
 
 ## Handoff Note
 
-Ready for the parent's mandatory Post-4K `Astra max` Spec-Gate Fidelity Audit and `+0.1.0` (`v1.2.0`) release workflow. No GitHub push or Zenodo upload was performed.
