@@ -1,8 +1,10 @@
 # Log-Convexity of Normalized Complex Gaussian Moments and Resolution of the Pate and Yuan–Parrilo Permanental Conjectures
 
+[![Lean 4 Quadruple-Kernel Verified](https://img.shields.io/badge/Lean%204-4%2F4%20Kernels%20%2B%20nanoda__bin-brightgreen)](lean/audit/PASS_4K_READY.md)
+
 [Qian Peng](https://orcid.org/0009-0009-2486-2485) and [Peiwei Wu](https://orcid.org/0009-0008-3096-1669)  
 Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)  
-December 14, 2026
+Version 1.2.0 · December 17, 2026 · [Zenodo concept DOI 10.5281/zenodo.25179035](https://doi.org/10.5281/zenodo.25179035) · [Lean 4 formalization](lean/)
 
 ## Results
 
@@ -71,9 +73,21 @@ The proofs of Theorems 1–4 are purely analytic. Section 9 explains how `verify
 
 The JSON includes 133 distinct diagnostics, from `NC-001` through `NC-133`. The complex example rejects swapping the diagonal factors (`NC-125`), using a row sum in the quadratic derivative (`NC-130`), using $E_{ii}N$ (`NC-131`), contracting the row sums (`NC-132`) and substituting $N^{\mathsf T}$ in $-(HN)_{ii}h_i$ (`NC-133`). The domain, integration and limit arguments are proved in the manuscript.
 
+## Formal verification in Lean 4
+
+The companion [`lean/`](lean/) directory contains a complete end-to-end Lean 4 formalization (`leanprover/lean4:v4.35.0`, Mathlib `56a00585`) across **210 `.lean` files (23,626 lines)** covering all **7 unrestricted headline theorems** (Theorems 1–4 plus all equality/strictness characterizations), **28 component theorems**, and **35 immutable native Mathlib `rfl` Spec-Gates** (`PateAllOrders.Audit.verified_bundle`), with `0 sorry`, `0 admit`, `0 custom axioms`, `0 native_decide`, and `0 warnings`, with all **1,460 declarations** depending solely on `[propext, Classical.choice, Quot.sound]`.
+
+All **75,480 exported declarations** pass four independent kernels (`lean/audit/PASS_4K_READY.md`):
+- `lake --wfail build PateAllOrders` — PASS (`0` warnings)
+- `leanchecker --from-export` — PASS
+- `leanchecker-paranoid --from-export` — PASS
+- Independent Rust kernel `nanoda_bin` — PASS (`75,480` declarations, `0` errors; raw NDJSON SHA-256 `ef968c3bc44bc5e128d784e32d88a711745c6d3e4fa849c6be6a59e203a0d206`)
+
+The compressed proof export archive (`pate_all_orders_export.ndjson.gz`, 98,265,828 bytes, SHA-256 `4147f11e70a80c6a219133b87b9d93744cffd6e313abcce45dd513106e8cc742`) is attached as a GitHub Release `v1.2.0` asset.
+
 ## Author Contributions and Use of AI
 
-Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
 
 ## License
 
