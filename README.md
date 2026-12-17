@@ -1,10 +1,10 @@
-# Log-Convexity of Normalized Complex Gaussian Moments and Resolution of the Pate and Yuan–Parrilo Permanental Conjectures
+# Log-Convexity of Normalized Complex Gaussian Moments and the Permanent Conjectures of Pate and Yuan–Parrilo
 
 [![Lean 4 Quadruple-Kernel Verified](https://img.shields.io/badge/Lean%204-4%2F4%20Kernels%20%2B%20nanoda__bin-brightgreen)](lean/audit/PASS_4K_READY.md)
 
 [Qian Peng](https://orcid.org/0009-0009-2486-2485) and [Peiwei Wu](https://orcid.org/0009-0008-3096-1669)  
 Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)  
-Version 1.2.0 · December 17, 2026 · [Zenodo concept DOI 10.5281/zenodo.25179035](https://doi.org/10.5281/zenodo.25179035) · [Lean 4 formalization](lean/)
+Version 2.0.0 · December 18, 2026 · [Zenodo concept DOI 10.5281/zenodo.25179035](https://doi.org/10.5281/zenodo.25179035) · [Lean 4 formalization](lean/)
 
 ## Results
 
@@ -15,10 +15,11 @@ Q_s=\frac{\mathbb E|f(Z)|^{2s}}{\Gamma(1+s)^m},\qquad Q_0=1,\qquad
 P=\operatorname{per}(M),\qquad R(M)=\max_{\|z\|^2=m}|f(z)|^2.
 $$
 
-1. **Real log-convexity.** For nonzero forms, $L=\log Q$ is convex on $[0,\infty)$, with $L''(s)>0$ for all $s>0$ exactly when $M$ is nondiagonal. Theorem 1 bounds curvature by a sum of tilted inverse-moment deficits. Its coefficient is $1/(12s^2)$ for $s\ge1$ and $C(s)$ for $0<s<1$, with $C(s)\to1/24$ at zero.
+1. **Real log-convexity.** For nonzero forms, $L=\log Q$ is convex on $[0,\infty)$, with $L''(s)>0$ for all $s>0$ exactly when $M$ is nondiagonal. Theorem 1 bounds curvature by a sum of tilted inverse-moment deficits. Its unified coefficient is $\kappa(s)=1/(4(1+s+s^2))$ for all $s>0$ (with $\kappa(s)\to 1/4$ as $s\downarrow 0$ and $s^2\kappa(s)\to 1/4$ as $s\to\infty$).
 2. **Permanents and the sphere.** In every order and rank, $Q_{x+y}\ge Q_xQ_y$ for $x,y\ge0$ and $Q_k=\operatorname{per}(J_k\otimes M)/(k!)^m\ge P^k$ for integers $k\ge1$. This proves Pate's all-ones tensor inequality. The upper bound $P\le R(M)$ completes the Yuan–Parrilo sandwich, whose lower bound was known. Theorem 2 gives equality cases, including zero rows. The general Liang–So–Zhang conjecture for two arbitrary factors is outside the result.
 3. **Fixed positive rays.** Theorem 3 gives log-convexity with exponents $s_i=t\alpha_i$ for fixed $\alpha_i>0$ and separate factors $\Gamma(1+s_i)$. Each coordinate uses the curvature bound for its own exponent.
-4. **Slope and strictness.** Theorem 4 proves $L'(s)\le\log R(M)$ independently by matrix resolvents. Its quantitative gap is positive for every nondiagonal $M$ with positive diagonal, including singular matrices.
+4. **Slope and strictness.** Theorem 4 proves $L'(s)\le\log R(M)$ independently by matrix resolvents with the strengthened full-triangle gap factor $b/(2s+2b+1)$, positive for every nondiagonal $M$ with positive diagonal.
+5. **Negative exponents, reciprocity, and endpoint decay.** Theorem 5 and Section 8 extend normalized log-convexity to the entire open integrability interval of negative exponents, establish full-rank reciprocity $Q_s(M)=Q_{-1-s}(M^{-1})/\det M$ and entire extension of $Q_s(M)$, add positive real-weight sphere bounds (Corollary 6.1), and prove unconditional power-law endpoint decay ruling out boundary atoms (Corollaries 8.2–8.3). Note: the core Theorems 1–4 and all original bounds are 100% Lean 4 quadruple-kernel verified in `lean/`; the newly added strengthened constants, Corollary 6.1, Theorem 5, and Section 8 are currently proved analytically in the manuscript (Appendix B.7 records the exact formalization boundary).
 
 ## Build and verification
 

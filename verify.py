@@ -153,7 +153,7 @@ class Audit:
 
     def finish(self):
         expected = {
-            "symbolic_identities": 64, "scalar_sign_certificates": 6,
+            "symbolic_identities": 69, "scalar_sign_certificates": 6,
             "rational_switch_points": 5850, "rank_one_intervals": 40,
             "pair_intervals": 30, "pair_integer_cross_checks": 12,
             "weighted_pair_intervals": 30, "inverse_shift_indices": 9,
@@ -168,7 +168,7 @@ class Audit:
             "worked_enclosures": 2,
         }
         require(self.totals == expected, "incomplete positive test coverage")
-        require(len(self.mutations) == len(self.diagnostics) == len(self.labels) == 133,
+        require(len(self.mutations) == len(self.diagnostics) == len(self.labels) == 138,
                 "negative control coverage")
         require(set(self.mutations) ==
                 {"NC-%03d" % k for k in range(1, len(self.labels)+1)},
@@ -482,17 +482,27 @@ def switch(audit):
                 margin = mass*radius*((f+2)*(4+4*radius*(f+3)**-1))**-1
                 require(correction+margin > 0, "small exponent radial margin")
                 if f < 1:
-                    require(correction+margin >= f*f*coefficient(f),
-                            "quantitative radial margin below one")
+                    require(correction+margin >= f*f*formal_coefficient(f),
+                            "formal radial margin below one")
+                    retained = F(7,12)*mass**2+(1-2*mass)*margin
+                    require(correction+retained > f*f*coefficient(f),
+                            "uniform radial margin below one")
                     audit.count("small_switch_points")
             if f >= 1:
-                require(correction+mass*F(1,2)-F(1,8) >= F(1,12),
+                require(correction+mass*F(1,2)-F(1,8) >= f*f*coefficient(f) >= F(1,12),
                         "large exponent radial margin")
             audit.count("rational_switch_points")
 
 
-def coefficient(s):
-    """Coefficient of one inverse-moment deficit in the curvature bound."""
+def coefficient(exponent):
+    """Uniform coefficient in the positive-ray curvature estimate."""
+    exponent = F(exponent)
+    require(exponent > 0, "positive exponent required")
+    return (4*(1+exponent+exponent**2))**-1
+
+
+def formal_coefficient(s):
+    """The weaker piecewise coefficient in the Lean specifications."""
     s = F(s)
     require(s > 0, "positive exponent required")
     if s >= 1:
@@ -623,7 +633,7 @@ def real_cases(audit):
                 require(lower > price, "unequal exponents on a fixed ray")
                 if (s,q,x,y) == (F(7,8), F(4,9), F(1,3), F(2)):
                     require(F(248,1000) < lower <= upper < F(249,1000)
-                            and 0 < price < F(12,1000), "mixed ray enclosure")
+                            and 0 < price < F(28,1000), "mixed ray enclosure")
                     audit.count("worked_enclosures")
                 audit.count("weighted_pair_intervals")
 
@@ -938,7 +948,7 @@ def small_exponents(audit):
     # value is 1/40, whereas the first branch vanishes.
     require(F(3,12*2*5) == F(1,40) and F(1,12*2) == F(1,24),
             "limits at the origin")
-    require(coefficient(F(1,1000)) == F(1000,12*2001),
+    require(formal_coefficient(F(1,1000)) == F(1000,12*2001),
             "small branch at one thousandth")
     k = Expr("C")
     check("ray coefficient conversion", x*t**-1*(t*x)*k, x**2*k,
@@ -951,10 +961,35 @@ def small_exponents(audit):
         right = (p+3)*(4*(p*p+5*p+5))**-1-(3+p-p*p)*(12*(p+2))**-1
         end = p*(12*cut)**-1
         require(right > 0 and end > 0, "positive endpoint margins")
-        require(p*p*coefficient(p) == mass*min(right, end), "endpoint minimum")
+        require(p*p*formal_coefficient(p) == mass*min(right, end), "endpoint minimum")
         audit.count("small_endpoint_pairs")
     audit.reject("small exponent | use the large coefficient at the origin",
-                 equal, coefficient(F(1,100)), F(10000,12))
+                 equal, formal_coefficient(F(1,100)), F(10000,12))
+
+
+def uniform_margin(audit):
+    exponent, mass, root = variables("s rho x")
+    half = F(1,2)
+    budget = mass**2*(1-root)*(1-root**2)+half*mass*root**2
+    split = mass**2*(1-root+root**3)+(half-mass)*mass*root**2
+    audit.identity("radial compensation", budget, split,
+                   ("omit the cubic term", split-mass**2*root**3))
+    ratio = exponent*(1+exponent)**-1
+    switch_radius = (2+exponent)*(1+exponent)**-1
+    shape = exponent**2+5*exponent+5
+    endpoint = (ratio*F(1,4)+(half-ratio)*(exponent+3)*(2*shape)**-1
+                -(1+(1-exponent)*switch_radius**-1)*F(1,12))
+    numerator = exponent**5+8*exponent**4+19*exponent**3+10*exponent**2-8*exponent+3
+    audit.identity("uniform switch", endpoint*12*(exponent+1)*(exponent+2)*shape,
+                   numerator, ("reverse the linear sign", numerator+16*exponent))
+    audit.identity("small coefficient", 4*(1+exponent+exponent**2)-3*(1+exponent)**2,
+                   (1-exponent)**2, ("move the double zero", (1+exponent)**2))
+    audit.identity("large coefficient", (10*mass-3)*(1-mass+mass**2)-6*mass**2,
+                   (2*mass-1)*(5*mass**2-7*mass+3),
+                   ("shift the endpoint", (mass-1)*(5*mass**2-7*mass+3)))
+    audit.identity("uniform change of variables", ratio**2*(1-ratio+ratio**2)**-1,
+                   exponent**2*(1+exponent+exponent**2)**-1,
+                   ("omit the linear term", exponent**2*(1+exponent**2)**-1))
 
 
 def euler_transform(audit):
@@ -1305,7 +1340,7 @@ def main():
                   real_cases, cycle_cases, padded_pairs, polynomial_cases):
         check(audit)
     require(len(audit.mutations) == 102, "control count for the first eight groups")
-    for check in (small_exponents, boundary_cases, resolvent_cases):
+    for check in (small_exponents, boundary_cases, resolvent_cases, uniform_margin):
         check(audit)
     print(json.dumps(audit.finish(), ensure_ascii=True, sort_keys=True,
                      separators=(",", ":")))
