@@ -1,0 +1,2439 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[textwidth=6.50in,textheight=9.07in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,fancyhdr}
+\usepackage[unicode,colorlinks,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+\hypersetup{pdftitle={Log-Convexity of Normalized Complex Gaussian Moments and the Permanent Conjectures of Pate and Yuan--Parrilo},pdfauthor={Qian Peng and Peiwei Wu}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize Peng and Wu}
+\fancyhead[R]{\footnotesize Normalized complex Gaussian moments and permanents}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\per}{per}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\V}{\mathcal V}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ps}{\psi'(1+s)}
+\title{Log-Convexity of Normalized Complex Gaussian Moments and the Permanent Conjectures of Pate and Yuan--Parrilo}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
+\date{December 18, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(f\) be a product of \(m\) nonzero complex linear forms and let
+\(Z\) be a standard complex Gaussian vector. We prove that
+\(\E|f(Z)|^{2s}/\Gamma(1+s)^m\) is log-convex throughout its real
+interval of integrability. Its logarithm has positive second derivative
+unless the forms are pairwise orthogonal. At integer exponents this
+proves Pate's conjecture on permanents of Kronecker products with an
+all-ones matrix. Taking roots gives the upper bound conjectured by
+Yuan and Parrilo for positive semidefinite permanents in terms of a
+maximum on the complex sphere. We also give a direct resolvent proof
+of the upper bound. For positive exponents a complex gradient test
+and a one-dimensional gamma equation give a quantitative curvature
+bound along every positive ray, with a separate inverse-moment term
+for each form. For negative exponents we use conditional variances
+in a determinant integral. At full rank the normalized moment extends
+to an entire function that is positive and log-convex on the real line.
+\end{abstract}
+
+\section{Introduction and main results}\label{sec:intro}
+
+Let \(M=(v_i^*v_j)_{i,j=1}^m\) be a complex Hermitian positive
+semidefinite matrix of order \(m\ge1\). Write
+\(P=\per(M)=\sum_{\sigma\in S_m}\prod_i M_{i,\sigma(i)}\) and let
+\(J_k\) denote the \(k\times k\) all-ones matrix. How does the
+permanent change when each vector is repeated \(k\) times? As
+recorded by F.~Zhang~\cite{FZhang}, Section~7, equation~(19),
+Pate~\cite{Pate} proved the case \(k=2\) in 1984 and proposed
+the general inequality
+\begin{equation}\label{eq:pate}
+ \per(J_k\otimes M)\ \ge\ (k!)^m P^k,\qquad k=1,2,\ldots .
+\end{equation}
+The factor \((k!)^m\) is exact for orthogonal vectors. Within each
+of the \(m\) groups of copies one can match the rows to the columns
+in \(k!\) ways. For general Gram matrices the remaining permutations
+can have either sign in their real parts. Even with unit vectors, a
+cycle of length three can contribute negatively.
+
+There is a natural continuous parameter in this question. Take the
+span of the vectors to be \(\C^d\), where \(d=\rank M\), and put
+\begin{equation}\label{eq:setup}
+ f(z)=\prod_{i=1}^m v_i^*z,\qquad
+ Q_s=\frac{\E |f(Z)|^{2s}}{\Gamma(1+s)^m}\quad(s>0),\qquad Q_0=1.
+\end{equation}
+Here \(Z\) has density \(\pi^{-d}\exp(-\norm{z}^2)\) with respect to
+real volume. Projection of a standard Gaussian onto a complex subspace
+is standard there, so the same formulas apply in any larger ambient
+space. We take the zero matrix to be represented by zero vectors in
+\(\C\). At integers \(Q_k\) is precisely the left side of
+\eqref{eq:pate} divided by \((k!)^m\), and \(Q_1=P\).
+
+For nonzero forms put \(L(s)=\log Q_s\). The difficulty with using
+H\"older's inequality in \eqref{eq:setup} is the denominator. Writing
+\(\psi=(\log\Gamma)'\) and \(E_s\) for expectation under the probability
+measure
+\[
+ \dd\mu_s(z)=\frac{|f(z)|^{2s}}{\E|f(Z)|^{2s}}\,
+             \pi^{-d}e^{-\norm{z}^2}\dd z ,
+\]
+we have
+\begin{equation}\label{eq:curv}
+ L''(s)=\Var_{\mu_s}(\log|f|^2)-m\ps .
+\end{equation}
+Two logarithmic derivatives of the gamma integral identify \(\ps\)
+as the variance of the logarithm of a gamma variable of shape
+\(1+s\). Thus the required lower bound is the full variance of a
+sum of \(m\) independent such logarithms. We recover it one
+factor at a time, with a positive remainder for each factor that
+interacts with another.
+
+\subsection{The two permanent problems}
+
+The corresponding maximum on the sphere is
+\begin{equation}\label{eq:R}
+ R(M)=\max_{\norm{z}^2=m}\prod_{i=1}^m|v_i^*z|^2 .
+\end{equation}
+The Gram matrix determines the family up to an isometry of its span.
+Projection onto that span preserves every form, and rescaling a
+nonzero projection to the original radius can only increase the
+product. Thus \(R(M)\) is intrinsic. Yuan and Parrilo~\cite{YP}
+related the optimization problem \eqref{eq:R} to the approximation
+of positive semidefinite permanents. Their Conjecture~5.1 reads
+\begin{equation}\label{eq:sandwich}
+ \frac{m!}{m^m}R(M)\ \le\ P\ \le\ R(M).
+\end{equation}
+The lower bound follows from their Lemma~4.3. The part we prove
+is the upper bound. Their Conjecture~5.2 is Pate's
+inequality \eqref{eq:pate}, with the tensor factors interchanged.
+We use the numbering of the preprint in~\cite{YP}. They showed
+that Pate's inequality implies the upper bound by taking
+\(k\)-th roots. We give the limit argument in Section~\ref{sec:consequences}
+and a direct proof of the upper bound in Section~\ref{sec:resolvent}.
+
+For context, the permanent analogue of Hadamard's inequality due to
+Marcus~\cite{Marcus63} gives \(P\ge\prod_i M_{ii}\). In particular the
+target in the upper half of \eqref{eq:sandwich} retains information
+lost by comparing the sphere maximum with the product of squared
+lengths. The broader tensor conjecture of Liang, So and
+Zhang~\cite{ZLS} (pp.~840--844) asks, for positive semidefinite
+\(A,B\) of orders \(n,m\), whether
+\begin{equation}\label{eq:LSZ}
+ \per(A\otimes B)\ \ge\ \per(A)^m\per(B)^n .
+\end{equation}
+Marcus~\cite{Marcus66} and Ando~\cite{Ando} obtained bounds with
+factors \((n!)^{-m}(m!)^{-n}\) and
+\(\max\{(n!)^{-m},(m!)^{-n}\}\), respectively, multiplying the
+right side. Brualdi~\cite[Theorem~3.1]{Brualdi} proved \eqref{eq:LSZ} for
+entrywise nonnegative matrices. Taking \(A=J_k\) gives
+\eqref{eq:pate} in that case. More generally, a positive semidefinite
+rank-one factor with positive diagonal is diagonally congruent to
+\(J_k\), and the scaling cancels in \eqref{eq:LSZ}. Our result
+settles this specialization. For comparison, Eriksson reports
+\eqref{eq:LSZ} for orders \(2,m\) and \(3,3\)~\cite{ErikssonTwo,ErikssonThree},
+and Wu and Peng~\cite[Theorem~4]{WuPeng} treat two factors of ranks
+at most two. We do not prove \eqref{eq:LSZ} for arbitrary factors.
+
+In \eqref{eq:pate}, Pate's proof~\cite{Pate} fixes the replication
+number \(k=2\) and allows any Gram matrix order \(m\). The case
+of order \(m=2\) with arbitrary \(k\) is recorded in~\cite{ZLS}
+(pp.~840--844). For rank-one \(M\) with positive diagonal,
+\eqref{eq:pate} reduces to
+\((mk)!\ge(k!)^m(m!)^k\), also a consequence of Brualdi's inequality.
+Chalmers~\cite{Chalmers} proved \eqref{eq:pate} in order three.
+Eriksson reports another order-three proof~\cite[Theorem~1.1]{ErikssonTwo}
+and a Stieltjes moment representation in that order~\cite[Theorem~1.1]{ErikssonMoments}.
+A separate order-four argument appears in~\cite{FourForms}.
+A Stieltjes representation for the integer sequence gives all
+adjacent midpoint inequalities by Cauchy--Schwarz. In the range
+\(2d\le m+1\), Eriksson~\cite[Theorem~1.7]{ErikssonPolar} obtains such a
+representation from the radial factor alone.
+
+Wu and Peng~\cite{WuPeng}, Theorems~2 and~3, proved the successive
+inequality \(Q_{k+1}\ge P Q_k\) and the sphere bound through rank
+seven, and \(L''(s)\ge0\) for \(s\ge18m\) in arbitrary rank. They
+also obtained real log-convexity for \(2d\le m+1\). Their proof
+already uses the complex gradient test for variance and the
+individual inverse moments; see (V1)--(V4) and (V11) there. The
+test field used for (V1) involves second inverse moments, which
+need not be finite for \(s\le1\). We instead solve the test problem
+for each independent factor exactly and estimate the change caused
+by all the other factors together.
+Eriksson~\cite{ErikssonMoments}, Theorem~1.4, expresses the continuous
+problem for positive definite matrices as a comparison of variances
+in polar coordinates. Our result gives the minimum asked for in
+Open Problem~3 there, by working instead on the Gaussian space of
+the original factors. We do not assume or prove a general Stieltjes
+representation.
+
+The Gaussian correlation inequality of Barthe and Cordero-Erausquin
+\cite{BCE} gives, for positive diagonal, \(Q_s\ge (\prod_i M_{ii})^s\)
+for \(s\ge0\). This compares the logarithm with its tangent at zero.
+For Pate's inequality we need the secant through zero and one;
+for log-convexity we must control the variance at every tilt.
+The comparison with independent factors has to survive the change
+of measure, including near intersections of their zero sets.
+
+\subsection{Curvature}
+
+For nonzero \(v_i\), set
+\begin{equation}\label{eq:deficits}
+ X_i=\frac{v_i^* Z}{\norm{v_i}},\qquad
+ D_i(s)=1-sE_s|X_i|^{-2},\qquad D(s)=\sum_{i=1}^m D_i(s).
+\end{equation}
+For an isolated orthogonal direction, \(|X_i|^2\) has the gamma
+law of shape \(1+s\) under \(\mu_s\), so \(D_i(s)=0\). In general
+these deficits measure the change of a single inverse moment under
+the influence of the other factors. Define
+\begin{equation}\label{eq:coefficient}
+ \kappa(s)=\frac{1}{4(1+s+s^2)} .
+\end{equation}
+
+\begin{theorem}[Real log-convexity and quantitative curvature]\label{th:curv}
+Let \(m,d\ge1\) and \(v_1,\ldots,v_m\in\C^d\) be nonzero.
+For every \(s>0\), each \(D_i(s)\) is nonnegative and is positive
+exactly when \(v_i^*v_j\ne0\) for some \(j\ne i\).
+The function \(L\) is continuous and convex on \([0,\infty)\)
+and smooth on \((0,\infty)\). More precisely,
+\begin{equation}\label{eq:high}
+ L''(s)\ge\kappa(s)D(s)\ge0\qquad(s>0).
+\end{equation}
+If \(M\) is nondiagonal, both inequalities are strict, so \(L''(s)>0\)
+for every \(s>0\). If \(M\) is diagonal, \(L\) is affine.
+\end{theorem}
+
+\begin{remark}[The scale at the origin]
+For two coincident unit vectors in \(\C\), the tilted squared radius
+has shape \(1+2s\). Thus \(D(s)=1\) and
+\[
+ L''(s)=4\psi'(1+2s)-2\psi'(1+s)\ \longrightarrow\ \pi^2/3.
+\]
+Since \(\psi'(x)<2\) for \(x>1\) by the series in
+Appendix~\ref{sec:exact}, at \(s=1/10\) we get \(L''(s)<8<25/3=D(s)/(12s^2)\).
+No constant \(c>0\) can therefore give \(L''(s)\ge cD(s)/s^2\)
+throughout the positive half-line. Even a fixed positive definite
+pair with squared correlation \(1/2\) rules out such a constant.
+We give a rational separation at \(s=1/100\) in Appendix~\ref{sec:pair}.
+\end{remark}
+
+\subsection{Consequences and extensions}
+
+\begin{theorem}[Pate's power inequality and the Yuan--Parrilo sphere bound]\label{th:per}
+Let \(M\) be any complex Hermitian positive semidefinite matrix of
+order \(m\ge1\), of arbitrary rank. Zero diagonal entries, repeated
+rows and linear dependencies are allowed. For all integers \(k\ge1\),
+\begin{equation}\label{eq:ints}
+ Q_k=\frac{\per(J_k\otimes M)}{(k!)^m},\qquad
+ Q_{k-1}Q_{k+1}\ge Q_k^2,\qquad
+ \per(J_k\otimes M)\ge(k!)^m P^k .
+\end{equation}
+For real \(x,y,s\ge0\) and \(t\ge1\),
+\begin{equation}\label{eq:real}
+ Q_{x+y}\ge Q_xQ_y,\qquad Q_{s+1}\ge P Q_s,\qquad Q_t\ge P^t .
+\end{equation}
+Both bounds in \eqref{eq:sandwich} hold. For positive diagonal,
+\begin{equation}\label{eq:strong}
+ \frac{Q_{s+1}}{Q_s}\ge\frac{Q_2}{P}\quad(s\ge1),\qquad
+ R(M)\ge\frac{Q_2}{P}\ge P.
+\end{equation}
+
+If a diagonal entry vanishes, equality holds in all comparisons
+that do not involve ratios. For positive diagonal the lower bound in
+\eqref{eq:sandwich} is an equality exactly in rank one. For invertible
+diagonal \(M\) all other comparisons are equalities. For nondiagonal \(M\)
+with positive diagonal, every midpoint comparison is strict, the
+power inequality is strict for \(k>1\), and the three comparisons
+in \eqref{eq:real} are strict precisely for \(xy>0\), \(s>0\) and
+\(t>1\), respectively. In this case \(R(M)>Q_2/P>P\), and the
+first inequality in \eqref{eq:strong} is strict exactly for \(s>1\).
+\end{theorem}
+
+The argument can assign a separate gamma law to each factor.
+For fixed \(\alpha_i>0\) put \(s_i=t\alpha_i\) and
+\[
+ L_\alpha(t)=\log\frac{\E\prod_i|v_i^*Z|^{2t\alpha_i}}
+                          {\prod_i\Gamma(1+t\alpha_i)} .
+\]
+Write \(E_\alpha\) for the expectation with the numerator's product
+as weight at \(t\), normalized to mass one.
+
+\begin{theorem}[Fixed positive rays]\label{th:ray}
+For nonzero \(v_i\), \(L_\alpha\) is convex on \([0,\infty)\).
+At every \(t>0\) it satisfies
+\begin{equation}\label{eq:ray}
+ L_\alpha''(t)\ \ge\ \sum_i\alpha_i^2\kappa(s_i)
+       \bigl(1-s_i E_\alpha|X_i|^{-2}\bigr)\ \ge\ 0 .
+\end{equation}
+The summand for \(i\) is positive exactly when \(v_i\) has a
+nonorthogonal partner. Both inequalities are strict for nondiagonal
+\(M\); otherwise \(L_\alpha\) is affine.
+\end{theorem}
+
+This asserts convexity along rays from the origin. In fact, for
+two coincident unit factors the function of separate exponents
+\(a,b\) is \(\log\Gamma(1+a+b)-\log\Gamma(1+a)-\log\Gamma(1+b)\).
+Its second derivative in direction \((1,-1)\) is negative.
+
+Our next result estimates a first derivative directly. Here
+\(E_0\) denotes expectation for a single reference variable \(U\)
+with density \(u^s e^{-u}/\Gamma(1+s)\), and \(u_i=|X_i|^2\).
+The reference law depends on \(s\). Put
+\begin{equation}\label{eq:gapdef}
+ g_M(b)=m E_0(U+b)^{-2}-\sum_{i=1}^m E_s(u_i+b)^{-2},
+ \qquad b>0 .
+\end{equation}
+
+\begin{theorem}[Slope bound by matrix resolvents]\label{th:slope}
+For every positive-diagonal complex Hermitian positive semidefinite
+\(M\) and \(s>0\), \(L'(s)\le\log R(M)\). More precisely,
+\begin{equation}\label{eq:slope}
+ \log R(M)-L'(s)\ \ge\
+ \int_0^\infty\frac{b\,g_M(b)}{2s+2b+1}\dd b\ \ge\
+ \frac{1}{2s+3}\int_1^2 g_M(b)\dd b\ \ge\ 0 .
+\end{equation}
+Both integrals are positive for nondiagonal \(M\), including singular
+matrices. Consequently
+\begin{equation}\label{eq:upper}
+ Q_b\le R(M)^{b-a}Q_a\qquad(0\le a\le b).
+\end{equation}
+For \(a<b\) equality holds exactly for diagonal \(M\), which also
+gives equality in the slope bound. In particular \(P\le R(M)\).
+\end{theorem}
+
+There is a second convexity mechanism on the negative side of zero.
+For \(\varnothing\ne S\subseteq\{1,\ldots,m\}\) let \(r(S)\) be the
+dimension of the span of the \(v_i\) with \(i\in S\), and set
+\[
+ t_* = \min_{S\ne\varnothing}\frac{r(S)}{\sum_{i\in S}\alpha_i} .
+\]
+
+\begin{theorem}[Negative powers and inversion]\label{th:dual}
+For nonzero forms the Gaussian integral defining \(L_\alpha(t)\) is
+finite precisely for \(t>-t_*\). On this interval \(L_\alpha\) is
+real analytic and convex, with strictly positive second derivative
+everywhere unless \(M\) is diagonal. For equal unit weights and
+\(M>0\), the normalized moment \(Q_s(M)\) extends to an entire function
+of \(s\) satisfying
+\begin{equation}\label{eq:dual}
+ Q_s(M)=(\det M)^{-1} Q_{-1-s}(M^{-1}).
+\end{equation}
+It is positive and log-convex on the whole real line, with the same
+strictness criterion. For \(s\le-1\) this refers to the continuation,
+not a convergent Gaussian integral.
+\end{theorem}
+
+\subsection{Overview of the proof}
+
+A variance test by the adjoint of the complex gradient produces a
+linear solution operator \(S\) on the tilted space. Linearity lets us
+separate the sources \(A_i=1/\overline{X_i}\) while keeping the
+full gradient in the other slot of the pairing. This distinction
+matters even for two proportional factors, whose derivatives live in
+the same direction.
+
+For equal exponents, fix one unit factor \(X\), write \(u=|X|^2\)
+and \(f=Xg\). For an independent factor the solution is \(U_0=X\beta(u)\), where
+\(\beta\) solves a first-order equation for the gamma law. The
+remaining factors enter its equation only through \(r=sXg_X/g\).
+They change the solution to \(SA=U_0-w\). The change in the variance
+test contains an interaction with \(\bar r\) and the full energy
+\([w,w]\), including the derivative of \(w\). We use that derivative
+to pay for differentiating a multiplier \(q=s(1/a-2)_+\), where
+\(a=-su\beta'\). This choice minimizes the pointwise cost before
+differentiation.
+
+Two integrations by parts convert the remaining error to a radial
+coefficient \(J(u)\) paired with \(\re r\). At small exponents we
+retain a quadratic term in the radial derivative to obtain the same
+coefficient \eqref{eq:coefficient} on both sides of \(s=1\).
+Although \(\re r\) can change sign on a circle,
+the circular means of \(|g|^{2s}\) increase. This supplies the sign
+after averaging, with no restriction on the phases of the forms.
+
+Sections~\ref{sec:variance}--\ref{sec:margin} implement this
+comparison for all positive rays at once. Section~\ref{sec:consequences}
+deduces the permanent inequalities and their weighted sphere analogue.
+The independent argument
+in Section~\ref{sec:resolvent} begins with Hadamard's three-lines theorem.
+It trades a spherical maximum for a quadratic form of a matrix
+logarithm. Subtracting the resolvent equation for independent
+coordinates gives a scalar differential inequality with a
+nonnegative right side. Section~\ref{sec:negative} treats negative
+powers by conditioning on all but one variable in a determinant
+integral. Inverting those variables gives \eqref{eq:dual} and a
+reciprocity law for representing measures when they exist.
+Appendices~\ref{sec:center} and~\ref{sec:exact} give a finite-dimensional
+proof at \(k=2\) and exact examples.
+
+\section{A variance test and the contribution of a single factor}\label{sec:variance}
+
+We prove Theorems~\ref{th:curv} and~\ref{th:ray} together. Scaling
+the forms leaves the tilted law and deficits unchanged and adds a
+linear function to \(L_\alpha\), so take \(\norm{v_i}=1\). Fix
+\(t>0\) and \(s_i=t\alpha_i>0\). Write \(\mu,E\) for the probability
+law and expectation with Gaussian weight \(\prod_i|X_i|^{2s_i}\). Put
+\[
+ \Omega=\{z\in\C^d:f(z)\ne0\},\qquad
+ Y=\sum_i\alpha_i\log|X_i|^2\quad\text{on }\Omega .
+\]
+The exceptional set is a finite union of proper complex hyperplanes
+and has zero Gaussian measure. On any compact subinterval of
+\(t>0\), for each integer \(j\ge0\), the function
+\(x^t|\log x|^j\) is uniformly bounded on \(0<x\le1\) and is bounded
+by a fixed polynomial in \(x\) for \(x\ge1\). Applying these estimates
+to \(x=e^Y\), which has at most polynomial growth, gives
+\begin{equation}\label{eq:rayvar}
+ L_\alpha''(t)=\Var_\mu Y-\sum_i\alpha_i^2\psi'(1+s_i).
+\end{equation}
+This includes \eqref{eq:curv} when all \(\alpha_i=1\).
+
+\subsection{The form domain}
+
+For a hyperplane \(H\) occurring in the product let
+\(p_H=\sum_{j:\,\ker X_j=H}s_j\), using \(X_j\) also for the
+linear form. In a unit normal coordinate with modulus \(\eta\) we
+have \(|X_j|=\eta\) for every factor on \(H\). On a compact set
+the density is bounded by a constant times \(\eta^{2p_H}\).
+After division by \(\eta^2\) the normal integral, apart from the
+angular factor, is bounded by a constant times
+\begin{equation}\label{eq:tube}
+ \int_0^{2\epsilon}\eta^{2p_H-1}\dd\eta
+       =\frac{(2\epsilon)^{2p_H}}{2p_H}.
+\end{equation}
+At intersections this bound still holds since the other positive
+powers are bounded above there. On the whole space one may bound
+them by a polynomial in \(\norm z\) and integrate against the
+Gaussian in the normal and tangential coordinates separately.
+Consequently \(E|X_j|^{-2}<\infty\), even with any fixed polynomial
+growth factor inserted. For two denominators use
+\[
+ \frac{2}{|X_iX_j|}\le |X_i|^{-2}+|X_j|^{-2}.
+\]
+In particular no independence of the normals is needed.
+
+Write \(D_j=\partial_{\bar z_j}\), \(D=(D_1,\ldots,D_d)\) for the
+complex gradient, distinguishing the coordinate operators from
+the numbers \(D_i(s)\) in \eqref{eq:deficits}. We use Wirtinger
+derivatives, so \(\partial_{z_j}z_j=1\) and
+\(\partial_{\bar z_j}z_j=0\). Inner products in \(L^2(\mu)\) are
+conjugate linear in the first argument. On \(\Omega\),
+\begin{equation}\label{eq:operators}
+ F=DY=\sum_i\alpha_i v_i A_i,\quad A_i=\frac{1}{\overline{X_i}},\quad
+ D_j^*=-\partial_{z_j}+\bar z_j-\sum_i s_i\frac{\partial_{z_j}X_i}{X_i}.
+\end{equation}
+Here \(F\in L^2(\mu;\C^d)\) by \eqref{eq:tube}. The adjoint formula
+holds on \(C_c^\infty(\Omega)\) by ordinary integration by parts.
+The last coefficient is holomorphic on \(\Omega\), whence
+\([D_i,D_j^*]=\delta_{ij}\) on this domain.
+
+Complete the scalar tests in the inner product
+\[
+ [V,W]=\ip{V}{W}+\ip{DV}{DW}
+\]
+and denote the completion by \(\V\). The gradient on these tests
+is closable. Indeed, if \(V_n\to0\) in \(L^2\) and \(DV_n\to H\)
+in vector \(L^2\), then for every compactly supported smooth field
+\(W\) on \(\Omega\),
+\[
+ \ip{H}{W}=\lim_n\ip{V_n}{\textstyle\sum_j D_j^*W_j}=0 .
+\]
+Such fields are dense by exhaustion of \(\Omega\) and local
+smoothing, since the density is smooth and positive there and
+the complement is null. Thus \(H=0\). This identifies \(\V\) with
+a subspace of \(L^2\) with the indicated distributional derivatives
+on \(\Omega\).
+
+For \(g\in L^2(\mu)\), the Riesz representation theorem gives a unique
+\(Sg\in\V\) satisfying
+\begin{equation}\label{eq:riesz}
+ [V,Sg]=\ip{V}{g}\qquad(V\in\V).
+\end{equation}
+The map \(S\) is linear. Also
+\(\ip{Sh}{g}=[Sh,Sg]=\ip{h}{Sg}\) and
+\(\norm{Sg}_2^2\le [Sg,Sg]\le\norm{Sg}_2\norm{g}_2\).
+Thus \(S\) is a positive self-adjoint contraction on \(L^2\).
+We use the same letter for its componentwise action.
+
+\begin{lemma}[Variance test]\label{lem:variance}
+With \(I_i=\alpha_i^{-1}\re\ip{F}{v_i SA_i}\) one has
+\begin{equation}\label{eq:variance}
+ \Var_\mu Y\ \ge\ \ip{F}{SF}=\sum_{i=1}^m\alpha_i^2 I_i .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For a test field \(W\) put \(TW=\sum_jD_j^*W_j\). Local adjunction
+against the constant one gives \(ETW=0\). Moving one adjoint at a
+time and using the commutator gives
+\begin{align*}
+ \norm{TW}_2^2
+ &=\sum_{i,j}\ip{W_i}{D_iD_j^*W_j}\\
+ &=\sum_i\norm{W_i}_2^2+\sum_{i,j}\ip{W_i}{D_j^*D_i W_j}
+ =\sum_i\norm{W_i}_2^2+\sum_{i,j}\ip{D_jW_i}{D_iW_j}.
+\end{align*}
+The double sum is real by interchange of the indices. Subtracting
+it from the squared norm of the full array gives the exact identity
+\begin{equation}\label{eq:curl}
+ \sum_j[W_j,W_j]-\norm{TW}_2^2
+   =\frac12\sum_{i,j}\norm{D_jW_i-D_iW_j}_2^2 .
+\end{equation}
+As \(W\) is supported away from the zeros, we may pair \(TW\)
+with \(Y\) by local adjunction. Expanding
+\(\norm{Y-EY-TW}_2^2\ge0\) yields
+\[
+ \Var_\mu Y\ge 2\re\ip{F}{W}-\sum_j[W_j,W_j].
+\]
+The right side is continuous in \(\V^d\). Approximate \(SF\)
+there by test fields and use \eqref{eq:riesz}. Finally,
+\eqref{eq:operators} and linearity give the sum in
+\eqref{eq:variance}.
+\end{proof}
+
+\subsection{Two radial integrations by parts}
+
+Fix \(i\). Choose unitary coordinates with first axis \(v_i\).
+The scalar form \([\,\cdot\,,\,\cdot\,]\) is invariant under this
+change with the measure transported, since the gradient transforms
+unitarily. From now on \(s\) denotes the exponent of this one factor,
+not the parameter \(t\) of the ray. Write
+\begin{equation}\label{eq:one}
+ s=s_i,\quad X=X_i,\quad u=|X|^2,\quad A=A_i,\quad
+ r=X\sum_{j\ne i}s_j\frac{\partial_X X_j}{X_j},\quad
+ t\,v_i^*F=(s+\bar r)A .
+\end{equation}
+For \(j\ne i\), write \(X_j=c_jX+Y_j\) with \(c_j=v_j^*v_i\) and \(Y_j\)
+a linear form in the remaining coordinates. Thus
+\(r/X=\sum_{j\ne i}s_j c_j/X_j\), which explains the conjugate in
+the last formula. The preceding integrability estimates imply
+\begin{equation}\label{eq:integrable}
+ E\left[(1+\norm Z)^p\frac{1+|r|^2}{u}\right]<\infty
+ \quad\text{for every }p\ge0 .
+\end{equation}
+
+\begin{lemma}\label{lem:radial}
+For real, continuous, piecewise \(C^1\) functions \(\phi(u)\)
+that are locally Lipschitz on \((0,\infty)\), suppose
+\(|\phi|+|u\phi'|=O(1/u)\) at zero and has at most polynomial
+growth at infinity. With
+\(\mathcal A_s\phi=(u-s-1)\phi-u\phi'\),
+\begin{equation}\label{eq:radial}
+ E[(\re r)\phi]=E[\mathcal A_s\phi],\qquad
+ E[|r|^2\phi]=E[(\re r)\mathcal A_s\phi].
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If \(p_\mu\) is the density, then
+\(\bar X\partial_{\bar X}\log p_\mu=s+\bar r-u\).
+For \(B=1,r\) use \(\partial_{\bar X} B=0\) on \(\Omega\)
+and integrate \(\partial_{\bar X}(\bar X B\phi p_\mu)\) with
+cutoffs. The terms away from the cutoffs give
+\(E[B\bar r\phi]=E[B\mathcal A_s\phi]\) in the limit.
+Real parts give \eqref{eq:radial}.
+
+For the limit, take the product of a smooth cutoff supported on
+\(\norm z\le2R\), equal to one on \(\norm z\le R\), and cutoffs
+\(\chi(|X_j|/\epsilon)\), with \(0\le\chi\le1\) smooth, zero on
+\([0,1]\), and one on \([2,\infty)\). A derivative
+\(\bar X\partial_{\bar X}\) on the \(j\)-th cutoff costs at most
+\(C|X|/|X_j|\) on its transition tube. For either \(B\) the
+absolute error integrand relative to \(\mu\) is bounded by
+\[
+ C(1+\norm z)^p\frac{1+|r|}{\sqrt u\,|X_j|}.
+\]
+This is integrable by \eqref{eq:integrable}, \eqref{eq:tube} and
+Cauchy--Schwarz. The tube indicators tend to zero almost everywhere.
+The outer derivative costs \(O(|X|/R)\) on its annulus and the
+corresponding terms vanish by Gaussian decay. All undifferentiated
+terms are dominated by \eqref{eq:integrable} with a polynomial
+factor. The stated regularity of \(\phi\) permits weak differentiation
+on each compact support, with no boundary measure at a corner.
+\end{proof}
+
+\subsection{The sign after circular averaging}
+
+\begin{lemma}\label{lem:sign}
+For every nonnegative measurable radial function \(\phi\) with
+\(E[|r|\phi]<\infty\),
+\begin{equation}\label{eq:sign}
+ E[(\re r)\phi]\ge0,\qquad
+ E\left[\frac{\re r}{u}\right]=1-sE(1/u).
+\end{equation}
+For \(\phi>0\) almost everywhere, the first inequality is strict
+if and only if \(v_i^*v_j\ne0\) for some \(j\ne i\).
+\end{lemma}
+
+\begin{proof}
+Fix the other coordinates. On a slice where no factor vanishes
+identically, let
+\[
+ W(X)=\prod_{j\ne i}|X_j|^{2s_j},\qquad
+ C_W(u)=\frac1{2\pi}\int_0^{2\pi} W(\sqrt u\,e^{\ii\theta})\dd\theta .
+\]
+Except at the finitely many radii meeting a zero, the circular
+mean of \((\re r)W\) is \(u C_W'(u)\). This follows by
+applying \((X\partial_X+\bar X\partial_{\bar X})/2\) to the
+integrand. Regularize \(W\) by \(e^{H_\epsilon}\), where
+\(H_\epsilon=\sum_{j\ne i}s_j\log(|X_j|^2+\epsilon)\). Then
+\begin{equation}\label{eq:laplace}
+ \Delta e^{H_\epsilon}=e^{H_\epsilon}
+ \left(4\sum_{j\ne i}\frac{s_j\epsilon |c_j|^2}{(|X_j|^2+\epsilon)^2}
+            +|\nabla H_\epsilon|^2\right)\ge0 .
+\end{equation}
+By the divergence theorem the regularized \(u C_W'(u)\) equals
+\(1/(4\pi)\) times the integral of this Laplacian over
+\(|X|^2<u\). Derivatives on a circle avoiding the zeros converge
+uniformly as \(\epsilon\downarrow0\). If any \(c_j\ne0\), the
+meromorphic function \(r/X\) has a pole with positive residue at
+each zero of a varying factor: coincident residues add. Every disk
+then contains a compact subdisk of positive area where the limiting
+Laplacian \(4|r/X|^2 W\) is strictly positive. If all \(c_j=0\),
+then \(r=0\). Slices with an identically zero factor are null since
+that factor is a nonzero form in the other coordinates. Integrate the
+circular means against the remaining radial factor \(u^se^{-u}\phi(u)\)
+and the Gaussian in the other coordinates. Fubini's theorem applies
+by hypothesis. This proves the sign and its strictness. Taking
+\(\phi=1/u\) in the first identity of \eqref{eq:radial} proves
+the second assertion of \eqref{eq:sign}.
+\end{proof}
+
+The use of \(\phi\) in this lemma is important. A lower estimate for
+a radial coefficient may be integrated against \(\re r\) even though
+the corresponding pointwise comparison after multiplication by
+\(\re r\) can fail.
+
+\section{The solution for one independent factor}\label{sec:gamma}
+
+In the model case \(r=0\), the adjoint in the \(X\) coordinate
+sends \(X\beta(u)\) to \(\mathcal A_s\beta\). For the variance
+test to be exact in this coordinate, the natural choice is
+\[
+ \mathcal A_s\beta=\log u-\psi(1+s).
+\]
+Indeed \(\partial_{\bar X}\log u=A\), and commuting the derivative
+past the adjoint gives the operator defining \(S\). We need both
+the radial derivative of this solution and its variation with the
+shape \(1+s\). An integral formula makes it possible to compare
+them.
+
+\subsection{An integral solution of the gamma equation}
+
+For \(v,u>0\) define
+\begin{align}
+ k(v)&=\int_0^\infty\frac{e^{-t}}{t+v}\dd t,\qquad
+ H(v)=-vk'(v)=1-vk(v)=\int_0^\infty\frac{t e^{-t}}{t+v}\dd t,
+       \label{eq:kernel}\\
+ \beta(u)&=\int_0^1(1-y)^s k(uy)\dd y,\qquad
+ \ell=-u\beta',\qquad \gamma=-\partial_s\beta .
+       \label{eq:beta}
+\end{align}
+A prime denotes differentiation of a function in its radial
+argument. Integration by parts in \(t\) gives \(k'=k-1/v\).
+In particular
+\begin{equation}\label{eq:H}
+ 0<H(v)<1,\qquad
+ 0<-vH'(v)=1-(1+v)H(v)\le H(v),
+\end{equation}
+where the inequalities follow directly from the last integral
+in \eqref{eq:kernel} and its derivative.
+
+Splitting the integral for \(k\) at \(1\) gives
+\(k(v)=O(1+|\log v|)\) at zero, and \(k\) is decreasing.
+On compact intervals of positive \(u\), this gives a bound
+\(C(1+|\log y|)\) for \(k(uy)\). The quantities \(v k'(v)\)
+and \(v^2k''(v)=H(v)-vH'(v)\) are bounded. These estimates
+justify differentiating \eqref{eq:beta} twice in \(u\), also with
+a derivative in \(s\) since the additional factor \(\log(1-y)\)
+is integrable against these majorants, locally uniformly in \(s>0\).
+More generally, for \(n\ge1\) the integral for \(k\) gives
+\(|v^n k^{(n)}(v)|\le (n-1)!\) by dropping \(e^{-t}\).
+Thus \(\beta\) is smooth for positive arguments. Both \(\beta,\gamma\)
+are at most logarithmic at zero and bounded at infinity, and
+\(u\beta',u\gamma'\) are bounded on the whole half-line.
+
+\begin{lemma}\label{lem:gamma}
+The functions in \eqref{eq:beta} satisfy
+\begin{align}
+ (u-s-1)\beta-u\beta'&=\log u-\psi(1+s),\label{eq:gamma}\\
+ \beta+(u-s-2)\beta'-u\beta''&=1/u,\qquad
+ u\beta=1+(u-s-1)\ell-u\ell',\label{eq:gammaU}\\
+ (u-s-1)\gamma-u\gamma'&=\ps-\beta.\label{eq:gammaS}
+\end{align}
+In the original tilted law, with \(r\) as in \eqref{eq:one},
+\begin{equation}\label{eq:Ebeta}
+ E\beta=\ps-E[(\re r)\gamma] .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Substitute \(k'=k-1/v\) into the left side of \eqref{eq:gamma}.
+The derivative of the resulting integrand satisfies
+\begin{align*}
+ &\partial_u\big\{(1-y)^s[(u(1-y)-s-1)k(uy)+1]\big\}\\
+ &\hspace{30mm}
+   =\partial_y\big\{(1-y)^{s+1}y k'(uy)\big\},
+\end{align*}
+by \((v k'(v))'=k(v)+v k'(v)\).
+The two boundary values on the right are \(-1/u\) at \(y=0\)
+and zero at \(y=1\). Integration over \(y\) gives \(1/u\), as
+required. To fix the integration constant, use
+\[
+ u^s e^{-u}\mathcal A_s\beta
+   =-\frac{\mathrm d}{\mathrm du}\big(u^{s+1}e^{-u}\beta\big).
+\]
+The boundary terms vanish at both ends by the preceding bounds.
+The gamma mean of \(\log u\) is \(\psi(1+s)\) by differentiation
+of the gamma integral. This proves \eqref{eq:gamma}.
+Differentiating in \(u\) and in \(s\) gives
+\eqref{eq:gammaU} and \eqref{eq:gammaS}. Apply
+Lemma~\ref{lem:radial} to \(\gamma\) for \eqref{eq:Ebeta}.
+\end{proof}
+
+\subsection{Bounds on the radial derivatives}
+
+Put \(\rho=s/(s+1)\), \(\tau=(s+2)/(s+1)\) and write
+\begin{equation}\label{eq:abc}
+ a=s\ell,\qquad b=-ua',\qquad
+ c=\rho-a-b=su\int_0^1 y(1-y)^sH(uy)\dd y .
+\end{equation}
+The last equality follows from \eqref{eq:H} and
+\(a=s\int_0^1(1-y)^s H(uy)\dd y\).
+In particular \(a\) is strictly decreasing and \(c>0\).
+
+\begin{lemma}\label{lem:abc}
+For all \(s,u>0\),
+\begin{align}
+ 0<a<\rho,\qquad 0<b&\le a(1-a/\rho),\qquad
+      a>1/2\ \Longrightarrow\ u<s,\label{eq:ab}\\
+ b^2&\le \tfrac27 ac,\label{eq:b2}\\
+ \frac{\rho u}{(s+2)(2+2u/(s+3))}&\le c\le\frac{ua}{s+2}.
+       \label{eq:c}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Let \(T\) and \(Y_0\) be independent with respective densities
+\(e^{-t}\) on \((0,\infty)\) and \((s+1)(1-y)^s\) on \((0,1)\).
+For \(V=T/(T+uY_0)\), we have
+\[
+ a=\rho\,\E V,\qquad b=\rho\,\E[V(1-V)] .
+\]
+The variance of \(V\) gives \(b\le a-a^2/\rho\). If \(u\ge s\),
+monotonicity of \(H\), the bound \((1-y)^s\le e^{-sy}\) and
+\(x=sy\) give
+\[
+ a\le\int_0^\infty e^{-x}H(x)\dd x
+   =\int_0^\infty\int_0^\infty\frac{t}{t+x}e^{-t-x}\dd t\dd x
+   =\tfrac12
+\]
+by symmetry. This proves \eqref{eq:ab}.
+
+The estimate \eqref{eq:b2} needs more information at small \(u\)
+than \(b<a\) provides. To control the logarithmic derivative of
+\(H\), set \(\lambda=\sqrt{2/7}\) and
+\(h(v)=(1+v+\lambda\sqrt v)^{-1}\). Direct calculation gives
+\[
+ vh'-(1+v)h+1
+  =\sqrt v\,h^2\big\{\lambda/2+(\lambda^2-1)\sqrt v+\lambda v\big\}>0.
+\]
+Indeed the quadratic in \(\sqrt v\) has positive leading coefficient
+and discriminant \((1-\lambda^2)^2-2\lambda^2=-3/49\).
+For \(H\) the left side is zero by \eqref{eq:H}. Subtracting
+shows that \(e^{-v}(H-h)/v\) is decreasing. It tends to zero
+at infinity, so \(H\ge h\). Equivalently,
+\[
+ -vH'(v)\le\lambda\sqrt v\,H(v).
+\]
+For the positive measure \(\dd\nu=s(1-y)^sH(uy)\dd y\) on \((0,1)\)
+this implies
+\[
+ b^2\le\lambda^2\left(\int\sqrt{uy}\dd\nu\right)^2
+       \le\lambda^2\int\dd\nu\int uy\dd\nu=\tfrac27 ac .
+\]
+
+For \eqref{eq:c} note that
+\(c=\rho u\,\E[Y_0 H(uY_0)]\).
+The covariance of \(Y_0\) and \(H(uY_0)\) is nonpositive, by
+averaging the product of differences at two independent copies.
+Since \(\E Y_0=1/(s+2)\), this gives the upper estimate.
+Cauchy--Schwarz gives
+\[
+ 1=(\E T)^2\le H(v)\E[T(T+v)]=(2+v)H(v).
+\]
+Applying it once more and using
+\(\E Y_0^2=2/((s+2)(s+3))\) gives
+\[
+ \E\frac{Y_0}{2+uY_0}
+ \ge\frac{(\E Y_0)^2}{2\E Y_0+u\E Y_0^2}
+ =\frac{1}{(s+2)(2+2u/(s+3))}.
+\]
+These two estimates yield the lower bound on \(c\).
+\end{proof}
+
+\subsection{Variation with the gamma shape}
+
+The term \(\gamma\) in \eqref{eq:Ebeta} must be combined with the
+radial derivative before the error from the other factors is
+estimated. The following inequality gives the required comparison.
+
+\begin{lemma}\label{lem:B}
+If \(B=\beta-\ell-s\gamma\), then
+\begin{equation}\label{eq:B}
+ su B\ \ge\ (\rho-a+b)/2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since \(\partial_y(yk(uy))=k(uy)-H(uy)\), integration by parts in
+\(\beta-\ell\) followed by the formula for \(\gamma\) gives
+\[
+ B=s\int_0^1(1-y)^{s-1}
+       \{y+(1-y)\log(1-y)\}\,k(uy)\dd y .
+\]
+Here \(yk(uy)\to0\) at zero, and the weight \((1-y)^s\) vanishes
+at one. Its derivative is integrable there for all \(s>0\).
+The expression in braces vanishes at zero and has derivative
+\(-\log(1-y)\ge y\), so it is at least \(y^2/2\).
+A second integration by parts, this time with \(y^2k(uy)\), yields
+\[
+ suB\ge\frac{su}{2}
+      \int_0^1 (1-y)^s y\{2k(uy)-H(uy)\}\dd y .
+\]
+By \eqref{eq:kernel}, \(su\int_0^1 (1-y)^s y k(uy)\dd y=\rho-a\).
+By \eqref{eq:abc}, the analogous integral with \(H\) equals
+\(\rho-a-b\). This gives \eqref{eq:B}.
+\end{proof}
+
+\section{The residual equation and its derivative energy}\label{sec:energy}
+
+Return to the \(i\)-th term of \eqref{eq:variance}. We keep the
+notation of \eqref{eq:one} and put
+\[
+ U_0=X\beta(u),\qquad G=\ell r A,\qquad w=SG .
+\]
+Here \(G,\bar r A\in L^2(\mu)\) by \eqref{eq:integrable}
+and \(\ell\le1/(s+1)\). In solving for \(SA\), the perturbation
+\(G\) contains \(r\), whereas \(v_i^*F\) contains \(\bar r\).
+Keeping these two terms distinct will allow us to use an estimate
+independent of the argument of \(r\).
+
+\subsection{The exact identity}
+
+\begin{lemma}\label{lem:residual}
+We have
+\begin{equation}\label{eq:residual}
+ SA=U_0-w
+\end{equation}
+and the contribution \(I_i\) in Lemma~\ref{lem:variance} satisfies
+\begin{equation}\label{eq:energy}
+ s I_i=sE\beta+E[(\re r)\beta(1-a)]
+       -\big(\re\ip{\bar r A}{w}-s[w,w]\big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Only the first component of \(DU_0\) can be nonzero. It is
+\(X^2\beta'\), whose \(X\)-derivative is \(2X\beta'+Xu\beta''\).
+Since the logarithmic term in the adjoint is \(-(s+r)/X\),
+\eqref{eq:gammaU} gives on \(\Omega\)
+\begin{equation}\label{eq:weakop}
+ \Big(1+\sum_jD_j^*D_j\Big)U_0
+   = X\big\{\beta+(u-s-2-r)\beta'-u\beta''\big\}
+   = A+G .
+\end{equation}
+This proves \([V,U_0]=\ip{V}{A+G}\) on compactly supported tests.
+
+We check \(U_0\in\V\) before extending this identity. Its modulus
+is \(O(\sqrt u(1+|\log u|))\) at zero and has polynomial growth
+at infinity, while \(\norm{DU_0}=\ell\) is bounded. Multiply by
+the product cutoffs of Lemma~\ref{lem:radial}. Terms with a
+derivative on the \(j\)-th inner cutoff are bounded in square by
+\(C|U_0|^2/|X_j|^2\) on that tube. This is integrable, and its
+integral on bounded subsets of the tube is
+\(O(\epsilon^{2p_{H_j}})\) by \eqref{eq:tube}, with
+\(H_j=\ker X_j\). Derivatives of the outer cutoff are bounded by
+\(C/R\). Dominated convergence for the functions and gradients
+proves convergence in the form norm. Now the weak identity extends
+to \(\V\) by continuity, giving \(U_0=S(A+G)\).
+
+Since \(s/\alpha_i=t\), equations \eqref{eq:one} and \eqref{eq:residual} give
+\[
+ sI_i=\re\ip{(s+\bar r)A}{U_0-w}=sE\beta+E[(\re r)\beta]
+           -s\re\ip{A}{w}-\re\ip{\bar r A}{w}.
+\]
+The third term can be evaluated using self-adjointness and the
+weak equation for \(w\),
+\[
+ \ip{A}{w}=\ip{SA}{G}=\ip{U_0-w}{G}
+                =E[\beta\ell r]-[w,w].
+\]
+Since \(a=s\ell\), substitution gives \eqref{eq:energy}.
+\end{proof}
+
+\subsection{Choosing a radial multiplier}
+
+Bounding \([w,w]\) below by \(\norm w_2^2\) and completing a
+square would cost \(E[|r|^2/(4su)]\). We need a smaller cost
+when \(a\) is small. A test of the equation for \(w\) against
+\(qw\) changes the coefficient \(s\) of the energy to \(s+q\),
+at the expense of replacing the source \(\bar r A\) by
+\(\bar r A+qG\). If we first leave out the derivative of a
+nonnegative radial \(q\), the coefficient to minimize is
+\((1+q\ell)^2/(s+q)\). Its derivative in \(q\) is
+\[
+ \frac{(1+q\ell)(2a-1+q\ell)}{(s+q)^2}.
+\]
+The minimizer is therefore \(q=s(1/a-2)_+\), where
+\(x_+=\max\{x,0\}\). We now account for its derivative.
+
+Set
+\begin{equation}\label{eq:cost}
+ \eta(u)=\frac{\rho}{12\max\{u,\tau\}},\qquad
+ e(u)=a(1-a)+(a-1/2)_+^2+\eta(u) .
+\end{equation}
+The correction \(\eta\) is bounded at zero and decays like \(1/u\)
+at infinity. Both properties will be used in the radial integration.
+
+\begin{proposition}\label{prop:cost}
+For the residual defined above,
+\begin{equation}\label{eq:costbound}
+ \re\ip{\bar r A}{w}-s[w,w]\ \le\
+       E\left[\frac{|r|^2}{su}\,e(u)\right].
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Put \(T_0=s+q\) and let \(\zeta\) denote the relative loss that
+will arise from completing the square in \(\norm{Dw}\). Explicitly,
+\begin{equation}\label{eq:zeta}
+ \zeta=\frac{u(T_0')^2}{4T_0^2}
+   =\begin{cases}
+     \displaystyle\frac{b^2}{4ua^2(1-a)^2},&a<1/2,\\[4pt]
+     0,&a>1/2 .
+   \end{cases}
+\end{equation}
+Indeed, on \(a<1/2\), \(T_0=s(1-a)/a\) and \(uT_0'=sb/a^2\).
+Because \(a\) is strictly decreasing, the corner can occur at
+only one radius, a null set. By \eqref{eq:b2} and \eqref{eq:c},
+\begin{equation}\label{eq:loss}
+ \zeta\le\frac{2/7}{4(s+2)(1-a)^2}\le\frac2{21}<\frac1{10}
+       \quad (a<1/2).
+\end{equation}
+For \(s\ge1\), \((s+2)(1-a)^2\ge3/4\) on this branch. For \(s\le1\)
+use \(a\le\rho\) and \(4(s+2)-3(s+1)^2=(1-s)(3s+5)\ge0\).
+
+To justify the test, truncate \(q_n=\min(q,n)\) and write
+\(T_n=s+q_n\), \(\zeta_n=u(T_n')^2/(4T_n^2)\). Truncation can
+only decrease \(\zeta\), since the derivative vanishes on the
+truncated portion. Thus
+\[
+ \norm{DT_n}=\sqrt u\,|T_n'|\le 2(s+n)/\sqrt{10}.
+\]
+Also \(a\to\rho\) as \(u\downarrow0\) by dominated convergence
+in \eqref{eq:kernel}, so \(q\to(1-s)_+\). As a function of
+\(|X|\), \(T_n\) is continuous and piecewise smooth with derivative
+bounded by twice the displayed bound. It extends as a Lipschitz
+function of the complex coordinate. Multiplication by \(q_n\)
+preserves \(\V\). Indeed for a compactly supported smooth input
+one may smooth the product locally in \(\Omega\), where the
+density is bounded above and below on a compact neighborhood of
+the support. The product rule and the bounds for \(q_n,Dq_n\)
+then give continuity on the completion.
+
+Taking \(V=q_nw\) in \eqref{eq:riesz} for \(w=SG\) yields
+\[
+ \re\ip{\bar r A}{w}-s[w,w]
+     =\re\ip{\bar r A+q_n G}{w}-\re[T_n w,w].
+\]
+The first square completion gives
+\begin{align*}
+ \re[T_n w,w]
+ &\ge E\big[T_n|w|^2+T_n\norm{Dw}^2
+          -\sqrt u\,|T_n'|\,|w|\norm{Dw}\big]\\
+ &\ge E[T_n(1-\zeta_n)|w|^2] .
+\end{align*}
+This uses the full derivative energy, including the region where
+\(q_n=0\). Since \(|\bar r A+q_nG|\le(1+q_n\ell)|r|/\sqrt u\),
+a second square completion, in \(|w|\), gives
+\begin{equation}\label{eq:complete}
+ \re\ip{\bar r A}{w}-s[w,w]\le
+ E\left[\frac{|r|^2}{u}\frac{(1+q_n\ell)^2}{4T_n(1-\zeta_n)}\right].
+\end{equation}
+Now \(0\le q_n\ell\le(1-2a)_+\le1\) and \(T_n\ge s\), so the
+second fraction is at most \(10/(9s)\). By \eqref{eq:integrable}
+we can pass to the limit almost everywhere and in the integral.
+Only the right side of \eqref{eq:complete} needs a limit. In
+particular we need no domain assertion for the unbounded product
+\(qw\).
+
+It remains to bound the limiting fraction multiplied by \(s\).
+For \(a>1/2\) it is \(1/4=a(1-a)+(a-1/2)^2\).
+For \(a<1/2\) it is \(a(1-a)/(1-\zeta)\), whose excess over
+\(a(1-a)\) is
+\begin{equation}\label{eq:excess}
+ \frac{b^2}{4ua(1-a)(1-\zeta)} .
+\end{equation}
+First, \(b^2\le(2/7)ua^2/(s+2)\) by Lemma~\ref{lem:abc} and
+\(a/(1-a)\le s\). Hence \eqref{eq:excess} is at most
+\[
+ \frac{(2/7)s}{4(s+2)(9/10)}
+ \le\frac{s}{12(s+2)}=\frac{\rho}{12\tau}.
+\]
+Second, with \(x=a/\rho\), \eqref{eq:ab} gives
+\[
+ \frac{b^2}{a(1-a)}
+   \le\rho\,\frac{x(1-x)^2}{1-\rho x}
+   \le\rho x(1-x)\le\rho/4 .
+\]
+Consequently \eqref{eq:excess} is at most
+\(\rho/(16u(9/10))\le\rho/(12u)\). The smaller of the two bounds
+is \(\eta(u)\). This proves \eqref{eq:costbound}.
+\end{proof}
+
+\section{The radial margin and the curvature theorem}\label{sec:margin}
+
+It remains to compare \(I_i\) with a single trigamma term.
+Substitute \eqref{eq:costbound} into \eqref{eq:energy} and use
+\eqref{eq:Ebeta}. To replace the quadratic term in \(r\) by a
+linear one, take \(\phi=e/(su)\) in the second identity of
+\eqref{eq:radial}. The function \(e\) is continuous and piecewise
+smooth, and \(e,ue'\) are bounded by \eqref{eq:ab} and
+\eqref{eq:cost}. In particular the hypotheses of that lemma hold.
+Since
+\[
+ \mathcal A_s\left(\frac{e}{su}\right)
+     =\left(1-\frac{s}{u}\right)\frac{e}{s}-\frac{e'}{s},
+\]
+we obtain
+\begin{align}
+ s I_i&\ge s\ps+E[(\re r)J(u)],\label{eq:score}\\
+ J(u)&=\beta(1-a)-s\gamma-\left(1-\frac{s}{u}\right)\frac{e}{s}
+                 +\frac{e'}s .\label{eq:J}
+\end{align}
+All the information about the other factors in the last expectation
+enters through \(r\) and the density. The coefficient \(J\) depends
+only on \(s,u\).
+
+\subsection{Cancellation of the gamma terms}
+
+First keep only \(e_0=a(1-a)\) in place of \(e\) in \eqref{eq:J},
+and write \(J_0\) for the result. Using \(a=s\ell\) and
+\eqref{eq:gammaU} gives
+\[
+ J_0=\frac{(1-a)(1-\ell)}u-a\ell'-s\gamma .
+\]
+The identities \(s\gamma=\beta-\ell-B\) and
+\(su\beta=s+(u-s-1)a+b\) now cancel the terms linear in \(\beta\),
+giving
+\begin{align}
+ suJ_0&=a^2-(1-a)b+suB\notag\\
+      &\ge a^2-(1-a)b+\tfrac12(\rho-a+b)
+       =\tfrac{\rho}{2}+(a-\tfrac12)(a+b).\label{eq:J0}
+\end{align}
+Here the inequality is Lemma~\ref{lem:B}. Restoring the other
+terms of \eqref{eq:cost} adds exactly
+\begin{equation}\label{eq:hinge}
+ su(J-J_0)=(s-u)(a-1/2)_+^2-2b(a-1/2)_++\Delta_s(u)
+\end{equation}
+where, away from \(u=\tau\),
+\begin{equation}\label{eq:Delta}
+ \Delta_s(u)=(s-u)\eta(u)+u\eta'(u)=
+ \begin{cases}
+    \rho(s-u)/(12\tau),&u<\tau,\\
+    -\rho\big(1+(1-s)/u\big)/12,&u>\tau .
+ \end{cases}
+\end{equation}
+The value at the corner is immaterial since \(u\) has a density.
+
+\begin{lemma}[Uniform radial margin]\label{lem:margin}
+For each \(s>0\), \(suJ(u)> s^2\kappa(s)\) for almost all \(u>0\),
+with \(\kappa\) as in \eqref{eq:coefficient}.
+\end{lemma}
+
+\begin{proof}
+\emph{The range \(s\ge1\).}
+Both branches in \eqref{eq:Delta} give
+\(\Delta_s\ge-\rho/12\). When \(a\le1/2\), use \(b\le a\) to get
+\[
+ (a-1/2)(a+b)\ge 2a^2-a=2(a-1/4)^2-1/8.
+\]
+When \(a>1/2\), Lemma~\ref{lem:abc} gives \(u<s\), so
+the term \((s-u)(a-1/2)^2\) is nonnegative. Combining the
+remaining term in \(b\) with \eqref{eq:J0} leaves
+\((a-1/2)(a-b)\ge0\) in addition to \(\rho/2\).
+The bound by \(-1/8\) is strict, since equality would require
+\(a=1/4\) and \(b=a\), contrary to \eqref{eq:ab}. Hence
+\begin{equation}\label{eq:twelve}
+ suJ>\frac{5\rho}{12}-\frac18\ge
+ \frac{\rho^2}{4(1-\rho+\rho^2)}=s^2\kappa(s).
+\end{equation}
+After multiplication by \(24(1-\rho+\rho^2)\), the difference in
+the weak inequality is \((2\rho-1)(5\rho^2-7\rho+3)\ge0\).
+
+\emph{The range \(0<s<1\).}
+Now \(a<\rho<1/2\). The loss of \(1/8\) in the preceding
+argument would be too large. Instead, the last expression in
+\eqref{eq:J0} equals
+\[
+ a(a+b)+\frac{\rho-a-b}{2}=a(a+b)+\frac c2.
+\]
+The two terms compensate for each other. Indeed,
+\(b\le a(1-a/\rho)\) implies \(c\ge\rho(1-a/\rho)^2\). Thus, with
+\(x=\sqrt{c/\rho}\in(0,1)\), we have \(a\ge\rho(1-x)\) and
+\(a+b=\rho(1-x^2)\). It follows that
+\[
+ a(a+b)+c/2\ge \rho^2(1-x+x^3)+(1/2-\rho)c
+ >\tfrac7{12}\rho^2+(1/2-\rho)c,
+\]
+since \(x-x^3\le 2/(3\sqrt3)<5/12\). Using \eqref{eq:c} now gives
+\begin{equation}\label{eq:envelope}
+ \frac{suJ}{\rho}>\frac{\rho}3+F_s(u),\qquad
+ F_s(u)=\frac{\rho}4+
+ \Big(\frac12-\rho\Big)\frac{s+3}{2(s+2)}\frac{u}{u+s+3}
+ +\frac{\Delta_s(u)}{\rho}.
+\end{equation}
+By \eqref{eq:Delta}, \(F_s\) is concave on \((0,\tau)\), jumps down
+at \(\tau\) and increases on \((\tau,\infty)\). It suffices to check
+two limits. We have \(F_s(0+)=\rho/4+s/(12\tau)>0\), and
+\[
+ F_s(\tau+)=\frac{s^5+8s^4+19s^3+10s^2-8s+3}
+ {12(s+1)(s+2)(s^2+5s+5)}>0
+\]
+since \(10s^2-8s+3>0\). Thus \(suJ>\rho^2/3\ge s^2\kappa(s)\);
+the last comparison is \(4(1+s+s^2)-3(1+s)^2=(1-s)^2\ge0\).
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{th:curv} and~\ref{th:ray}]
+Apply Lemma~\ref{lem:sign} to the nonnegative radial coefficient
+\(J(u)-s\kappa(s)/u\), redefining it at exceptional radii if
+necessary. Its product with \(|r|\) is integrable by
+\eqref{eq:integrable}, \eqref{eq:beta} and the bounds for \(e,ue'\).
+Equations \eqref{eq:score} and \eqref{eq:sign} give
+\begin{equation}\label{eq:factor}
+ I_i\ge\psi'(1+s_i)+\kappa(s_i)\bigl(1-s_iE|X_i|^{-2}\bigr).
+\end{equation}
+The radial difference is positive almost everywhere by
+Lemma~\ref{lem:margin}. Thus \eqref{eq:factor} is strict and its
+deficit is positive whenever the factor has a nonorthogonal partner;
+otherwise the deficit vanishes. Multiply by \(\alpha_i^2\), sum in
+\eqref{eq:variance} and use \eqref{eq:rayvar}. This proves
+\eqref{eq:ray}, hence also \eqref{eq:high}. For orthogonal vectors
+independence gives \(L_\alpha(t)=t\sum_i\alpha_i\log\norm{v_i}^2\).
+
+Finally \(e^{tY}\le1+e^Y\) for \(0<t\le1\) on the full-measure set
+\(\Omega\). Dominated convergence gives \(L_\alpha(t)\to0\) at zero.
+Passing to the limit in the convexity inequality at a positive
+left endpoint extends it to \([0,\infty)\).
+\end{proof}
+
+\section{Permanents, the sphere and positive rays}\label{sec:consequences}
+
+\subsection{Gaussian matching}
+
+We use the untilted Gaussian inner product on holomorphic polynomials,
+with the first slot conjugate linear. For a multi-index
+\(\nu\in\mathbb Z_{\ge0}^d\), write
+\(z^\nu=\prod_j z_j^{\nu_j}\), \(\nu!=\prod_j\nu_j!\) and
+\(|\nu|=\sum_j\nu_j\). Coordinate polar integration gives
+\begin{equation}\label{eq:monomial}
+ \ip{z^\nu}{z^\omega}=\one_{\{\nu=\omega\}}\,\nu! .
+\end{equation}
+Consequently the inner product of two products of \(n\) linear
+forms is the permanent of their matrix of pairings. To see this,
+expand each product in coordinates. Only terms with equal
+multiplicities in every coordinate survive. The product of
+factorials counts the bijections matching occurrences of equal
+coordinates, and summing over coordinates for a fixed bijection
+gives the corresponding product of pairings. For \(f^k\) each
+pairing is \(\ip{v_i^*Z}{v_j^*Z}=v_j^*v_i\). Transposition
+invariance therefore gives
+\begin{equation}\label{eq:matching}
+ \norm{f^k}_2^2=\per(J_k\otimes M),\qquad \norm f_2^2=P .
+\end{equation}
+
+\subsection{Increasing increments and equality}
+
+\begin{proof}[Proof of Theorem~\ref{th:per}]
+If \(M_{ii}=0\), then \(v_i=0\), so \(f=0\) and the repeated
+matrices have a zero row. Thus \(P=R(M)=Q_s=0\) for \(s>0\),
+and all the stated comparisons follow, including endpoints by
+\(Q_0=1\). Henceforth \(M\) has positive diagonal. By
+\eqref{eq:matching}, \(Q_1=P>0\).
+
+For each \(y>0\), convexity makes \(L(x+y)-L(x)\)
+nondecreasing in \(x\ge0\). It is strictly increasing when
+\(M\) is nondiagonal, by comparing derivatives at positive
+arguments and using continuity at zero. Comparison at \(x=0\)
+gives \(Q_{x+y}\ge Q_xQ_y\). In particular \(Q_{s+1}\ge P Q_s\).
+Comparing the unit increments starting at \(k-1\) and \(k\)
+gives the midpoint inequality, and comparing those starting at
+\(1\) and \(s\ge1\) gives the first part of \eqref{eq:strong}.
+The secant inequality from zero to \(t\ge1\) gives
+\(L(1)\le L(t)/t\), hence \(Q_t\ge P^t\). For nondiagonal \(M\)
+this is strict when \(t>1\), since equality would force
+affinity on \([0,t]\). This proves \eqref{eq:ints} and
+\eqref{eq:real} with the claimed equality conditions.
+
+To obtain the sphere comparison, let \(\sigma\) be uniform
+probability measure on the unit sphere in \(\C^d\).
+The Gaussian squared radius has density
+\(r^{d-1}e^{-r}/\Gamma(d)\) and is independent of the direction.
+Homogeneity gives
+\begin{equation}\label{eq:polar}
+ Q_k=\frac{\Gamma(d+mk)}{\Gamma(d)(k!)^m}
+       \int_{\norm z=1}|f(z)|^{2k}\dd\sigma(z).
+\end{equation}
+The ratio of successive prefactors is
+\(\prod_{j=0}^{m-1}(d+mk+j)/(k+1)^m\to m^m\).
+Averaging their logarithmic increments yields the same limit
+for their \(k\)-th roots. The \(k\)-th root of the integral
+tends to \(\max_{\norm z=1}|f(z)|^2\), since every neighborhood
+of a maximizer has positive measure. Thus
+\begin{equation}\label{eq:limit}
+ \lim_{k\to\infty}Q_k^{1/k}=R(M).
+\end{equation}
+For any fixed integer \(j\ge1\), monotonicity of the unit
+increments gives \(Q_k\ge Q_j(Q_{j+1}/Q_j)^{k-j}\) for \(k>j\).
+Using \(j=1,2\) in this bound proves
+\[
+ R(M)\ge Q_3/Q_2\ge Q_2/P\ge P.
+\]
+The last two comparisons are strict for nondiagonal \(M\).
+In the diagonal case \(Q_s=P^s\) and \eqref{eq:limit} gives
+\(R(M)=P\).
+
+For the known lower bound of \eqref{eq:sandwich}, rotate a
+maximizing unit direction to the first axis. The single monomial
+\(z_1^m\) contributes
+\[
+ P=\norm f_2^2\ge m!|f(e_1)|^2=\frac{m!}{m^m}R(M).
+\]
+Equality forces \(f\) to be a multiple of \(z_1^m\) by
+\eqref{eq:monomial}. Unique factorization then makes all forms
+proportional to \(z_1\), and conversely proportional forms give
+equality.
+\end{proof}
+
+\subsection{A weighted sphere comparison}
+
+The ray parameter need not come from integral multiplicities. For
+\(A=\sum_i\alpha_i\) set
+\[
+ R_\alpha=\max_{\norm z^2=A}
+       \prod_i\left(\frac{|v_i^*z|^2}{\alpha_i}\right)^{\alpha_i},
+ \qquad Q_\alpha(t)=\exp L_\alpha(t).
+\]
+The division by \(\alpha_i\) makes the upper bound exact for
+orthogonal forms, regardless of their relative weights.
+
+\begin{corollary}\label{cor:weighted}
+For nonzero forms and positive weights,
+\begin{equation}\label{eq:weighted}
+ \frac{\Gamma(1+A)}{A^A}\prod_i\frac{\alpha_i^{\alpha_i}}{\Gamma(1+\alpha_i)}
+       R_\alpha\ \le\ Q_\alpha(1)\ \le\ R_\alpha .
+\end{equation}
+Equality on the left holds exactly in rank one, and on the right
+exactly for orthogonal forms. More generally, for \(0\le a<b\),
+\(Q_\alpha(b)/Q_\alpha(a)\le R_\alpha^{b-a}\), with the same upper
+equality criterion.
+\end{corollary}
+
+\begin{proof}
+Put \(W(z)=\prod_i|v_i^*z|^{2\alpha_i}\). As in \eqref{eq:polar},
+\[
+ Q_\alpha(t)=\frac{\Gamma(d+tA)}{\Gamma(d)\prod_i\Gamma(1+t\alpha_i)}
+                \int_{\norm z=1} W(z)^t\dd\sigma(z).
+\]
+By Stirling's formula the prefactor to the power \(1/t\) tends to
+\(A^A/\prod_i\alpha_i^{\alpha_i}\), so \(L_\alpha(t)/t\to\log R_\alpha\).
+A secant slope of a convex function cannot exceed this limit;
+strict convexity makes the comparison strict. For orthogonal forms
+weighted arithmetic--geometric mean gives \(R_\alpha=\prod_i\norm{v_i}^{2\alpha_i}\).
+
+For the other direction let \(e\) be a maximizing unit vector for
+\(W\) and write \(Z=\xi e+Z_\perp\) in independent Gaussian coordinates.
+For fixed \(\xi\ne0\) and \(Z_\perp\), the function
+\(w\mapsto W(\xi e+wZ_\perp)\) is subharmonic by \eqref{eq:laplace}.
+Its unit-circle average is at least its central value, strictly so
+if some \(v_i^*Z_\perp\ne0\), by the positive-residue argument in
+Lemma~\ref{lem:sign}. This event has probability one unless all
+forms are parallel to \(e\). Rotational invariance therefore gives
+\(\E W(Z)\ge\E|\xi|^{2A}W(e)=\Gamma(1+A)W(e)\), with precisely the
+claimed equality case. This is the lower bound in \eqref{eq:weighted}.
+\end{proof}
+
+\section{An independent proof of the slope bound by matrix resolvents}\label{sec:resolvent}
+
+We prove Theorem~\ref{th:slope} without using the curvature estimate.
+The logarithm of the product is additive in the coordinates. After
+diagonal scaling, the spherical maximum can be compared with the
+same sum of logarithms minus a single quadratic form of a matrix
+logarithm. The vector in that quadratic form is the vector of ones,
+so the off-diagonal entries of the resolvent must be retained.
+
+\subsection{A deterministic scaling inequality}
+
+For any positive definite \(m\times m\) matrix \(N\), let
+\(\log N\) be its Hermitian logarithm and \(\one\) the column of
+\(m\) ones. We first show that
+\begin{equation}\label{eq:three}
+ \log R(N^{-1})\ \ge\ -\one^*(\log N)\one .
+\end{equation}
+On \(0\le\re w\le1\) consider the function
+\[
+ \Phi(w)=\prod_{j=1}^m\big(\exp(-w\log N/2)\one\big)_j .
+\]
+It is analytic and bounded on the strip by the spectral theorem.
+On the left boundary the vector has squared norm \(m\), hence
+\(|\Phi|^2\le1\) by the arithmetic-geometric mean inequality. On
+the right it is \(N^{-1/2}\) applied to a vector of squared norm
+\(m\), so \(|\Phi|^2\le R(N^{-1})\) by the square-root realization
+of that Gram matrix. Hadamard's three-lines theorem gives
+\[
+ |\Phi(t)|^2\le R(N^{-1})^t\qquad(0\le t\le1).
+\]
+Since \(\Phi(0)=1\), the right derivative of \(\log|\Phi(t)|^2\)
+at zero is \(2\re\Phi'(0)=-\one^*(\log N)\one\). This proves
+\eqref{eq:three}.
+
+For now assume \(M>0\). Given \(z\in\C^m\) with every \(z_i\ne0\),
+let \(D_z=\diag(z_1,\ldots,z_m)\), \(u_i=|z_i|^2\), and take
+\begin{equation}\label{eq:N}
+ N=D_{\bar z}M^{-1}D_z,\qquad
+ N^{-1}=D_z^{-1}M D_{\bar z}^{-1}.
+\end{equation}
+Dividing the \(i\)-th linear form by \(z_i\) changes the Gram
+matrix to \(N^{-1}\) and the maximum to \(R(M)/\prod_i u_i\).
+Thus
+\begin{equation}\label{eq:deterministic}
+ \log R(M)\ \ge\ \sum_i\log u_i-\one^*(\log N)\one .
+\end{equation}
+This inequality holds for every such scaling. We will choose \(z\)
+from the tilted distribution.
+
+\subsection{A one-dimensional stochastic comparison}
+
+Replacing \(v_i\) by \(v_i/\norm{v_i}\) subtracts
+\(\sum_i\log M_{ii}\) from both \(L'(s)\) and \(\log R(M)\).
+The \(X_i\) and the tilted measure are unchanged. Hence we may
+assume \(M_{ii}=1\), so \(z_i=X_i\) under the random choice and
+\(u_i=|X_i|^2\). Recall the reference \(U\) and \(E_0\) from
+\eqref{eq:gapdef}. We will use
+\begin{equation}\label{eq:dominance}
+ E_s\varphi(u_i)\le E_0\varphi(U)
+\end{equation}
+for every bounded decreasing function \(\varphi\). This statement
+also holds for singular \(M\).
+
+Indeed, in the original Gaussian space let \(X_i\) be the first
+unitary coordinate. With the remaining coordinates fixed, let \(p\)
+be the product of the other forms in that variable. The circular
+mean of \(|p|^{2s}\) is nondecreasing in the radius. To see this
+directly, the smooth functions \((|p|^2+\epsilon)^s\) have
+Laplacian
+\(4s(|p|^2+\epsilon)^{s-2}(\epsilon+s|p|^2)|p'|^2\ge0\).
+Apply the divergence theorem on disks, then let \(\epsilon\downarrow0\)
+on each circle. Averaging also over the other Gaussian coordinates
+gives a nonnegative nondecreasing function \(w_i(u)\). It is finite
+with at most polynomial growth by the product formula. Under the
+tilt the law of \(u_i\) is
+\[
+ \frac{w_i(u)}{E_0 w_i(U)}\,\frac{u^s e^{-u}}{\Gamma(1+s)}\dd u .
+\]
+If \(U'\) is an independent copy, then
+\[
+ 2\Cov_0(w_i(U),\varphi(U))
+  =E_0[(w_i(U)-w_i(U'))(\varphi(U)-\varphi(U'))]\le0 .
+\]
+This proves \eqref{eq:dominance}.
+
+If \(v_i\) has a nonorthogonal partner, almost every slice has
+positive degree in \(X_i\). Each factor independent of \(X_i\)
+has nonzero value almost surely in the remaining coordinates.
+On every such slice the circular mean tends to infinity by the
+leading term of the polynomial. Thus \(w_i\) is nonconstant by
+monotone convergence. For strictly decreasing \(\varphi\) the
+covariance is then strictly negative. With
+\(\varphi(u)=(u+b)^{-2}\), this proves
+\begin{equation}\label{eq:gpositive}
+ g_M(b)\ge0,\quad
+ g_M(b)>0\ \text{for every }b>0\text{ if }M\text{ is nondiagonal}.
+\end{equation}
+
+\subsection{The directional resolvent equation}
+
+Continue with \(M>0\) and unit diagonal. At fixed \(s>0\) the tilted
+law of \(z=(X_i)_{i=1}^m\) has density proportional to
+\begin{equation}\label{eq:outputlaw}
+ e^{-z^*M^{-1}z}\prod_i |z_i|^{2s}
+\end{equation}
+on \(\C^m\). In this subsection \(E=E_s\) refers to this law.
+For \(a>0\) set
+\begin{align*}
+ H&=(N+aI)^{-1},& h&=H\one,& d_i&=H_{ii},& \mathbf d&=(d_i)_{i=1}^m,\\
+ K(a)&=E[\one^*h],& K_0(a)&=mE_0(U+a)^{-1},&
+ \mathcal D&=E\norm{\mathbf d}^2,& \mathcal D_0&=mE_0(U+a)^{-2}.
+\end{align*}
+We use calligraphic letters here to distinguish these squared
+norms from the inverse-moment deficits. Since
+\((N^{-1})_{ii}=1/u_i\), applying scalar Jensen to the spectral
+measure of \(N^{-1}\) at \(e_i\) and the concave function
+\(x\mapsto x/(1+ax)\) gives the harmonic mean bound
+\begin{equation}\label{eq:harmonic}
+ 0<d_i\le \frac{1/u_i}{1+a/u_i}=\frac1{u_i+a}.
+\end{equation}
+Indeed \(H=N^{-1}(I+aN^{-1})^{-1}\). Squaring and using
+\eqref{eq:dominance} yields
+\begin{equation}\label{eq:Dgap}
+ \mathcal D_0-\mathcal D\ge g_M(a)\ge0 .
+\end{equation}
+This controls the diagonal. The next identity brings the
+off-diagonal entries into a squared norm.
+
+\begin{lemma}\label{lem:resolvent}
+The difference \(B(a)=K(a)-K_0(a)\) satisfies
+\begin{equation}\label{eq:ode}
+ (s+a)B-\frac a2 B'
+   =\frac a2\left(\mathcal D_0-\mathcal D+
+                      E\norm{h-\mathbf d}^2\right) .
+\end{equation}
+In particular
+\begin{equation}\label{eq:Bres}
+ B(a)\ \ge\ \int_a^\infty e^{-2(b-a)}(a/b)^{2s} g_M(b)\dd b
+       \ \ge\ 0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use the complex Euler derivative \(R_i=z_i\partial_{z_i}\) and
+the coordinate projection \(E_{ii}=e_i e_i^*\). Only the right
+diagonal in \eqref{eq:N} is differentiated. Hence
+\begin{equation}\label{eq:euler}
+ R_iN=NE_{ii},\qquad R_i h=-HNE_{ii}h,\qquad
+ R_i h_i=(ad_i-1)h_i,
+\end{equation}
+using \(HN=I-aH\). Also
+\(R_i(z^*M^{-1}z)=(\one^*N)_i\), the \(i\)-th column sum.
+Writing \(p_s\) for the normalized density in \eqref{eq:outputlaw},
+integrate \(\partial_{z_i}(z_i h_i p_s)\). The derivative of
+\(z_i\) supplies the extra one in
+\begin{equation}\label{eq:euleribp}
+ E[R_i h_i]=E\big[\big((\one^*N)_i-s-1\big)h_i\big].
+\end{equation}
+
+For justification, use smooth cutoffs at \(|z_j|=\epsilon\) and
+\(\norm z=R\) as in Lemma~\ref{lem:radial}. The Euler derivative
+of an inner cutoff vanishes for \(j\ne i\) and is uniformly
+bounded on the transition annulus for \(j=i\). The bound
+\(\norm h\le\sqrt m/a\) and vanishing annular mass remove this
+term. At infinity the positive definite precision gives Gaussian
+decay, and all other integrands are bounded by constants times
+\(1+\norm z^2\) at fixed \(a\) by \eqref{eq:euler}. Thus both
+cutoffs can be removed.
+
+Sum \eqref{eq:euleribp}, substitute \eqref{eq:euler} and use
+\(Nh=\one-ah\). Taking real parts gives
+\[
+ m=(s+a)K+aE[\re(\mathbf d^*h)] .
+\]
+Differentiation in \(a\) yields \(K'=-E\norm h^2\), since
+\(H'=-H^2\) and \(\norm H\le1/a\) imply uniform bounds for both
+\(H\) and its derivative on compact positive intervals. Polarization gives
+\begin{equation}\label{eq:K}
+ m=(s+a)K+\frac a2\big(\mathcal D-K'-E\norm{h-\mathbf d}^2\big).
+\end{equation}
+For the identity covariance the tilted \(u_i\) are independent
+copies of \(U\), \(N=\diag(u_i)\) and \(h=\mathbf d\).
+Subtract its equation \eqref{eq:K}, with \(K_0'=-\mathcal D_0\),
+from the displayed identity to obtain \eqref{eq:ode}.
+
+The integrating factor gives
+\[
+ \frac{\mathrm d}{\mathrm da}\{e^{-2a}a^{-2s}B(a)\}
+ =-e^{-2a}a^{-2s}
+    \left(\mathcal D_0-\mathcal D+E\norm{h-\mathbf d}^2\right).
+\]
+Since \(0\le K,K_0\le m/a\), the product on the left tends to
+zero at infinity. Integration from \(a\) to infinity and
+\eqref{eq:Dgap} give \eqref{eq:Bres}.
+\end{proof}
+
+\subsection{From the resolvent to the logarithm}
+
+For \(x>0\),
+\[
+ \log x=\int_0^\infty\left(\frac1{1+a}-\frac1{x+a}\right)\dd a .
+\]
+At fixed \(x\) the integrand has constant sign. Every integral
+over a truncated interval is therefore bounded in modulus by
+\(|\log x|\). The Rayleigh quotient of \eqref{eq:N} bounds each
+eigenvalue of \(N\) between
+\[
+ \lambda_{\min}(M^{-1})\min_i u_i
+ \quad\text{and}\quad \lambda_{\max}(M^{-1})\max_i u_i .
+\]
+Its absolute logarithm is at most \(C_M+\sum_i|\log u_i|\).
+This is integrable by \eqref{eq:outputlaw}, using the powers at
+zero and Gaussian decay at infinity. The spectral weights for
+\(\one\) sum to \(m\). The reference law also has finite absolute
+logarithmic moment. Applying Fubini on compact positive intervals
+and then dominated convergence to the two logarithms proves
+\begin{equation}\label{eq:logdiff}
+ m\psi(1+s)-E[\one^*(\log N)\one]
+       =\int_0^\infty B(a)\dd a\ge0 .
+\end{equation}
+Here one can take increasing intervals on the right by
+\eqref{eq:Bres}. In particular the improper integral is finite.
+
+For the unit-diagonal normalization, \(L'(s)=E\sum_i\log u_i-m\psi(1+s)\).
+Take expectations in \eqref{eq:deterministic} and apply
+\eqref{eq:logdiff} and \eqref{eq:Bres}. By Tonelli's theorem we
+can keep the entire region \(0<a<b\). Setting \(a=bx\) gives
+\begin{align}
+ \log R(M)-L'(s)
+ &\ge \int_0^\infty B(a)\dd a\notag\\
+ &\ge\int_0^\infty b\,g_M(b)\int_0^1 e^{-2b(1-x)}x^{2s}\dd x\dd b\notag\\
+ &\ge\int_0^\infty\frac{b\,g_M(b)}{2s+2b+1}\dd b .\label{eq:S8}
+\end{align}
+Here \(e^{-2b(1-x)}\ge x^{2b}\) by \(\log x\le x-1\). On \(1\le b\le2\),
+\(b/(2s+2b+1)\ge1/(2s+3)\), proving \eqref{eq:slope} for \(M>0\).
+
+\subsection{Passage to singular covariance}
+
+Suppose \(M\) is singular with unit diagonal. Regularize by
+\(M+\epsilon I\) and restore unit diagonal, setting
+\[
+ M_\epsilon=(M+\epsilon I)/(1+\epsilon).
+\]
+On one Gaussian space \(\C^m\) use
+\(z^{(\epsilon)}=M_\epsilon^{1/2}Z\), also at \(\epsilon=0\).
+By diagonalizing \(M\), the positive square roots converge in
+operator norm and are uniformly bounded for \(0\le\epsilon\le1\).
+The associated products of forms converge uniformly on the
+compact sphere, so \(R(M_\epsilon)\to R(M)>0\). Positivity follows
+because every limiting form is nonzero.
+
+Let \(x_\epsilon=\prod_i|z_i^{(\epsilon)}|^2\).
+For each fixed \(s>0\), both \(x_\epsilon^s\) and
+\(x_\epsilon^s\log x_\epsilon\), with value zero at zero, are
+dominated by a polynomial in \(\norm Z\) independent of \(\epsilon\).
+This follows from the uniform operator bound and boundedness of
+\(x^s|\log x|\) on \(0<x\le1\). Dominated convergence and the
+positive limiting moment give convergence of the logarithmic
+derivatives. For each fixed \(b>0\) the additional inverse squares
+in \(g_{M_\epsilon}(b)\) are bounded by \(b^{-2}\), so these functions
+converge pointwise to \(g_M(b)\). By \eqref{eq:gpositive} we can
+apply Fatou's lemma to the last integral of \eqref{eq:S8}. This gives
+\eqref{eq:slope} without any inverse of the limiting covariance.
+
+Finally \eqref{eq:gpositive} gives a strictly positive gap for
+nondiagonal \(M\). Integrate the slope bound from \(a>0\) to \(b\)
+and use continuity at zero for \(a=0\). If \(a<b\), the strict
+gap on any compact interval inside \((a,b)\) preserves strictness
+at the endpoints. For diagonal \(M\), independence and the
+arithmetic-geometric mean inequality give
+\(Q_s=(\prod_i M_{ii})^s\) and \(R(M)=\prod_i M_{ii}\).
+Restoring the lengths proves \eqref{eq:upper} and all of
+Theorem~\ref{th:slope}. Taking \(a=0,b=1\) and using the elementary
+matching identity \eqref{eq:matching} gives \(P\le R(M)\)
+independently of log-convexity.
+
+\section{Negative powers and inversion}\label{sec:negative}
+
+For negative powers there is a way to recover the independent
+variances without a differential equation. The relevant variables
+are logarithms of Laplace parameters. Each has the reference law up
+to a translation when all the others are fixed. The translations
+are increasing functions of the conditioning variables.
+
+\subsection{The determinant integral and its domain}
+
+For \(p_i>0\) put \(p(S)=\sum_{i\in S}p_i\) and
+\[
+ H(y)=\det\Big(I_d+\sum_i e^{y_i}v_iv_i^*\Big)
+     =\sum_{S\subseteq\{1,\ldots,m\}}\det M[S]\,e^{\sum_{i\in S}y_i},
+\]
+where \(M[S]\) is the principal submatrix and the empty minor is one.
+The expansion follows by moving the rectangular factors across the
+determinant and expanding by columns. Thus the nonzero terms correspond
+exactly to independent subsets of the vectors. For \(x>0\),
+\(\Gamma(p)x^{-p}=\int_{\mathbb R}\exp(py-xe^y)\dd y\). Tonelli's
+theorem followed by Gaussian integration gives
+\begin{equation}\label{eq:mellin}
+ \E\prod_i |v_i^*Z|^{-2p_i}
+ =\frac{Z(p)}{\prod_i\Gamma(p_i)},\qquad
+ Z(p)=\int_{\mathbb R^m}\frac{e^{p\cdot y}}{H(y)}\dd y .
+\end{equation}
+Indeed the added quadratic form changes the Gaussian integral by
+the reciprocal determinant, as one sees by diagonalization.
+
+The integral is finite if and only if
+\begin{equation}\label{eq:rankdomain}
+ p(S)<r(S)\qquad (S\ne\varnothing).
+\end{equation}
+For integral weights the threshold \(t_*\) is the familiar log canonical
+threshold of a hyperplane arrangement; see Musta\c t\u a~\cite{Mustata}
+and Teitler~\cite[Theorem~1.4]{Teitler} for multiplicities. Indeed,
+adding all forms in a given span does not increase the rank. We give
+a direct argument for real weights.
+
+For necessity put \(y_i\in[n,n+1]\) on \(S\) and \(y_i\in[-1,0]\)
+elsewhere. The integral over this box is at least a positive constant
+times \(e^{n(p(S)-r(S))}\); sum over positive integers \(n\).
+Conversely, order the positive coordinates as
+\(z_1=y_{i_1}\ge\cdots\ge z_k=y_{i_k}>0\), put \(z_{k+1}=0\),
+and let \(S_j=\{i_1,\ldots,i_j\}\). Keep a vector whenever
+it increases the rank. The resulting independent set contains exactly
+\(r(S_j)\) of the first \(j\) vectors for every \(j\). Its term alone
+bounds the integrand above by a constant times
+\[
+ \exp\left(-\sum_{j=1}^k (r(S_j)-p(S_j))(z_j-z_{j+1})
+                 -\sum_{y_i\le0}p_i|y_i|\right).
+\]
+On each of the finitely many regions this has exponential decay,
+locally uniform in \(p\) satisfying \eqref{eq:rankdomain}. The empty
+positive list uses just the empty minor. In particular all polynomial
+moments in \(y\) exist and differentiation under the integral is valid.
+
+\subsection{Conditional centering}
+
+Write \(B(p)=\Gamma(p)\Gamma(1-p)\) for \(0<p<1\). In the domain
+\eqref{eq:rankdomain} each \(p_i<1\), so the logarithm of the
+normalized negative moment is
+\[
+ \mathcal L(p)=\log Z(p)-\sum_i\log B(p_i).
+\]
+For comparison, the negative Gaussian product inequalities discussed
+in~\cite[Section~4]{ERR} compare moments with products of marginal
+moments. Here we compare second derivatives after normalization.
+
+\begin{proposition}\label{prop:conditional}
+At every positive \(p\) satisfying \eqref{eq:rankdomain}, the second
+derivative of \(\mathcal L\) in any direction \(h\ge0\) is nonnegative.
+It is strictly positive for \(h_i>0\) for all \(i\) if \(M\) is nondiagonal.
+\end{proposition}
+
+\begin{proof}
+Give \(y\) the probability density \(e^{p\cdot y}/(Z(p)H(y))\).
+For fixed \(y_{-i}=(y_j)_{j\ne i}\), set
+\[
+ T_i=I_d+\sum_{j\ne i}e^{y_j}v_jv_j^*,\qquad
+ b_i=v_i^*T_i^{-1}v_i>0.
+\]
+Since \(H=\det(T_i)(1+b_i e^{y_i})\), the conditional law of
+\(y_i+\log b_i\) has density \(e^{p_i x}/((1+e^x)B(p_i))\), by the
+beta integral. Differentiating that integral gives
+\[
+ m_i=\E[y_i\mid y_{-i}]=(\log B)'(p_i)-\log b_i,\qquad
+ \Var(y_i\mid y_{-i})=(\log B)''(p_i)=:\sigma_i^2 .
+\]
+For \(j\ne i\), differentiation of the inverse gives
+\begin{equation}\label{eq:shiftmono}
+ \partial_{y_j}m_i=\frac{e^{y_j}|v_j^*T_i^{-1}v_i|^2}{b_i}\ge0 .
+\end{equation}
+If \(v_j^*v_i\ne0\), this derivative is positive on an open set:
+take all the other weights sufficiently small so that \(T_i\) is
+close to the identity.
+
+Set \(g_i=y_i-m_i\). Then \(\E[g_i y_j]=\delta_{ij}\sigma_i^2\).
+For \(i\ne j\) we also have
+\[
+ \E[g_i g_j]=-\E[g_i m_j]
+       =-\E\big[\Cov(y_i,m_j\mid y_{-i})\big]\le0 .
+\]
+Indeed, conditionally \(m_j\) is increasing in \(y_i\), so the
+covariance is nonnegative by the two-copy identity. It is strictly
+positive on a set of conditioning variables of positive measure if
+\(v_i^*v_j\ne0\), by \eqref{eq:shiftmono} and positivity of the density.
+All pairings are integrable by conditional Jensen and the second
+moments just established. Expanding the variance of
+\(\sum_i h_i(y_i-g_i)\) now gives the exact comparison
+\begin{align*}
+ \partial_h^2\mathcal L
+ &=\Var\Big(\sum_i h_i y_i\Big)-\sum_i h_i^2\sigma_i^2\\
+ &=\Var\Big(\sum_i h_i m_i\Big)-2\sum_{i<j} h_i h_j\E[g_i g_j].
+\end{align*}
+Both terms have the required sign.
+\end{proof}
+
+\subsection{Crossing zero and reflecting the exponent}
+
+\begin{proof}[Proof of Theorem~\ref{th:dual}]
+For \(t<0\) take \(p_i=-t\alpha_i\). Equations \eqref{eq:mellin}
+and \eqref{eq:rankdomain} give the asserted domain, and
+Proposition~\ref{prop:conditional} applies with \(h=\alpha\).
+The moment is holomorphic for \(\re t>-t_*\): on compact substrips
+use the sum of the integrands at two real exponents just outside
+the substrip as a majorant. The gamma arguments have positive real
+parts there. The normalized moment is positive on the real interval,
+so its logarithm is real analytic, including at zero.
+
+At zero we have, for \(q_{ij}=|v_i^*v_j|^2/(M_{ii}M_{jj})\),
+\begin{equation}\label{eq:origin}
+ L_\alpha'(0)=\sum_i\alpha_i\log M_{ii},\qquad
+ L_\alpha''(0)=2\sum_{i<j}\alpha_i\alpha_j
+                  \sum_{k\ge1}\frac{q_{ij}^k}{k^2} .
+\end{equation}
+The equal-weight formula is also in~\cite{WuPeng}. The marginal
+gamma terms cancel, leaving the covariances of the logarithms.
+For \(U=|X_i|^2,V=|X_j|^2\) their joint Laplace transform is
+\(((1+x)(1+y)-q_{ij}xy)^{-1}\) by the same Gaussian integration
+as in \eqref{eq:mellin}. Use
+\(\log U=\int_0^\infty(e^{-x}-e^{-xU})\dd x/x\), first on truncated
+intervals; the integrals are bounded by \(|\log U|\in L^2\).
+Subtracting the product of the marginal transforms and expanding the
+remaining nonnegative geometric series gives, by monotone convergence,
+\[
+ \Cov(\log U,\log V)=\sum_{k\ge1}q_{ij}^k
+ \left(\int_0^\infty\frac{x^{k-1}}{(1+x)^{k+1}}\dd x\right)^2
+ =\sum_{k\ge1}\frac{q_{ij}^k}{k^2}.
+\]
+This proves strictness at zero. Theorem~\ref{th:ray} handles positive \(t\), and independence
+gives the affine case on the whole interval.
+
+Now let \(M>0\) and all \(\alpha_i=1\), so \(t_*=1\). Write
+\(D_y=\diag(e^{y_i})\). Factoring the determinant gives
+\[
+ H(y)=\det(I_m+M D_y)=\det M\,e^{\sum_i y_i}
+                          \det(I_m+M^{-1}D_{-y}).
+\]
+For \(-1<s<0\) change \(y\) to \(-y\) in \eqref{eq:mellin} with
+\(p_i=-s\); the factors \(B(p_i)=B(1-p_i)\) are unchanged. This
+proves \eqref{eq:dual} there. The two sides are holomorphic on
+\(\re s>-1\) and \(\re s<0\), respectively, so they agree on the
+overlap and together define an entire function. Reflection preserves
+log-convexity and \(M^{-1}\) is diagonal exactly when \(M\) is.
+\end{proof}
+
+\subsection{A consequence for moment representations}
+
+A Stieltjes representation means a probability measure \(\nu_M\) on
+\([0,\infty)\) with moments \(Q_k(M)\), \(k\ge0\). The next observation
+uses the compact sphere to pass from integers to real powers; there
+is no need to assume moment determinacy for a product of exponentials.
+Compare~\cite[Proposition~1.2]{ErikssonPolar}.
+
+\begin{corollary}\label{cor:reciprocal}
+If \(\nu_M\) exists, then \(Q_s(M)=\int x^s\dd\nu_M(x)\) for all
+real \(s>0\). For \(M>0\) a representation exists for \(M\) if and
+only if one exists for \(M^{-1}\). In that case
+\begin{equation}\label{eq:reciprocal}
+ \int \varphi(y)\dd\nu_{M^{-1}}(y)=\det M\int \varphi(1/x)\,x^{-1}\dd\nu_M(x)
+\end{equation}
+for bounded Borel \(\varphi\), and the least and greatest points of
+the support of \(\nu_M\) are \(1/R(M^{-1})\) and \(R(M)\).
+\end{corollary}
+
+\begin{proof}
+By \eqref{eq:limit} a representing variable \(T\) has essential
+supremum \(R(M)\). Realize the forms in \(\C^m\) and take \(U\)
+uniform on the unit sphere there, independent of \(T\). Applying
+\eqref{eq:polar} to \(M\) and to \(I_m\) cancels the common radial
+factor and shows that
+\[
+ |f(U)|^2\quad\text{and}\quad T\prod_i|U_i|^2
+\]
+have the same integer moments. Both are bounded, so polynomial
+approximation gives equality in law. Taking positive real moments
+and reinstating the radial factor proves the first assertion.
+
+Suppose now \(M>0\). Then \(T>0\) almost surely by the same identity
+in law. For \(V=\log(R(M)/T)\ge0\), the Laplace transform
+\(\E e^{-sV}=R(M)^{-s}Q_s(M)\), \(s>0\), extends to an entire function.
+Differentiate at positive \(s\) and let \(s\downarrow0\). Monotone
+convergence identifies every Taylor coefficient at zero with
+\((-1)^k\E V^k/k!\). Hence for every \(r>0\) the Taylor series at
+\(-r\) sums to \(\E e^{rV}\), again by monotone convergence. Thus the
+moment identity holds also for negative real powers. By \eqref{eq:dual}
+the right side of \eqref{eq:reciprocal} defines a probability measure
+with the required moments. Its greatest support point is \(R(M^{-1})\),
+so the essential infimum of \(T\) is \(1/R(M^{-1})\). Compact support
+gives uniqueness, and interchanging the two matrices proves the converse.
+\end{proof}
+
+\begin{corollary}[Decay at the sphere maximum]\label{cor:decay}
+For positive diagonal put \(D_0=\prod_i M_{ii}\) and
+\(c_M=\tfrac7{24}(1-D_0/R(M))\). As \(s\to\infty\),
+\begin{equation}\label{eq:decay}
+ \liminf_{s\to\infty}s^2 L''(s)\ge c_M,\qquad Q_s(M)/R(M)^s=O(s^{-c_M}).
+\end{equation}
+If \(M\) is nondiagonal, then \(c_M>0\) and any representing measure
+has no atom at its upper endpoint. For \(M>0\) nondiagonal it has
+no atom at either endpoint.
+\end{corollary}
+
+\begin{proof}
+Normalize to unit diagonal; both ratios in the statement are invariant.
+Write \(R=R(M)\) after normalization. Off the diagonal, \eqref{eq:origin},
+strict convexity and \eqref{eq:sandwich} give \(\log R\ge L(1)>0\).
+By Theorems~\ref{th:curv} and~\ref{th:slope},
+\(H(s)=s\log R-L(s)\) is nonnegative, nondecreasing and concave.
+The lower bound of \eqref{eq:weighted} with every weight equal to \(s\)
+gives \(e^{-H(s)}\ge\Gamma(1+ms)/(m^{ms}\Gamma(1+s)^m)\), so
+\(H(s)=O(\log s)\) by Stirling's formula. Thus
+\(0\le H(s)-H(s-1)\le H(s)/s\) for \(s>1\).
+
+Set \(x_i=s/u_i\), where \(u_i=|X_i|^2\). By \eqref{eq:dominance}
+applied first to bounded truncations,
+\[
+ E_s(x_i-1)_+\le E_0(s/U-1)_+\le (E_0(s/U-1)^2)^{1/2}=1/\sqrt{s-1}.
+\]
+Clipping each \(x_i\) at one gives
+\(\sum_i(1-x_i)\ge 1-\prod_i x_i-\sum_i(x_i-1)_+\).
+The product removes one power of every factor simultaneously, so
+\[
+ D(s)\ge 1-\frac{Q_{s-1}}{Q_s}-\frac{m}{\sqrt{s-1}},\qquad
+ \frac{Q_{s-1}}{Q_s}=R^{-1}e^{H(s)-H(s-1)}=R^{-1}+O((\log s)/s).
+\]
+Retaining the first lower bound in \eqref{eq:twelve} when deriving
+\eqref{eq:factor} gives, for \(s\ge1\),
+\[
+ -s^2H''(s)=s^2L''(s)\ge(5\rho/12-1/8)D(s)
+       =\frac{7s-3}{24(s+1)}D(s).
+\]
+Thus \(-H''(s)\ge c_M/s^2-O(s^{-5/2})\).
+Since \(H'\ge0\), integration to infinity gives
+\(H'(s)\ge c_M/s-O(s^{-3/2})\). Integrating once more proves
+\eqref{eq:decay}. The atom at \(R\) has mass \(\lim_k Q_k/R^k\);
+for the other endpoint apply \eqref{eq:reciprocal}.
+\end{proof}
+
+\appendix
+\section{A finite-dimensional proof at the first center}\label{sec:center}
+
+The comparison \(Q_2\ge P^2\) is the classical \(k=2\) case of
+Pate~\cite{Pate}, or the first midpoint inequality for the sequence
+starting at \(Q_0\). We give a separate proof to check the factorial
+normalization and the equality condition. Its trace squares are
+related to the two-factor coefficient formula of
+Eriksson~\cite{ErikssonTwo}, Theorem~1.2. We work entirely with
+derivatives of the split polynomial and \eqref{eq:monomial}.
+
+Assume \(P>0\), put \(p=f/\sqrt P\), and use the Gaussian norm
+without the tilt. For \(0\le j\le m\) form the matrix
+\begin{equation}\label{eq:Cj}
+ (C_j)_{\alpha\beta}
+       =\frac{\partial^{\alpha+\beta}p(0)}{\sqrt{\alpha!\,\beta!}},
+ \qquad |\alpha|=m-j,\quad |\beta|=j,
+\end{equation}
+where \(\partial^\alpha=\prod_k\partial_{z_k}^{\alpha_k}\).
+These are the coefficient matrices of the bihomogeneous pieces
+of \(p(z+w)\) in the orthonormal monomials in \(z,w\).
+
+\begin{lemma}\label{lem:gram}
+One has
+\begin{equation}\label{eq:traces}
+ \norm{p^2}_2^2=\sum_{j=0}^m \tr\big((C_j^* C_j)^2\big),\qquad
+ \tr(C_j^* C_j)=\binom mj,\qquad \rank C_j\le\binom mj .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For a polynomial \(h\) write \(\mathcal M_h\) for multiplication by
+\(h\). On polynomials its adjoint is \(\bar h(\partial)\), with
+the bar conjugating the coefficients, by \eqref{eq:monomial}.
+Leibniz's rule gives the operator identity
+\begin{equation}\label{eq:normal}
+ \mathcal M_p^*\mathcal M_p
+ =\sum_\alpha\frac{1}{\alpha!}\,
+    \mathcal M_{\partial^\alpha p}\mathcal M_{\partial^\alpha p}^* .
+\end{equation}
+Indeed, for a monomial \(\partial^\nu\) in the adjoint, the term
+with \(\alpha\) derivatives on the multiplier has coefficient
+\(\binom{\nu}{\alpha}\). It is exactly the coefficient obtained
+by differentiating the symbol of that monomial by \(\alpha\)
+and dividing by \(\alpha!\).
+
+Take the quadratic form of \eqref{eq:normal} at \(p\). For
+\(|\alpha|=m-j\), the coefficients of
+\(h_\alpha=\partial^\alpha p/\sqrt{\alpha!}\) in the normalized
+monomials of degree \(j\) form row \(\alpha\) of \(C_j\). The
+coefficient of \(z^{\alpha'}/\sqrt{\alpha'!}\) in
+\(\mathcal M_{h_\alpha}^*p\) is
+\[
+ \sum_{|\beta|=j}\overline{(C_j)_{\alpha\beta}}
+                         (C_j)_{\alpha'\beta}.
+\]
+Summing the squared moduli over \(\alpha,\alpha'\) gives
+\(\tr((C_j C_j^*)^2)=\tr((C_j^* C_j)^2)\), proving the first
+identity.
+
+If \(p_\nu\) is the coefficient of \(z^\nu\) in \(p\), its
+contribution to \(\tr(C_j^*C_j)\) is
+\[
+ |p_\nu|^2\nu!\sum_{\substack{\beta\le\nu\\|\beta|=j}}
+             \binom{\nu}{\beta}
+       =|p_\nu|^2\nu!\binom mj
+\]
+by extracting the coefficient of \(x^j\) in
+\(\prod_k(1+x)^{\nu_k}\). Sum over \(\nu\) and use
+\(\norm p_2=1\). Finally, to obtain the part of \(p(z+w)\) of
+degree \(j\) in \(w\), choose the \(j\) factors supplying \(w\).
+Each choice gives a product of a polynomial in \(z\) and one
+in \(w\), hence a coefficient matrix of rank at most one.
+There are \(\binom mj\) choices.
+\end{proof}
+
+Cauchy--Schwarz on the nonzero eigenvalues now gives
+\[
+ \tr\big((C_j^*C_j)^2\big)
+    \ge \frac{\big(\tr(C_j^*C_j)\big)^2}{\rank C_j}\ge\binom mj .
+\]
+It follows from \eqref{eq:matching} and \eqref{eq:traces} that
+\begin{equation}\label{eq:first}
+ \frac{Q_2}{P^2}=2^{-m}\norm{p^2}_2^2
+        \ge 2^{-m}\sum_{j=0}^m\binom mj=1 .
+\end{equation}
+For example, two coincident unit forms give \(p=z_1^2/\sqrt2\).
+The three trace squares are \(1,4,1\), and \eqref{eq:first}
+gives \(Q_2/P^2=3/2\). In the minimal one-dimensional span,
+\(C_1\) is a \(1\times1\) matrix. Its rank is one, strictly below
+the combinatorial upper bound \(\binom{2}{1}=2\).
+
+In general equality forces equality at \(j=1\). All nonzero
+eigenvalues of \(C_1^*C_1\) must then equal one and their number
+must be \(m\). Thus it is an orthogonal projection. Its quadratic
+form on a unit vector \(v\) equals \(\norm{\partial_v p}_2^2\)
+with \(\partial_v=\sum_jv_j\partial_{z_j}\), by \eqref{eq:Cj}.
+In coordinates with first axis \(v_i/\norm{v_i}\), this value is
+\(\sum_\nu \nu_1|p_\nu|^2\nu!\), the mean first-coordinate degree.
+All degrees in the support are at least one. If a second factor
+is nonorthogonal to \(v_i\), multiplication of the leading
+coefficients shows that a degree at least two occurs. The mean
+then exceeds one, contradicting the projection bound. Conversely,
+a diagonal Gram matrix gives equality by independence. This
+proves the full equality statement for positive diagonal.
+
+\section{Exact rational verification and worked families}\label{sec:exact}
+
+The proofs of Theorems~\ref{th:curv}--\ref{th:dual} are analytic.
+We describe the finite calculations in the standalone program
+\texttt{verify.py}. They check algebraic identities and give
+independent values or bounds on specified families. In particular,
+the computations with a real exponent enclose the curvature of
+the moment itself, without estimating a second derivative by
+finite differences.
+
+\subsection{Symbolic calculations and their scope}
+
+The program represents a rational expression by two sparse
+polynomials over \(\mathbb Q\). It differentiates by the quotient
+rule and checks identities by comparing all coefficients after
+clearing denominators. For example, given the value and first two
+derivatives of \(\beta\) at \(u\), it substitutes the Taylor polynomial
+\[
+ \beta_0+(X\bar X-u)\beta_1+
+            \tfrac12(X\bar X-u)^2\beta_2
+\]
+for \(\beta(X\bar X)\) in \(U_0=X\beta(X\bar X)\). It then applies
+the operator in \eqref{eq:weakop}, treating \(X,\bar X\) as
+independent variables, and sets \(\bar X=u/X\).
+The result must be
+\(X(\beta_0+(u-s-2-r)\beta_1-u\beta_2)\).
+Other coefficient checks cover the kernel equation, the comparison
+polynomial for \(h\), the two square completions, the cancellation
+in \eqref{eq:J0}, the endpoint estimates, the ray coefficients and
+the resolvent equation. Sign tests use factored differences or
+rational constants. For instance, for \(0\le u\le v\) and \(h>0\),
+\[
+ \frac{u}{u+h}-\frac{u}{v}\frac{v}{v+h}
+       =\frac{u(v-u)}{(u+h)(v+h)}
+       \qquad(v>0)
+\]
+checks the chord comparison in \eqref{eq:envelope}. The symbolic
+checks include the two coefficient comparisons in
+Lemma~\ref{lem:margin} and the numerator of \(F_s(\tau+)\).
+The branch tests take \(s=i/50\), \(1\le i\le150\), and
+\(u=\tau j/20\), \(1\le j\le39\), using the right derivative
+at the switch. These are \(5{,}850\) rational evaluations.
+The analytic argument supplies the domains, positivity of the
+denominators, integrations by parts and limiting operations.
+
+\subsection{Coincident factors}
+
+For \(m\) identical unit forms and \(s>0\), \(|X_1|^2\) under \(\mu_s\) has a
+gamma distribution of shape \(1+ms\). In a larger ambient space
+\(\C^d\), the tilt leaves the \(d-1\) orthogonal Gaussian coordinates
+unchanged, so the full squared radius has gamma shape \(d+ms\).
+The common coordinate alone gives
+\begin{equation}\label{eq:coincident}
+ Q_s=\frac{\Gamma(1+ms)}{\Gamma(1+s)^m},\qquad
+ L''(s)=m^2\psi'(1+ms)-m\ps,\qquad D(s)=m-1 .
+\end{equation}
+For \(x>0\) we use the rational tail bounds
+\begin{equation}\label{eq:trigamma}
+ \frac1{x+n}\le
+ \psi'(x)-\sum_{j=0}^{n-1}\frac1{(x+j)^2}
+ \le\frac1{x+n}+\frac1{(x+n)^2}.
+\end{equation}
+Indeed the beta integral gives
+\[
+ \int_0^N t^{x-1}(1-t/N)^N\dd t
+         =\frac{N^x N!}{\prod_{j=0}^N(x+j)} .
+\]
+Extend the integrand by zero outside \((0,N)\). Since
+\((1-t/N)^N\le e^{-t}\) there, the integral and its first two
+\(x\)-derivatives converge to the corresponding gamma integrals.
+On a compact interval \(0<a\le x\le b\) a common majorant is
+\((t^{a-1}+t^{b-1})(1+|\log t|^2)e^{-t}\).
+Taking two logarithmic derivatives gives the series
+\(\psi'(x)=\sum_{j\ge0}(x+j)^{-2}\), and integral comparison
+gives \eqref{eq:trigamma}. This also gives \(\psi'(1)=\pi^2/6\)
+by the Basel sum. The program uses \(n=256\) for the enclosures,
+including the comparison at \(s=1/10\) in Section~\ref{sec:intro}.
+
+\subsection{Two forms and the obstruction at full rank}\label{sec:pair}
+
+For two unit forms let \(q=|v_1^*v_2|^2\in(0,1)\), and rotate
+one phase so that the correlation is \(\sqrt q\). For \(a,b>-1\)
+write
+\[
+ Q(a,b)=\frac{\E[|X_1|^{2a}|X_2|^{2b}]}
+                 {\Gamma(1+a)\Gamma(1+b)} .
+\]
+The covariance is positive definite, so a bounded density near
+zero in each coordinate and Gaussian decay give this full range.
+Put \(|X_1|^2=(1-q)x\), \(|X_2|^2=(1-q)y\). The angular
+exponential in the joint Gaussian density is the product of two
+exponentials with arguments \(\sqrt{qxy}\,e^{\pm\ii\theta}\).
+Their absolutely convergent expansions leave only equal powers
+after angular integration. The determinant factor \(1/(1-q)\)
+and the two radial changes therefore give density
+\[
+ (1-q)e^{-x-y}\sum_{j=0}^\infty\frac{(qxy)^j}{(j!)^2}\dd x\dd y.
+\]
+By nonnegativity we can integrate the terms individually. For
+\((x)_j=x(x+1)\cdots(x+j-1)\), with \((x)_0=1\), this gives
+\begin{equation}\label{eq:pair}
+ Q(a,b)=(1-q)^{1+a+b}
+    \sum_{j\ge0}\frac{(1+a)_j(1+b)_j}{(j!)^2}q^j
+       =\sum_{j\ge0}\binom aj\binom bj q^j .
+\end{equation}
+
+For completeness, the second equality is Euler's transformation
+in this case. Call the first series without its prefactor \(G\).
+The ratio of consecutive coefficients gives
+\[
+ q(1-q)G''+[1-(3+a+b)q]G'-(1+a)(1+b)G=0 ,
+\]
+with derivatives in \(q\). Substituting \(Q=(1-q)^{1+a+b}G\)
+gives
+\[
+ q(1-q)Q''+[1+(a+b-1)q]Q'-abQ=0 .
+\]
+The Taylor coefficients \(c_j\) at zero satisfy
+\(c_0=1\), \((j+1)^2c_{j+1}=(j-a)(j-b)c_j\). This determines the
+falling-binomial series, including terminating cases. Both series
+converge locally uniformly on \(|q|<1\) by their recurrences.
+
+Take \(a=b=s>0\), \(b_j=\binom sj\) and \(Q_s=Q(s,s)\).
+The shift \(s-1>-1\) is allowed. Since
+\(\binom{s-1}j=(s-j)b_j/s\),
+\begin{equation}\label{eq:falling}
+ sE_s|X_1|^{-2}=\frac{Q(s-1,s)}{Q_s},\qquad
+ D_1(s)=D_2(s)=\frac{\sum_{j\ge1} j b_j^2 q^j}{sQ_s}.
+\end{equation}
+For \(0<s<1\) and \(j\ge1\) write
+\[
+ b_j=(-1)^{j-1}\frac{s}{j}\prod_{h=1}^{j-1}(1-s/h).
+\]
+Each of the \(j\) affine factors before division by \(j\), and
+each first derivative, has modulus at most one. Thus
+\(|b_j|\le s/j\), \(|\partial_s b_j|\le1\) and
+\(|\partial_s^2 b_j|\le j-1\). In particular
+\(|\partial_s^2(b_j^2)|\le4\), giving geometric domination for
+both differentiations. Now
+\(1\le Q_s\le1+s^2q/(1-q)\), and retaining the \(j=1\) term of
+\eqref{eq:falling} yields
+\begin{equation}\label{eq:separation}
+ L''(s)\le\frac{4q}{1-q},\qquad
+ \frac{D(s)}{12s^2}\ge\frac{q}{6s(1+s^2q/(1-q))}.
+\end{equation}
+For any fixed \(q\in(0,1)\) the first bound stays finite and the
+second diverges at zero. In particular \(v_1=(1,0)^{\top}\),
+\(v_2=(1,1)^{\top}/\sqrt2\) give \(q=1/2\), determinant
+\(1/2\), and at \(s=1/100\)
+\[
+ L''(s)\le4<\frac{250000}{30003}\le\frac{D(s)}{12s^2}.
+\]
+This establishes the full-rank obstruction without taking a limit
+of singular examples.
+
+\subsection{Rational enclosures on rays}
+
+The rising series in \eqref{eq:pair} is particularly useful for
+rational enclosures. Take \(t,\alpha_i>0\), \(s_i=t\alpha_i\) for \(i=1,2\), and
+write
+\[
+ A_j(t)=q^j\prod_{k=1}^j
+       (1+t\alpha_1/k)(1+t\alpha_2/k),\qquad G(t)=\sum_{j\ge0}A_j(t).
+\]
+Then \(Q(s_1,s_2)=(1-q)^{1+s_1+s_2}G(t)\). The logarithm of
+the prefactor is affine in \(t\). The two gamma integrals with
+one exponent lowered give
+\begin{equation}\label{eq:shift}
+ s_i E_\alpha |X_i|^{-2}
+       =\frac{\sum_{j\ge0} A_j(t)s_i/(s_i+j)}{(1-q)G(t)} .
+\end{equation}
+With \(s=s_i\), the factor \(s/(s+j)\) in \eqref{eq:shift} is the ratio
+\(r_j=(s)_j/(1+s)_j\). Starting from \(r_0=1\), the program checks
+the recurrence \(r_j=r_{j-1}(s+j-1)/(s+j)\) against the closed form
+and expands both products to verify \((1+s)_j r_j=(s)_j\)
+for \(0\le j\le8\).
+
+The Taylor coefficients of \(A_j(t+h)\) in \(h\) are nonnegative.
+Write \(a_{j,r}\) for the coefficient of \(h^r\), \(r=0,1,2\).
+For \(j>n\), the sum of these first three coefficients is
+at most \(\theta\) times the preceding sum, where
+\[
+ \theta=q\prod_{i=1}^2\left(1+\frac{(t+1)\alpha_i}{n+1}\right).
+\]
+Indeed, multiply the degree-two truncation by the next quadratic
+factor, drop degrees above two and evaluate at \(h=1\).
+The same geometric bound with the full polynomials at \(h=1\)
+proves locally uniform convergence for \(|h|\le1\) once
+\(\theta<1\), justifying the Taylor calculation.
+
+Let \(g_r=\sum_{j=0}^n a_{j,r}\) and
+\(\epsilon=(a_{n,0}+a_{n,1}+a_{n,2})\theta/(1-\theta)\).
+For \(\theta<1\) the omitted sums for every \(r\le2\) and each
+numerator in \eqref{eq:shift} lie in \([0,\epsilon]\).
+In particular
+\begin{align*}
+ \frac{2g_2}{g_0+\epsilon}
+   -\left(\frac{g_1+\epsilon}{g_0}\right)^2
+ &\le L_\alpha''(t)\\
+ &\le \frac{2(g_2+\epsilon)}{g_0}
+     -\left(\frac{g_1}{g_0+\epsilon}\right)^2 .
+\end{align*}
+The same endpoint arithmetic encloses the deficits. The program
+takes \(n=72+6\lceil t\rceil\) for equal unit weights, and
+\(n=72+6\lceil(t+1)\max_i\alpha_i\rceil\) for the other rays.
+It checks \(\theta<1\) for each input. At integral \(a=b=k\)
+it also compares with the terminating sums
+\(\sum_j\binom kj^2q^j\) and \(\sum_j\binom{k-1}j\binom kj q^j\)
+for \(Q(k,k)\) and \(Q(k-1,k)\). Equivalently these sums count
+the repeated Gram matchings by the common number of crossings
+in each direction, with the permutations within types divided out.
+
+For the full-rank example in Appendix~\ref{sec:pair}, the independent
+enclosures give
+\[
+ \frac{1153}{1000}<L''(1/100)<\frac{1154}{1000},\qquad
+ \frac{68}{10000}<D_i(1/100)<\frac{69}{10000}.
+\]
+For \(q=4/9\), \(t=7/8\), \((\alpha_1,\alpha_2)=(1/3,2)\),
+one has \((s_1,s_2)=(7/24,7/4)\). The two terms on the
+right of \eqref{eq:ray} use different coefficients. Their sum is
+less than \(28/1000\), whereas
+\(248/1000<L_\alpha''(t)<249/1000\).
+In all the tested rank-one, pair and unequal-weight cases the
+curvature lower endpoint exceeds the upper bound for the
+appropriate sum of deficits with its full coefficients.
+
+\subsection{Two expansions on a cycle}
+
+For \(m\ge3\) consider the \(m\) forms
+\[
+ 2z_i+\xi_i z_{i+1}\quad(1\le i\le m),\qquad
+ z_{m+1}=z_1,\quad \xi_1=\cdots=\xi_{m-1}=1,\quad
+ \xi_m=e^{\ii\theta}.
+\]
+The coefficient matrix is invertible, since a vector in its kernel
+would satisfy \(|z_{i+1}|=2|z_i|\) around the cycle. The Gram
+matrix has diagonal \(5\), entries of modulus \(2\) between
+neighbors, and zero elsewhere off the diagonal. The condition
+\(m\ge3\) ensures that each neighboring pair shares just one
+coordinate. For \(m=1\) the two terms use the same variable.
+For \(m=2\) both coordinates are shared, and when \(\xi_2=-1\)
+the rows \((2,1),(-1,2)\) are orthogonal with Gram matrix \(5I_2\).
+
+First expand \(f^k\) and its conjugate. Let \(j_r\) count the
+choices of the forward term in row \(r\). The degree at vertex
+\(r\) is \(k+j_{r-1}-j_r\). Matching these degrees in the two
+expansions forces the second list of counts to be \(j_r-l\)
+for a single integer \(l\). For \(0\le l\le k\), the coefficient
+of \(e^{\ii l\theta}\) in the squared norm is \(\tr(T_l^m)\), where
+\begin{equation}\label{eq:Tcycle}
+ (T_l)_{ij}=\binom kj\binom{k}{j-l}2^{2k-2j+l}(k+i-j)!,
+                   \qquad l\le i,j\le k .
+\end{equation}
+The factorial comes from \eqref{eq:monomial}, and the trace
+identifies the final count with the initial one. Division by
+\((k!)^m\) gives the corresponding coefficient in \(Q_k\).
+
+Alternatively, count the assignments in the permanent by target
+type. For \(k\) identical columns of each type, the \(k!\) possible
+orders of their labels cancel the normalization, giving
+\[
+ Q_k=[t_1^k\cdots t_m^k]\prod_{r=1}^m\Big(\sum_j M_{rj}t_j\Big)^k .
+\]
+On each edge the number of forward choices minus the number of
+backward choices is constant by conservation at a vertex. This
+common difference \(l\) supplies the phase \(e^{\ii l\theta}\),
+since \(M_{r,r+1}=2\xi_r\). For adjacent backward counts \(i,j\),
+the row sends \(i\) choices backward and \(j+l\) forward. The
+coefficient is therefore \(\tr(V_l^m)\), with
+\begin{equation}\label{eq:Vcycle}
+ (V_l)_{ij}=
+ \begin{cases}
+ \displaystyle \binom{k}{n}\binom ni 2^n 5^{k-n},& n=i+j+l\le k,\\
+ 0,&i+j+l>k,
+ \end{cases}\qquad 0\le i,j\le k-l .
+\end{equation}
+The program compares \(\tr(T_l^m)=(k!)^m\tr(V_l^m)\) before
+pairing the opposite differences. Their combined multiplier is
+\(2\cos(l\theta)\) for \(l>0\), computed by the cosine recurrence.
+
+The tests use \(m\in\{7,8,9,10,12\}\), \(0\le k\le7\), and
+\(\cos\theta\in\{-1,0,3/5,1\}\). For a direct sphere comparison
+take all coordinates equal to one, except for \(\xi_m=-1\),
+where we take \(z_j=((12+5\ii)/13)^{j-1}\).
+These vectors have squared norm \(m\). The varying phases matter
+already for the negative seven-cycle. Here
+\[
+ P=195609,\qquad Q_2=121627573705,\qquad
+ |f(\one)|^2=9^6<Q_2/P .
+\]
+The varying-phase vector gives a value strictly above \(Q_2/P\).
+The same comparison holds for the indicated vectors in all
+twenty cases. A separate family adjoins orthogonal unit factors to
+a correlated pair. Each added factor contributes exactly one to
+the normalized moment. Four rational squared correlations give
+\(144\) strict midpoint tests at centers \(1\) through \(36\).
+
+\subsection{Matrix and polynomial calculations}
+
+For \eqref{eq:ode} the program checks the symbolic subtraction,
+the integrating factor and \(729\) rational substitutions in the
+two unsubtracted equations. These substitutions test an algebraic
+identity with formal inputs. They do not approximate expectations.
+
+The real symmetric tests use orders \(2,3,4,5,8,10,13\), unit
+diagonal and \(M_{ij}=\pm(-1)^{i+j}/m\) for \(i\ne j\) with a
+common sign. Strict diagonal dominance gives positive definiteness.
+At shifts \(a=1/4,1,7/2\) the \(42\) exact inversions check strict
+inequality in \eqref{eq:harmonic}, polarization, the simplification
+\(-(HN)_{ii}h_i=(ad_i-1)h_i\) in \eqref{eq:euler} and the
+directional resolvent identity
+\[
+ \sum_i(\one^*N)_i h_i=m-a\one^*h .
+\]
+
+To distinguish column sums from row sums, take the Hermitian
+matrix of order two with unit diagonal and \(M_{12}=(3+4\ii)/10\),
+and set \(z=(1+2\ii,3-\ii)^{\top}\). The first column and
+first row of \(N\) sum to \((38-34\ii)/15\) and \((38+34\ii)/15\),
+respectively. Working with dual numbers over \(\mathbb Q(\ii)\),
+the program replaces each \(z_i\) in turn by \(z_i(1+\varepsilon)\),
+holding \(\bar z\) fixed and taking \(\varepsilon^2=0\).
+It propagates the coefficient of \(\varepsilon\) through the
+quadratic form, the scaling \eqref{eq:N}, the two-by-two inverse
+and \(h=H\one\), checking
+\[
+ R_i(z^*M^{-1}z)=(\one^*N)_i,\quad R_iN=NE_{ii},\quad
+ R_i h=-HNE_{ii}h,\quad R_i h_i=(ad_i-1)h_i .
+\]
+At each of the three shifts, inversion of a real block matrix
+independently gives the constant term of \(H\). The program also
+checks strict inequality in \eqref{eq:harmonic}, the directional
+identity above, the reality of its left side and Hermitian polarization
+\[
+ 2\re(\mathbf d^*h)=\norm{\mathbf d}^2+\norm h^2-\norm{h-\mathbf d}^2 .
+\]
+Negative controls reject row sums in either occurrence, left
+multiplication by \(E_{ii}\), transposing \(N\) in \(HN\) and
+interchanging the diagonal factors in \eqref{eq:N}.
+
+For the matrices \eqref{eq:Cj} the program uses Gaussian integer
+coefficients and the unnormalized \(f\). In a row pairing the
+common column factorial is a full factorial. The two row factorials
+under square roots become full factorials on taking squared modulus.
+Thus all traces in \eqref{eq:traces} can be computed rationally.
+Their sum for the trace squares is compared with \(\norm{f^2}_2^2\)
+by direct multiplication, and \(\norm f_2^2\) is compared with
+the permanent by Ryser's inclusion--exclusion formula
+\[
+ \per(M)=\sum_{S\subseteq\{1,\ldots,m\}}(-1)^{m-|S|}
+                   \prod_{i=1}^m\sum_{j\in S}M_{ij}.
+\]
+Indeed, only assignments using every column survive, and these
+are precisely the permutations. The seven families give \(57\)
+derivative levels, including orthogonal, proportional and singular
+examples. Prescribed changes of signs, factors, derivatives and
+test values are checked for rejection. These controls concern
+the finite identities and examples alone.
+
+\subsection{Formal verification in Lean~4}
+
+The companion Lean~4 project \texttt{PateAllOrders} (Lean 4.35.0,
+Mathlib revision \texttt{56a00585}) proves the permanent and sphere
+comparisons of Theorem~\ref{th:per}, the slope and growth comparisons of
+Theorem~\ref{th:slope}, and log-convexity and the criterion for positive
+curvature in Theorems~\ref{th:curv} and~\ref{th:ray}. For quantitative
+curvature its specifications use, in place of \(\kappa(s)\),
+\[
+ K(s)=\begin{cases}
+ \displaystyle\frac{\rho}{s^2}\min\left\{\frac{s}{12\tau},
+ \frac{s^4+4s^3-5s+3}{12(s+2)(s^2+5s+5)}\right\},&0<s<1,\\[5pt]
+ 1/(12s^2),&s\ge1.
+ \end{cases}
+\]
+Here \(\rho=s/(s+1)\), \(\tau=(s+2)/(s+1)\). The small-exponent
+numerator equals \((2s-1)^2(s+1)+s^4+2(1-s)>0\); near zero the
+minimum gives \(K(s)=1/[12(s+2)]\to1/24\). Thus \(0<K\le\kappa\),
+with equality only at one. For the slope gap the formal bound is
+\(\tfrac12 e^{-4}4^{-2s}\int_1^2 g_M(b)\dd b\), obtained by restricting
+\(a,b\) in \eqref{eq:Bres} to \([1/2,1]\times[1,2]\) in \eqref{eq:logdiff}.
+The sharper bounds \eqref{eq:high}, \eqref{eq:ray} and \eqref{eq:slope}, the strict first
+inequality in \eqref{eq:ray} for nondiagonal matrices,
+Corollary~\ref{cor:weighted} and Section~\ref{sec:negative} are
+proved here without a claim of formal verification.
+
+The statements in \texttt{SpecGates.lean} use Mathlib definitions;
+\texttt{Audit.verified\_bundle} collects seven principal proofs and
+28 component proofs. The accompanying audit records a warning-free
+build and axiom reports for 1,460 targets using only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. It also records
+successful replays of the 75,480-declaration export by \texttt{leanchecker},
+\texttt{leanchecker-paranoid} and the Rust checker \texttt{nanoda\_bin}.
+
+\section*{Author Contributions and Use of AI}
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+\bibitem{Ando}
+T.~Ando, Inequalities for permanents,
+\emph{Hokkaido Math. J.} \textbf{10} (1981), Special Issue, 18--36.
+
+\bibitem{BCE}
+F.~Barthe and D.~Cordero-Erausquin, A Gaussian correlation inequality
+for plurisubharmonic functions,
+\href{https://doi.org/10.1214/24-AIHP1492}{\emph{Ann. Inst. Henri Poincar\'e Probab. Stat.}
+\textbf{61} (2025), no.~4, 2911--2920}.
+
+\bibitem{Brualdi}
+R.~A. Brualdi, Permanent of the direct product of matrices,
+\href{https://doi.org/10.2140/pjm.1966.16.471}{\emph{Pacific J. Math.}
+\textbf{16} (1966), no.~3, 471--482}.
+
+\bibitem{Chalmers}
+L.~R. Chalmers, Lean formalisation of Pate's tensor-product permanent
+inequality in dimension three, Zenodo, September 2026.
+\href{https://doi.org/10.5281/zenodo.22658177}{doi:10.5281/zenodo.22658177}.
+
+\bibitem{ERR}
+D.~Edelmann, D.~Richards and T.~Royen, Product inequalities for
+multivariate Gaussian, gamma, and positively upper orthant dependent
+distributions, \href{https://doi.org/10.1016/j.spl.2023.109820}{\emph{Statist. Probab. Lett.}
+\textbf{197} (2023), 109820}; \href{https://arxiv.org/abs/2204.06220}{arXiv:2204.06220}.
+
+\bibitem{ErikssonTwo}
+L.~Eriksson, Resolution of Pate's 1984 Kronecker--permanent conjecture
+for all \(3\times3\) complex positive semidefinite matrices, complete
+\(n=2\) Liang--So--Zhang Gram--compound duality, and the dimension-4
+Bargmann--Fock phase transition, AIRR preprint, December 10, 2026.
+\href{https://airr.science/papers/ARR-2026-7XV7C3HDW39A095M/}{ARR-2026-7XV7C3HDW39A095M}.
+
+\bibitem{ErikssonPolar}
+L.~Eriksson, The Pate--Stieltjes moment phenomenon: exact elliptic
+and hypergeometric Stieltjes measures for real-stable diagonals and
+positive semidefinite permanents, AIRR preprint, December 10, 2026.
+\href{https://airr.science/papers/ARR-2026-4N7VC6EKE2977V5H/}{ARR-2026-4N7VC6EKE2977V5H}.
+
+\bibitem{ErikssonMoments}
+L.~Eriksson, Universal elliptic Stieltjes positivity for all
+\(3\times3\) complex positive semidefinite matrices, refutation of
+real-stable Hamburger positivity in three variables, and all-order
+magic-square double-coset structure, AIRR preprint, December 11, 2026.
+\href{https://airr.science/papers/ARR-2026-7JPD9BK0CY91298T/}{ARR-2026-7JPD9BK0CY91298T}.
+
+\bibitem{ErikssonThree}
+L.~Eriksson, Unconditional resolution of the 1992 Liang--So--Zhang
+Kronecker-permanent conjecture for \(3\times3\) complex positive semidefinite
+matrices, indefinite Hermitian diagonal dominance, and the exact
+all-\((n,m)\) chiral phase-coupling dichotomy, AIRR preprint, December 11, 2026.
+\href{https://airr.science/papers/ARR-2026-6614QW3T7A8G4TSJ/}{ARR-2026-6614QW3T7A8G4TSJ}.
+
+\bibitem{Marcus63}
+M.~Marcus, The permanent analogue of the Hadamard determinant theorem,
+\href{https://doi.org/10.1090/S0002-9904-1963-10975-1}{\emph{Bull. Amer. Math. Soc.}
+\textbf{69} (1963), no.~4, 494--496}.
+
+\bibitem{Marcus66}
+M.~Marcus, Permanents of direct products,
+\href{https://doi.org/10.1090/S0002-9939-1966-0191910-1}{\emph{Proc. Amer. Math. Soc.}
+\textbf{17} (1966), no.~1, 226--231}.
+
+\bibitem{Mustata}
+M.~Musta\c t\u a, Multiplier ideals of hyperplane arrangements,
+\href{https://doi.org/10.1090/S0002-9947-06-03895-5}{\emph{Trans. Amer. Math. Soc.}
+\textbf{358} (2006), no.~11, 5015--5023}.
+
+\bibitem{Pate}
+T.~H. Pate, An inequality involving permanents of certain direct products,
+\href{https://doi.org/10.1016/0024-3795(84)90183-6}{\emph{Linear Algebra Appl.}
+\textbf{57} (1984), 147--155}.
+
+\bibitem{FourForms}
+Project Prometheus II,
+\href{https://github.com/Leo66Gao/solved-conjectures/tree/main/55-pate-order-four}{Pate's
+permanent inequality in order four. A rank-one compression and signed-cycle
+argument}, research draft, December 2026.
+
+\bibitem{Teitler}
+Z.~Teitler, A note on Musta\c t\u a's computation of multiplier ideals of
+hyperplane arrangements,
+\href{https://doi.org/10.1090/S0002-9939-07-09177-0}{\emph{Proc. Amer. Math. Soc.}
+\textbf{136} (2008), no.~5, 1575--1579}; \href{https://arxiv.org/abs/math/0610303}{arXiv:math/0610303}.
+
+\bibitem{WuPeng}
+P.~Wu and Q.~Peng, \emph{Permanental Inequalities of Pate, Liang--So--Zhang, and
+Yuan--Parrilo: Rank Seven, Eventual Log-Convexity, and Rank-Two Tensor Products},
+Zenodo preprint, December 2026.
+\href{https://doi.org/10.5281/zenodo.25175231}{doi:10.5281/zenodo.25175231}.
+
+\bibitem{YP}
+C.~Yuan and P.~A. Parrilo, Maximizing products of linear forms,
+and the permanent of positive semidefinite matrices,
+\href{https://doi.org/10.1007/s10107-021-01616-3}{\emph{Math. Program.}
+\textbf{193} (2022), no.~1, 499--510}; \href{https://arxiv.org/abs/2002.04149}{arXiv:2002.04149}.
+
+\bibitem{FZhang}
+F.~Zhang, An update on a few permanent conjectures,
+\href{https://doi.org/10.1515/spma-2016-0030}{\emph{Special Matrices}
+\textbf{4} (2016), no.~1, 305--316}.
+
+\bibitem{ZLS}
+F.~Zhang, J.~Liang and W.~So, Two conjectures on permanents,
+in J.~A. Dias da Silva, Report on Second Conference of the International
+Linear Algebra Society (Lisbon, 1992),
+\href{https://doi.org/10.1016/0024-3795(94)90513-4}{\emph{Linear Algebra Appl.}
+\textbf{197/198} (1994), 791--844} (pp.~840--844).
+\end{thebibliography}
+\end{document}

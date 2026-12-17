@@ -13,6 +13,10 @@ public import PateAllOrders.Resolvent
 public import PateAllOrders.VarianceTest
 public import PateAllOrders.Diagonal
 public import PateAllOrders.StrictRatios
+public import PateAllOrders.UnifiedCurvature
+public import PateAllOrders.ResolventTriangle
+public import PateAllOrders.WeightedSphere
+public import PateAllOrders.MomentRepresentations
 
 @[expose] public section
 
@@ -383,6 +387,186 @@ theorem resolvent_slope : SpecGate.resolvent_slope := by
   unfold Fock.normalized Fock.R at ht
   rw [Fintype.card_fin] at ht
   exact ht
+
+theorem unified_curvature : SpecGate.unified_curvature := by
+  intro m d hm hd M v hv hp
+  let mi : Nonempty (Fin m) := ⟨⟨0, hm⟩⟩
+  let di : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
+  have h := Fock.unified_curvature_theorem v hv hp
+  have he (s : ℝ) : Fock.productWeight v (fun _ => s) =
+      fun z => Fock.gauss z * ‖Fock.value v z‖^(2*s) := funext (Fock.mixed_const v s)
+  unfold Fock.logMoment Fock.normalized Fock.deficit Fock.inverseDensity Fock.mixedMass
+    Radial.kappaUnif Radial.highCoeff at h
+  simp only [he, Fintype.card_fin] at h
+  exact h
+
+theorem unified_fixed_positive_rays : SpecGate.unified_fixed_positive_rays := by
+  intro m d hm hd M v hv hp α ha
+  let mi : Nonempty (Fin m) := ⟨⟨0, hm⟩⟩
+  let di : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
+  have h := Fock.unified_ray_theorem v hv hp α ha
+  have hray : Fock.rayLog v α = fun t =>
+      Real.log ((∫ z, Fock.gauss z * ∏ i, (‖Fock.herm (v i) z‖^2)^(t * α i)) /
+        ∏ i, Real.Gamma (1 + t * α i)) := by
+    funext t; unfold Fock.rayLog; rw [Fock.ray_weight_eq]; rfl
+  rw [hray] at h
+  unfold Fock.deficit Fock.inverseDensity Fock.mixedMass Fock.productWeight Radial.kappaUnif at h
+  exact h
+
+theorem resolvent_slope_triangle : SpecGate.resolvent_slope_triangle := by
+  intro m d hm hd M v hv hp
+  let mi : Nonempty (Fin m) := ⟨⟨0, hm⟩⟩
+  let di : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
+  dsimp only
+  constructor
+  · intro s hs
+    have ht := Fock.resolved_triangle v hv hp hs
+    unfold Fock.logMoment Fock.normalized Fock.R at ht
+    rw [Fintype.card_fin] at ht
+    exact ht
+  intro a b ha hb
+  have ht := Fock.resolved_growth v hv hp ha hb
+  unfold Fock.normalized Fock.R at ht
+  rw [Fintype.card_fin] at ht
+  exact ht
+
+theorem weighted_sphere : SpecGate.weighted_sphere := by
+  intro m d hm hd M v hv hp α ha
+  let mi : Nonempty (Fin m) := ⟨⟨0, hm⟩⟩
+  let di : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
+  have h := Fock.weighted_sphere_corollary v hv hp α ha
+  unfold Fock.weightedSphereSet Fock.R_ray Fock.U_ray Fock.rayValues Fock.rayProd
+    Fock.Q_ray Fock.mixedMass Fock.productWeight Fock.radiusSq at h
+  exact h
+
+theorem conditional_centering : SpecGate.conditional_centering := by
+  intro m d hm hd M v hv hp
+  let mi : Nonempty (Fin m) := ⟨⟨0, hm⟩⟩
+  let di : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
+  dsimp only
+  refine ⟨fun p hp_pos => ⟨fun hint => ?_, fun hdom => (Fock.mellin_determinant_eq v hv hp hdom).1⟩,
+    fun p hdom => ⟨(Fock.mellin_determinant_eq v hv hp hdom).2, fun h hh =>
+      Fock.conditional_centering v hv hp hdom hh⟩⟩
+  by_contra hnot
+  exact Fock.not_integrable_of_not_rankDomain v hv hp hp_pos hnot hint
+
+theorem origin_curvature_formula : SpecGate.origin_curvature_formula := by
+  intro m d hm hd M v hv hp α ha
+  let mi : Nonempty (Fin m) := ⟨⟨0, hm⟩⟩
+  let di : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
+  have h := Fock.origin_curvature v hv hp ha
+  have hray : Fock.rayLog v α = fun t =>
+      Real.log ((∫ z, Fock.gauss z * ∏ i, (‖Fock.herm (v i) z‖^2)^(t * α i)) /
+        ∏ i, Real.Gamma (1 + t * α i)) := by
+    funext t; unfold Fock.rayLog; rw [Fock.ray_weight_eq]; rfl
+  rw [hray] at h
+  exact h
+
+theorem negative_powers_and_inversion : SpecGate.negative_powers_and_inversion := by
+  constructor
+  · intro m d hm hd M v hv hp α ha
+    let mi : Nonempty (Fin m) := ⟨⟨0, hm⟩⟩
+    let di : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
+    dsimp only
+    have hneg := Fock.ray_negative_theorem v hv hp ha
+    have hray : Fock.rayLog v α = fun t =>
+        Real.log ((∫ z, Fock.gauss z * ∏ i, (‖Fock.herm (v i) z‖^2)^(t * α i)) /
+          ∏ i, Real.Gamma (1 + t * α i)) := by
+      funext t; unfold Fock.rayLog; rw [Fock.ray_weight_eq]; rfl
+    have hwt (t : ℝ) : Fock.rayWeight v α t = fun z => Fock.gauss z * ∏ i, (‖Fock.herm (v i) z‖^2)^(t * α i) :=
+      Fock.ray_weight_eq v α t
+    rw [hray] at hneg
+    simp_rw [hwt] at hneg
+    have hts_pos : 0 < Fock.tStar v α := Fock.tStar_pos v hv hp ha
+    have hts_le : ∀ S : Finset (Fin m), S.Nonempty → Fock.tStar v α ≤ (Fock.spanRank v S : ℝ) / ∑ i ∈ S, α i :=
+      fun S hS => Finset.inf'_le _ (Finset.mem_filter.mpr ⟨Finset.mem_powerset.mpr (Finset.subset_univ S), hS⟩)
+    obtain ⟨S₀, hS₀_mem, hS₀_eq⟩ := Finset.exists_mem_eq_inf'
+      Fock.nonempty_powerset_nonempty
+      (fun S => (Fock.spanRank v S : ℝ) / ∑ i ∈ S, α i)
+    exact ⟨Fock.tStar v α, hts_pos, hts_le,
+      ⟨S₀, (Finset.mem_filter.mp hS₀_mem).2, hS₀_eq⟩, hneg⟩
+  · intro m d d' hm hd hd' M hM v w hv hw
+    let mi : Nonempty (Fin m) := ⟨⟨0, hm⟩⟩
+    let di : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
+    let di' : Nonempty (Fin d') := ⟨⟨0, hd'⟩⟩
+    dsimp only
+    have hent := Fock.entire_reciprocity_theorem hM v hv w hw
+    have hdet_pos : 0 < (M.det).re := (Fock.posDef_det_real_pos hM).1
+    have hM_unit : IsUnit M.det := isUnit_iff_ne_zero.mpr (fun h0 => hdet_pos.ne' (by simp [h0]))
+    have hinv_inv : (M⁻¹)⁻¹ = M := Matrix.inv_eq_right_inv (Matrix.nonsing_inv_mul M hM_unit)
+    have hv' : ∀ i j, (M⁻¹)⁻¹ i j = ∑ x, star (v i x) * v j x := by rw [hinv_inv]; exact hv
+    have hent_inv := Fock.entire_reciprocity_theorem hM.inv w hw v hv'
+    refine ⟨Fock.entireQ v w M, Fock.entireQ w v M⁻¹, hent.1, hent_inv.1, hent.2.1, ?_, ?_,
+      hent.2.2.2.1, hent.2.2.2.2.1, hent.2.2.2.2.2⟩
+    · intro s hs
+      have h1 := hent.2.2.1 s hs
+      unfold Fock.normalized at h1; rw [Fintype.card_fin] at h1; exact h1
+    · intro s hs
+      have h1 := hent_inv.2.2.1 s hs
+      unfold Fock.normalized at h1; rw [Fintype.card_fin] at h1; exact h1
+
+theorem reciprocal_representation : SpecGate.reciprocal_representation := by
+  constructor
+  · intro m d hm hd M v hv
+    let mi : Nonempty (Fin m) := ⟨⟨0, hm⟩⟩
+    let di : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
+    dsimp only
+    intro ν _ hnn hmom
+    have hnorm_v (t : ℝ) : Fock.normalized v t =
+        (∫ z, Fock.gauss z * ‖Fock.value v z‖^(2*t)) / Real.Gamma (1+t)^m := by
+      unfold Fock.normalized; rw [Fintype.card_fin]
+    have hRv : Fock.R v = (m : ℝ)^m * sSup {r : ℝ | ∃ z : Fin d → ℂ, (∑ j, ‖z j‖^2) = 1 ∧ ‖Fock.value v z‖^2 = r} := by
+      unfold Fock.R; rw [Fintype.card_fin]; rfl
+    have hgen := Fock.representing_general_psd v hv hnn
+    simp_rw [hnorm_v, hRv] at hgen
+    exact hgen hmom
+  · intro m d d' hm hd hd' M hM v w hv hw
+    let mi : Nonempty (Fin m) := ⟨⟨0, hm⟩⟩
+    let di : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
+    let di' : Nonempty (Fin d') := ⟨⟨0, hd'⟩⟩
+    dsimp only
+    have hrec := Fock.reciprocal_representation_theorem hM v hv w hw
+    have hent := Fock.entire_reciprocity_theorem hM v hv w hw
+    have hnorm_v (t : ℝ) : Fock.normalized v t =
+        (∫ z, Fock.gauss z * ‖Fock.value v z‖^(2*t)) / Real.Gamma (1+t)^m := by
+      unfold Fock.normalized; rw [Fintype.card_fin]
+    have hnorm_w (t : ℝ) : Fock.normalized w t =
+        (∫ z, Fock.gauss z * ‖Fock.value w z‖^(2*t)) / Real.Gamma (1+t)^m := by
+      unfold Fock.normalized; rw [Fintype.card_fin]
+    have hRv : Fock.R v = (m : ℝ)^m * sSup {r : ℝ | ∃ z : Fin d → ℂ, (∑ j, ‖z j‖^2) = 1 ∧ ‖Fock.value v z‖^2 = r} := by
+      unfold Fock.R; rw [Fintype.card_fin]; rfl
+    have hRw : Fock.R w = (m : ℝ)^m * sSup {r : ℝ | ∃ z : Fin d' → ℂ, (∑ j, ‖z j‖^2) = 1 ∧ ‖Fock.value w z‖^2 = r} := by
+      unfold Fock.R; rw [Fintype.card_fin]; rfl
+    simp_rw [hnorm_v, hnorm_w, hRv, hRw] at hrec hent
+    refine ⟨fun ν _ hnn hmom => ?_, hrec.2⟩
+    have h1 := hrec.1 ν hnn hmom
+    exact ⟨h1.1, ⟨Fock.entireQ v w M, hent.1, hent.2.2.1, h1.2.1⟩, h1.2.2.1, h1.2.2.2⟩
+
+theorem sphere_maximum_decay : SpecGate.sphere_maximum_decay := by
+  constructor
+  · intro m d hm hd M v hv hp
+    let mi : Nonempty (Fin m) := ⟨⟨0, hm⟩⟩
+    let di : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
+    dsimp only
+    have hdec := Fock.sphere_maximum_decay_theorem v hv hp
+    dsimp only at hdec
+    unfold Fock.logMoment Fock.normalized Fock.R at hdec
+    rw [Fintype.card_fin] at hdec
+    exact hdec
+  · intro m d d' hm hd hd' M hM v w hv hw
+    dsimp only
+    intro hnd ν _ hnn hmom
+    let mi : Nonempty (Fin m) := ⟨⟨0, hm⟩⟩
+    let di : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
+    let di' : Nonempty (Fin d') := ⟨⟨0, hd'⟩⟩
+    have hmin := Fock.sphere_minimum_no_atom hM hnd v hv w hw hnn
+    have hnorm_v (t : ℝ) : Fock.normalized v t =
+        (∫ z, Fock.gauss z * ‖Fock.value v z‖^(2*t)) / Real.Gamma (1+t)^m := by
+      unfold Fock.normalized; rw [Fintype.card_fin]
+    have hRw : Fock.R w = (m : ℝ)^m * sSup {r : ℝ | ∃ z : Fin d' → ℂ, (∑ j, ‖z j‖^2) = 1 ∧ ‖Fock.value w z‖^2 = r} := by
+      unfold Fock.R; rw [Fintype.card_fin]; rfl
+    simp_rw [hnorm_v, hRw] at hmin
+    exact hmin hmom
 
 end PateAllOrders
 

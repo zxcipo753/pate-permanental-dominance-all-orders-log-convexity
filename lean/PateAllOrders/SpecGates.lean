@@ -582,6 +582,289 @@ def diagonal_limits : Prop :=
           ∏ i, Real.Gamma (1+t*α i))
         ConvexOn ℝ (Set.Ici 0) Lα ∧ ∀ t : ℝ, 0 < t → iteratedDeriv 2 Lα t = 0)
 
+def unified_curvature : Prop :=
+  ∀ m d : ℕ, 0 < m → 0 < d →
+    ∀ (M : Matrix (Fin m) (Fin m) ℂ) (v : Fin m → Fin d → ℂ),
+    (∀ i j, M i j = ∑ x, star (v i x) * v j x) →
+    (∀ i, 0 < (M i i).re) →
+    let l (i : Fin m) (z : Fin d → ℂ) := ∑ j, star (v i j) * z j
+    let f (z : Fin d → ℂ) := ∏ i, l i z
+    let g (z : Fin d → ℂ) := ∏ j, Real.exp (-(‖z j‖^2)) / π
+    let q (t : ℝ) := (∫ z, g z * ‖f z‖^(2*t)) / Real.Gamma (1+t)^m
+    let L (t : ℝ) := Real.log (q t)
+    let diag := ∀ i j, i ≠ j → M i j = 0
+    let u (i : Fin m) (z : Fin d → ℂ) := ‖l i z‖^2 / (M i i).re
+    let w (s : ℝ) (z : Fin d → ℂ) := g z * ‖f z‖^(2*s)
+    let D (i : Fin m) (s : ℝ) := 1 - s * ((∫ z, w s z / u i z) / (∫ z, w s z))
+    let total (s : ℝ) := ∑ i, D i s
+    let κ (s : ℝ) := 1 / (4 * (1 + s + s^2))
+    let hC (s : ℝ) := (7 * s - 3) / (24 * (s + 1))
+    ContinuousOn L (Set.Ici 0) ∧ ConvexOn ℝ (Set.Ici 0) L ∧
+    ContDiffOn ℝ ⊤ L (Set.Ioi 0) ∧
+    (diag → ∀ s : ℝ, 0 ≤ s → L s = s * Real.log M.permanent.re) ∧
+    ∀ s : ℝ, 0 < s →
+      (∀ i, Integrable (fun z => w s z / u i z) ∧ 0 ≤ D i s ∧
+        (0 < D i s ↔ ∃ j, i ≠ j ∧ M i j ≠ 0)) ∧
+      0 ≤ κ s * total s ∧ κ s * total s ≤ iteratedDeriv 2 L s ∧
+      (¬ diag → 0 < κ s * total s ∧ κ s * total s < iteratedDeriv 2 L s) ∧
+      (1 ≤ s → hC s * total s ≤ s^2 * iteratedDeriv 2 L s ∧
+        (¬ diag → hC s * total s < s^2 * iteratedDeriv 2 L s))
+
+def unified_fixed_positive_rays : Prop :=
+  ∀ m d : ℕ, 0 < m → 0 < d →
+    ∀ (M : Matrix (Fin m) (Fin m) ℂ) (v : Fin m → Fin d → ℂ),
+    (∀ i j, M i j = ∑ x, star (v i x) * v j x) →
+    (∀ i, 0 < (M i i).re) →
+    ∀ α : Fin m → ℝ, (∀ i, 0 < α i) →
+    let l (i : Fin m) (z : Fin d → ℂ) := ∑ j, star (v i j) * z j
+    let g (z : Fin d → ℂ) := ∏ j, Real.exp (-(‖z j‖^2)) / π
+    let w (t : ℝ) (z : Fin d → ℂ) := g z * ∏ i, (‖l i z‖^2)^(t * α i)
+    let L (t : ℝ) := Real.log ((∫ z, w t z) / ∏ i, Real.Gamma (1 + t * α i))
+    let diag := ∀ i j, i ≠ j → M i j = 0
+    let u (i : Fin m) (z : Fin d → ℂ) := ‖l i z‖^2 / (M i i).re
+    let D (t : ℝ) (i : Fin m) := 1 - t * α i * ((∫ z, w t z / u i z) / (∫ z, w t z))
+    let κ (s : ℝ) := 1 / (4 * (1 + s + s^2))
+    ContinuousOn L (Set.Ici 0) ∧ ConvexOn ℝ (Set.Ici 0) L ∧
+    ContDiffOn ℝ ⊤ L (Set.Ioi 0) ∧
+    (diag → ∀ t : ℝ, 0 ≤ t → L t = t * ∑ i, α i * Real.log (M i i).re) ∧
+    ∀ t : ℝ, 0 < t →
+      let lower := ∑ i, (α i)^2 * κ (t * α i) * D t i
+      (∀ i, Integrable (fun z => w t z / u i z) ∧ 0 ≤ D t i ∧
+        (0 < D t i ↔ ∃ j, i ≠ j ∧ M i j ≠ 0)) ∧
+      0 ≤ lower ∧ lower ≤ iteratedDeriv 2 L t ∧
+      (¬ diag → 0 < lower ∧ lower < iteratedDeriv 2 L t)
+
+def resolvent_slope_triangle : Prop :=
+  ∀ m d : ℕ, 0 < m → 0 < d →
+    ∀ (M : Matrix (Fin m) (Fin m) ℂ) (v : Fin m → Fin d → ℂ),
+    (∀ i j, M i j = ∑ x, star (v i x) * v j x) →
+    (∀ i, 0 < (M i i).re) →
+    let l (i : Fin m) (z : Fin d → ℂ) := ∑ j, star (v i j) * z j
+    let f (z : Fin d → ℂ) := ∏ i, l i z
+    let g (z : Fin d → ℂ) := ∏ j, Real.exp (-(‖z j‖^2)) / π
+    let q (t : ℝ) := (∫ z, g z * ‖f z‖^(2*t)) / Real.Gamma (1+t)^m
+    let L (t : ℝ) := Real.log (q t)
+    let R := (m : ℝ)^m * sSup {r : ℝ | ∃ z : Fin d → ℂ,
+      (∑ j, ‖z j‖^2) = 1 ∧ ‖f z‖^2 = r}
+    let diag := ∀ i j, i ≠ j → M i j = 0
+    let u (i : Fin m) (z : Fin d → ℂ) := ‖l i z‖^2 / (M i i).re
+    let w (s : ℝ) (z : Fin d → ℂ) := g z * ‖f z‖^(2*s)
+    let gap (s b : ℝ) := m * ((∫ t in Set.Ioi (0:ℝ), t^s * Real.exp (-t) / (t+b)^2) /
+        Real.Gamma (1+s)) -
+      ∑ i, (∫ z, w s z / (u i z+b)^2) / (∫ z, w s z)
+    (∀ s : ℝ, 0 < s →
+      (∀ b, 0 < b → 0 ≤ gap s b) ∧
+      IntegrableOn (fun b => b * gap s b / (2 * s + 2 * b + 1)) (Set.Ioi 0) ∧
+      0 ≤ (∫ b in (1:ℝ)..2, gap s b) ∧ ((0 < ∫ b in (1:ℝ)..2, gap s b) ↔ ¬diag) ∧
+      0 ≤ (∫ b in Set.Ioi (0:ℝ), b * gap s b / (2 * s + 2 * b + 1)) ∧
+      ((0 < ∫ b in Set.Ioi (0:ℝ), b * gap s b / (2 * s + 2 * b + 1)) ↔ ¬diag) ∧
+      1 / (2 * s + 3) * (∫ b in (1:ℝ)..2, gap s b) ≤
+        (∫ b in Set.Ioi (0:ℝ), b * gap s b / (2 * s + 2 * b + 1)) ∧
+      (∫ b in Set.Ioi (0:ℝ), b * gap s b / (2 * s + 2 * b + 1)) ≤ Real.log R - deriv L s ∧
+      (diag → deriv L s = Real.log R)) ∧
+    (∀ a b : ℝ, 0 ≤ a → a ≤ b → q b ≤ R^(b-a)*q a ∧
+      (a < b → (q b = R^(b-a)*q a ↔ diag)))
+
+def weighted_sphere : Prop :=
+  ∀ m d : ℕ, 0 < m → 0 < d →
+    ∀ (M : Matrix (Fin m) (Fin m) ℂ) (v : Fin m → Fin d → ℂ),
+    (∀ i j, M i j = ∑ x, star (v i x) * v j x) →
+    (∀ i, 0 < (M i i).re) →
+    ∀ α : Fin m → ℝ, (∀ i, 0 < α i) →
+    let l (i : Fin m) (z : Fin d → ℂ) := ∑ j, star (v i j) * z j
+    let g (z : Fin d → ℂ) := ∏ j, Real.exp (-(‖z j‖^2)) / π
+    let A := ∑ i, α i
+    let Uα := sSup {r : ℝ | ∃ z : Fin d → ℂ, (∑ j, ‖z j‖^2) = 1 ∧ (∏ i, (‖l i z‖^2)^(α i)) = r}
+    let Rα := (A ^ A / ∏ i, (α i) ^ (α i)) * Uα
+    let Qα (t : ℝ) := (∫ z, g z * ∏ i, (‖l i z‖^2)^(t * α i)) / ∏ i, Real.Gamma (1 + t * α i)
+    let lower := (Real.Gamma (1 + A) / A ^ A) * (∏ i, (α i) ^ (α i) / Real.Gamma (1 + α i)) * Rα
+    let diag := ∀ i j, i ≠ j → M i j = 0
+    IsGreatest {r : ℝ | ∃ z : Fin d → ℂ, (∑ j, ‖z j‖^2) = A ∧ (∏ i, (‖l i z‖^2 / α i)^(α i)) = r} Rα ∧
+    lower ≤ Qα 1 ∧ (lower = Qα 1 ↔ M.rank = 1) ∧
+    Qα 1 ≤ Rα ∧ (Qα 1 = Rα ↔ diag) ∧
+    ∀ a b : ℝ, 0 ≤ a → a < b →
+      Qα b ≤ Rα ^ (b - a) * Qα a ∧ (Qα b = Rα ^ (b - a) * Qα a ↔ diag)
+
+def conditional_centering : Prop :=
+  ∀ m d : ℕ, 0 < m → 0 < d →
+    ∀ (M : Matrix (Fin m) (Fin m) ℂ) (v : Fin m → Fin d → ℂ),
+    (∀ i j, M i j = ∑ x, star (v i x) * v j x) →
+    (∀ i, 0 < (M i i).re) →
+    let l (i : Fin m) (z : Fin d → ℂ) := ∑ j, star (v i j) * z j
+    let g (z : Fin d → ℂ) := ∏ j, Real.exp (-(‖z j‖^2)) / π
+    let diag := ∀ i j, i ≠ j → M i j = 0
+    let rS (S : Finset (Fin m)) := Module.finrank ℂ (Submodule.span ℂ (v '' (S : Set (Fin m))))
+    let inDom (p : Fin m → ℝ) := (∀ i, 0 < p i) ∧ ∀ S : Finset (Fin m), S.Nonempty → ∑ i ∈ S, p i < (rS S : ℝ)
+    let H (y : Fin m → ℝ) := ((1 + ∑ i, (Real.exp (y i) : ℂ) • Matrix.vecMulVec (v i) (star (v i))).det).re
+    let Z (p : Fin m → ℝ) := ∫ y : Fin m → ℝ, Real.exp (∑ i, p i * y i) / H y
+    let calL (p : Fin m → ℝ) := Real.log (Z p) - ∑ i, Real.log (Real.Gamma (p i) * Real.Gamma (1 - p i))
+    (∀ p : Fin m → ℝ, (∀ i, 0 < p i) →
+      (Integrable (fun z : Fin d → ℂ => g z * ∏ i, (‖l i z‖^2)^(-p i)) ↔ inDom p)) ∧
+    (∀ p : Fin m → ℝ, inDom p →
+      (∏ i, Real.Gamma (p i)) * (∫ z : Fin d → ℂ, g z * ∏ i, (‖l i z‖^2)^(-p i)) = Z p ∧
+      ∀ h : Fin m → ℝ, (∀ i, 0 ≤ h i) →
+        0 ≤ iteratedDeriv 2 (fun t : ℝ => calL (fun i => p i + t * h i)) 0 ∧
+        ((∀ i, 0 < h i) → ¬diag →
+          0 < iteratedDeriv 2 (fun t : ℝ => calL (fun i => p i + t * h i)) 0))
+
+def origin_curvature_formula : Prop :=
+  ∀ m d : ℕ, 0 < m → 0 < d →
+    ∀ (M : Matrix (Fin m) (Fin m) ℂ) (v : Fin m → Fin d → ℂ),
+    (∀ i j, M i j = ∑ x, star (v i x) * v j x) →
+    (∀ i, 0 < (M i i).re) →
+    ∀ α : Fin m → ℝ, (∀ i, 0 < α i) →
+    let l (i : Fin m) (z : Fin d → ℂ) := ∑ j, star (v i j) * z j
+    let g (z : Fin d → ℂ) := ∏ j, Real.exp (-(‖z j‖^2)) / π
+    let L (t : ℝ) := Real.log ((∫ z, g z * ∏ i, (‖l i z‖^2)^(t * α i)) / ∏ i, Real.Gamma (1 + t * α i))
+    let diag := ∀ i j, i ≠ j → M i j = 0
+    deriv L 0 = ∑ i, α i * Real.log (M i i).re ∧
+    iteratedDeriv 2 L 0 =
+      ∑ i, ∑ j ∈ Finset.univ.erase i, α i * α j *
+        ∑' k : ℕ, (‖M i j‖^2 / ((M i i).re * (M j j).re))^(k + 1) / ((k + 1 : ℝ)^2) ∧
+    0 ≤ iteratedDeriv 2 L 0 ∧
+    (¬diag → 0 < iteratedDeriv 2 L 0)
+
+def negative_powers_and_inversion : Prop :=
+  (∀ m d : ℕ, 0 < m → 0 < d →
+    ∀ (M : Matrix (Fin m) (Fin m) ℂ) (v : Fin m → Fin d → ℂ),
+    (∀ i j, M i j = ∑ x, star (v i x) * v j x) →
+    (∀ i, 0 < (M i i).re) →
+    ∀ α : Fin m → ℝ, (∀ i, 0 < α i) →
+    let l (i : Fin m) (z : Fin d → ℂ) := ∑ j, star (v i j) * z j
+    let g (z : Fin d → ℂ) := ∏ j, Real.exp (-(‖z j‖^2)) / π
+    let w (t : ℝ) (z : Fin d → ℂ) := g z * ∏ i, (‖l i z‖^2)^(t * α i)
+    let L (t : ℝ) := Real.log ((∫ z, w t z) / ∏ i, Real.Gamma (1 + t * α i))
+    let diag := ∀ i j, i ≠ j → M i j = 0
+    let rS (S : Finset (Fin m)) := Module.finrank ℂ (Submodule.span ℂ (v '' (S : Set (Fin m))))
+    ∃ tStar : ℝ, 0 < tStar ∧
+      (∀ S : Finset (Fin m), S.Nonempty → tStar ≤ (rS S : ℝ) / ∑ i ∈ S, α i) ∧
+      (∃ S : Finset (Fin m), S.Nonempty ∧ tStar = (rS S : ℝ) / ∑ i ∈ S, α i) ∧
+      (∀ t : ℝ, Integrable (w t) ↔ -tStar < t) ∧
+      AnalyticOnNhd ℝ L (Set.Ioi (-tStar)) ∧
+      ConvexOn ℝ (Set.Ioi (-tStar)) L ∧
+      (∀ t : ℝ, -tStar < t →
+        0 ≤ iteratedDeriv 2 L t ∧ (¬diag → 0 < iteratedDeriv 2 L t)) ∧
+      (diag → ∀ t : ℝ, -tStar < t → L t = t * ∑ i, α i * Real.log (M i i).re)) ∧
+  (∀ m d d' : ℕ, 0 < m → 0 < d → 0 < d' →
+    ∀ (M : Matrix (Fin m) (Fin m) ℂ), M.PosDef →
+      ∀ (v : Fin m → Fin d → ℂ) (w : Fin m → Fin d' → ℂ),
+      (∀ i j, M i j = ∑ x, star (v i x) * v j x) →
+      (∀ i j, M⁻¹ i j = ∑ x, star (w i x) * w j x) →
+      let lv (i : Fin m) (z : Fin d → ℂ) := ∑ j, star (v i j) * z j
+      let lw (i : Fin m) (z : Fin d' → ℂ) := ∑ j, star (w i j) * z j
+      let gv (z : Fin d → ℂ) := ∏ j, Real.exp (-(‖z j‖^2)) / π
+      let gw (z : Fin d' → ℂ) := ∏ j, Real.exp (-(‖z j‖^2)) / π
+      let qM (t : ℝ) := (∫ z, gv z * ‖∏ i, lv i z‖^(2*t)) / Real.Gamma (1+t)^m
+      let qMinv (t : ℝ) := (∫ z, gw z * ‖∏ i, lw i z‖^(2*t)) / Real.Gamma (1+t)^m
+      let diag := ∀ i j, i ≠ j → M i j = 0
+      ∃ F_M F_Minv : ℂ → ℂ,
+        Differentiable ℂ F_M ∧ Differentiable ℂ F_Minv ∧
+        (∀ s : ℂ, F_M s = (M.det)⁻¹ * F_Minv (-1 - s)) ∧
+        (∀ s : ℝ, -1 < s → F_M (s : ℂ) = (qM s : ℂ)) ∧
+        (∀ s : ℝ, -1 < s → F_Minv (s : ℂ) = (qMinv s : ℂ)) ∧
+        (∀ s : ℝ, 0 < (F_M (s : ℂ)).re ∧ (F_M (s : ℂ)).im = 0) ∧
+        (∀ s : ℝ, (F_M (s : ℂ)).re = ((M.det).re)⁻¹ * (F_Minv ((-1 - s : ℝ) : ℂ)).re) ∧
+        let L_full (s : ℝ) := Real.log (F_M (s : ℂ)).re
+        AnalyticOnNhd ℝ L_full Set.univ ∧
+        ConvexOn ℝ Set.univ L_full ∧
+        (∀ s : ℝ, 0 ≤ iteratedDeriv 2 L_full s ∧ (¬diag → 0 < iteratedDeriv 2 L_full s)) ∧
+        (diag → ∀ s : ℝ, L_full s = s * Real.log M.permanent.re))
+
+def reciprocal_representation : Prop :=
+  (∀ m d : ℕ, 0 < m → 0 < d →
+    ∀ (M : Matrix (Fin m) (Fin m) ℂ) (v : Fin m → Fin d → ℂ),
+    (∀ i j, M i j = ∑ x, star (v i x) * v j x) →
+    let l (i : Fin m) (z : Fin d → ℂ) := ∑ j, star (v i j) * z j
+    let f (z : Fin d → ℂ) := ∏ i, l i z
+    let g (z : Fin d → ℂ) := ∏ j, Real.exp (-(‖z j‖^2)) / π
+    let q (t : ℝ) := (∫ z, g z * ‖f z‖^(2*t)) / Real.Gamma (1+t)^m
+    let R := (m : ℝ)^m * sSup {r : ℝ | ∃ z : Fin d → ℂ, (∑ j, ‖z j‖^2) = 1 ∧ ‖f z‖^2 = r}
+    ∀ (ν : Measure ℝ) [IsProbabilityMeasure ν],
+      ν (Set.Iio 0) = 0 →
+      (∀ k : ℕ, Integrable (fun x : ℝ => x ^ k) ν ∧ (∫ x, x ^ k ∂ν) = q k) →
+      (∀ s : ℝ, 0 < s → Integrable (fun x : ℝ => x ^ s) ν ∧ (∫ x, x ^ s ∂ν) = q s) ∧
+      (∀ (μ : Measure ℝ) [IsProbabilityMeasure μ],
+        μ (Set.Iio 0) = 0 →
+        (∀ k : ℕ, Integrable (fun x : ℝ => x ^ k) μ ∧ (∫ x, x ^ k ∂μ) = q k) →
+        μ = ν) ∧
+      ((∀ i, 0 < (M i i).re) →
+        ν {0} = 0 ∧ ν (Set.Ioi R) = 0 ∧ ∀ ε > 0, 0 < ν (Set.Ioc (R - ε) R))) ∧
+  (∀ m d d' : ℕ, 0 < m → 0 < d → 0 < d' →
+    ∀ (M : Matrix (Fin m) (Fin m) ℂ), M.PosDef →
+      ∀ (v : Fin m → Fin d → ℂ) (w : Fin m → Fin d' → ℂ),
+      (∀ i j, M i j = ∑ x, star (v i x) * v j x) →
+      (∀ i j, M⁻¹ i j = ∑ x, star (w i x) * w j x) →
+      let lv (i : Fin m) (z : Fin d → ℂ) := ∑ j, star (v i j) * z j
+      let lw (i : Fin m) (z : Fin d' → ℂ) := ∑ j, star (w i j) * z j
+      let gv (z : Fin d → ℂ) := ∏ j, Real.exp (-(‖z j‖^2)) / π
+      let gw (z : Fin d' → ℂ) := ∏ j, Real.exp (-(‖z j‖^2)) / π
+      let qM (t : ℝ) := (∫ z, gv z * ‖∏ i, lv i z‖^(2*t)) / Real.Gamma (1+t)^m
+      let qMinv (t : ℝ) := (∫ z, gw z * ‖∏ i, lw i z‖^(2*t)) / Real.Gamma (1+t)^m
+      let RM := (m : ℝ)^m * sSup {r : ℝ | ∃ z : Fin d → ℂ, (∑ j, ‖z j‖^2) = 1 ∧ ‖∏ i, lv i z‖^2 = r}
+      let RMinv := (m : ℝ)^m * sSup {r : ℝ | ∃ z : Fin d' → ℂ, (∑ j, ‖z j‖^2) = 1 ∧ ‖∏ i, lw i z‖^2 = r}
+      (∀ (ν : Measure ℝ) [IsProbabilityMeasure ν],
+        ν (Set.Iio 0) = 0 →
+        (∀ k : ℕ, Integrable (fun x : ℝ => x ^ k) ν ∧ (∫ x, x ^ k ∂ν) = qM k) →
+        (∀ s : ℝ, 0 < s → Integrable (fun x : ℝ => x ^ s) ν ∧ (∫ x, x ^ s ∂ν) = qM s) ∧
+        (∃ F_M : ℂ → ℂ, Differentiable ℂ F_M ∧
+          (∀ s : ℝ, -1 < s → F_M (s : ℂ) = (qM s : ℂ)) ∧
+          ∀ r : ℝ, 0 < r → Integrable (fun x : ℝ => x ^ (-r)) ν ∧
+            (∫ x, x ^ (-r) ∂ν) = (F_M ((-r : ℝ) : ℂ)).re) ∧
+        (∃! ν_inv : Measure ℝ,
+          IsProbabilityMeasure ν_inv ∧
+          ν_inv (Set.Iio 0) = 0 ∧
+          (∀ k : ℕ, Integrable (fun y : ℝ => y ^ k) ν_inv ∧ (∫ y, y ^ k ∂ν_inv) = qMinv k) ∧
+          (∀ (φ : ℝ → ℝ) (C : ℝ), Measurable φ → (∀ y, ‖φ y‖ ≤ C) →
+            (∫ y, φ y ∂ν_inv) = (M.det).re * ∫ x, φ x⁻¹ * x⁻¹ ∂ν)) ∧
+        (0 < RM ∧ 0 < RMinv ∧
+          ν (Set.Iio (1 / RMinv)) = 0 ∧
+          (∀ ε > 0, 0 < ν (Set.Ico (1 / RMinv) (1 / RMinv + ε))) ∧
+          ν (Set.Ioi RM) = 0 ∧
+          (∀ ε > 0, 0 < ν (Set.Ioc (RM - ε) RM)))) ∧
+      ((∃ ν : Measure ℝ, IsProbabilityMeasure ν ∧ ν (Set.Iio 0) = 0 ∧
+          ∀ k : ℕ, Integrable (fun x : ℝ => x ^ k) ν ∧ (∫ x, x ^ k ∂ν) = qM k) ↔
+       (∃ ν_inv : Measure ℝ, IsProbabilityMeasure ν_inv ∧ ν_inv (Set.Iio 0) = 0 ∧
+          ∀ k : ℕ, Integrable (fun y : ℝ => y ^ k) ν_inv ∧ (∫ y, y ^ k ∂ν_inv) = qMinv k)))
+
+def sphere_maximum_decay : Prop :=
+  (∀ m d : ℕ, 0 < m → 0 < d →
+    ∀ (M : Matrix (Fin m) (Fin m) ℂ) (v : Fin m → Fin d → ℂ),
+    (∀ i j, M i j = ∑ x, star (v i x) * v j x) →
+    (∀ i, 0 < (M i i).re) →
+    let l (i : Fin m) (z : Fin d → ℂ) := ∑ j, star (v i j) * z j
+    let f (z : Fin d → ℂ) := ∏ i, l i z
+    let g (z : Fin d → ℂ) := ∏ j, Real.exp (-(‖z j‖^2)) / π
+    let q (t : ℝ) := (∫ z, g z * ‖f z‖^(2*t)) / Real.Gamma (1+t)^m
+    let L (t : ℝ) := Real.log (q t)
+    let R := (m : ℝ)^m * sSup {r : ℝ | ∃ z : Fin d → ℂ, (∑ j, ‖z j‖^2) = 1 ∧ ‖f z‖^2 = r}
+    let diag := ∀ i j, i ≠ j → M i j = 0
+    let cM := (7 / 24 : ℝ) * (1 - (∏ i, (M i i).re) / R)
+    0 ≤ cM ∧
+    (¬diag → 0 < cM) ∧
+    (cM : EReal) ≤ Filter.liminf (fun s : ℝ => (s^2 * iteratedDeriv 2 L s : EReal)) atTop ∧
+    (∀ ε > 0, ∀ᶠ s : ℝ in atTop, cM - ε ≤ s^2 * iteratedDeriv 2 L s) ∧
+    (∃ C > 0, ∀ s : ℝ, 2 ≤ s → q s / R^s ≤ C * s^(-cM)) ∧
+    Asymptotics.IsBigO atTop (fun s : ℝ => q s / R^s) (fun s : ℝ => s^(-cM)) ∧
+    (¬diag → ∀ (ν : Measure ℝ) [IsProbabilityMeasure ν],
+      ν (Set.Iio 0) = 0 →
+      (∀ k : ℕ, Integrable (fun x : ℝ => x ^ k) ν ∧ (∫ x, x ^ k ∂ν) = q k) →
+      ν {R} = 0)) ∧
+  (∀ m d d' : ℕ, 0 < m → 0 < d → 0 < d' →
+    ∀ (M : Matrix (Fin m) (Fin m) ℂ), M.PosDef →
+      ∀ (v : Fin m → Fin d → ℂ) (w : Fin m → Fin d' → ℂ),
+      (∀ i j, M i j = ∑ x, star (v i x) * v j x) →
+      (∀ i j, M⁻¹ i j = ∑ x, star (w i x) * w j x) →
+      let lv (i : Fin m) (z : Fin d → ℂ) := ∑ j, star (v i j) * z j
+      let lw (i : Fin m) (z : Fin d' → ℂ) := ∑ j, star (w i j) * z j
+      let gv (z : Fin d → ℂ) := ∏ j, Real.exp (-(‖z j‖^2)) / π
+      let qM (t : ℝ) := (∫ z, gv z * ‖∏ i, lv i z‖^(2*t)) / Real.Gamma (1+t)^m
+      let RMinv := (m : ℝ)^m * sSup {r : ℝ | ∃ z : Fin d' → ℂ, (∑ j, ‖z j‖^2) = 1 ∧ ‖∏ i, lw i z‖^2 = r}
+      let diag := ∀ i j, i ≠ j → M i j = 0
+      ¬diag → ∀ (ν : Measure ℝ) [IsProbabilityMeasure ν],
+        ν (Set.Iio 0) = 0 →
+        (∀ k : ℕ, Integrable (fun x : ℝ => x ^ k) ν ∧ (∫ x, x ^ k ∂ν) = qM k) →
+        ν {1 / RMinv} = 0)
+
 theorem lock_real_log_convexity : real_log_convexity = (
   ∀ m d : ℕ, 0 < m → 0 < d →
     ∀ (M : Matrix (Fin m) (Fin m) ℂ) (v : Fin m → Fin d → ℂ),
@@ -726,6 +1009,290 @@ theorem lock_resolvent_slope : resolvent_slope = (
       (diag → deriv L s = Real.log R)) ∧
     (∀ a b : ℝ, 0 ≤ a → a ≤ b → q b ≤ R^(b-a)*q a ∧
       (a < b → (q b = R^(b-a)*q a ↔ diag)))) := rfl
+
+
+theorem lock_unified_curvature : unified_curvature = (
+  ∀ m d : ℕ, 0 < m → 0 < d →
+    ∀ (M : Matrix (Fin m) (Fin m) ℂ) (v : Fin m → Fin d → ℂ),
+    (∀ i j, M i j = ∑ x, star (v i x) * v j x) →
+    (∀ i, 0 < (M i i).re) →
+    let l (i : Fin m) (z : Fin d → ℂ) := ∑ j, star (v i j) * z j
+    let f (z : Fin d → ℂ) := ∏ i, l i z
+    let g (z : Fin d → ℂ) := ∏ j, Real.exp (-(‖z j‖^2)) / π
+    let q (t : ℝ) := (∫ z, g z * ‖f z‖^(2*t)) / Real.Gamma (1+t)^m
+    let L (t : ℝ) := Real.log (q t)
+    let diag := ∀ i j, i ≠ j → M i j = 0
+    let u (i : Fin m) (z : Fin d → ℂ) := ‖l i z‖^2 / (M i i).re
+    let w (s : ℝ) (z : Fin d → ℂ) := g z * ‖f z‖^(2*s)
+    let D (i : Fin m) (s : ℝ) := 1 - s * ((∫ z, w s z / u i z) / (∫ z, w s z))
+    let total (s : ℝ) := ∑ i, D i s
+    let κ (s : ℝ) := 1 / (4 * (1 + s + s^2))
+    let hC (s : ℝ) := (7 * s - 3) / (24 * (s + 1))
+    ContinuousOn L (Set.Ici 0) ∧ ConvexOn ℝ (Set.Ici 0) L ∧
+    ContDiffOn ℝ ⊤ L (Set.Ioi 0) ∧
+    (diag → ∀ s : ℝ, 0 ≤ s → L s = s * Real.log M.permanent.re) ∧
+    ∀ s : ℝ, 0 < s →
+      (∀ i, Integrable (fun z => w s z / u i z) ∧ 0 ≤ D i s ∧
+        (0 < D i s ↔ ∃ j, i ≠ j ∧ M i j ≠ 0)) ∧
+      0 ≤ κ s * total s ∧ κ s * total s ≤ iteratedDeriv 2 L s ∧
+      (¬ diag → 0 < κ s * total s ∧ κ s * total s < iteratedDeriv 2 L s) ∧
+      (1 ≤ s → hC s * total s ≤ s^2 * iteratedDeriv 2 L s ∧
+        (¬ diag → hC s * total s < s^2 * iteratedDeriv 2 L s))) := rfl
+
+theorem lock_unified_fixed_positive_rays : unified_fixed_positive_rays = (
+  ∀ m d : ℕ, 0 < m → 0 < d →
+    ∀ (M : Matrix (Fin m) (Fin m) ℂ) (v : Fin m → Fin d → ℂ),
+    (∀ i j, M i j = ∑ x, star (v i x) * v j x) →
+    (∀ i, 0 < (M i i).re) →
+    ∀ α : Fin m → ℝ, (∀ i, 0 < α i) →
+    let l (i : Fin m) (z : Fin d → ℂ) := ∑ j, star (v i j) * z j
+    let g (z : Fin d → ℂ) := ∏ j, Real.exp (-(‖z j‖^2)) / π
+    let w (t : ℝ) (z : Fin d → ℂ) := g z * ∏ i, (‖l i z‖^2)^(t * α i)
+    let L (t : ℝ) := Real.log ((∫ z, w t z) / ∏ i, Real.Gamma (1 + t * α i))
+    let diag := ∀ i j, i ≠ j → M i j = 0
+    let u (i : Fin m) (z : Fin d → ℂ) := ‖l i z‖^2 / (M i i).re
+    let D (t : ℝ) (i : Fin m) := 1 - t * α i * ((∫ z, w t z / u i z) / (∫ z, w t z))
+    let κ (s : ℝ) := 1 / (4 * (1 + s + s^2))
+    ContinuousOn L (Set.Ici 0) ∧ ConvexOn ℝ (Set.Ici 0) L ∧
+    ContDiffOn ℝ ⊤ L (Set.Ioi 0) ∧
+    (diag → ∀ t : ℝ, 0 ≤ t → L t = t * ∑ i, α i * Real.log (M i i).re) ∧
+    ∀ t : ℝ, 0 < t →
+      let lower := ∑ i, (α i)^2 * κ (t * α i) * D t i
+      (∀ i, Integrable (fun z => w t z / u i z) ∧ 0 ≤ D t i ∧
+        (0 < D t i ↔ ∃ j, i ≠ j ∧ M i j ≠ 0)) ∧
+      0 ≤ lower ∧ lower ≤ iteratedDeriv 2 L t ∧
+      (¬ diag → 0 < lower ∧ lower < iteratedDeriv 2 L t)) := rfl
+
+theorem lock_resolvent_slope_triangle : resolvent_slope_triangle = (
+  ∀ m d : ℕ, 0 < m → 0 < d →
+    ∀ (M : Matrix (Fin m) (Fin m) ℂ) (v : Fin m → Fin d → ℂ),
+    (∀ i j, M i j = ∑ x, star (v i x) * v j x) →
+    (∀ i, 0 < (M i i).re) →
+    let l (i : Fin m) (z : Fin d → ℂ) := ∑ j, star (v i j) * z j
+    let f (z : Fin d → ℂ) := ∏ i, l i z
+    let g (z : Fin d → ℂ) := ∏ j, Real.exp (-(‖z j‖^2)) / π
+    let q (t : ℝ) := (∫ z, g z * ‖f z‖^(2*t)) / Real.Gamma (1+t)^m
+    let L (t : ℝ) := Real.log (q t)
+    let R := (m : ℝ)^m * sSup {r : ℝ | ∃ z : Fin d → ℂ,
+      (∑ j, ‖z j‖^2) = 1 ∧ ‖f z‖^2 = r}
+    let diag := ∀ i j, i ≠ j → M i j = 0
+    let u (i : Fin m) (z : Fin d → ℂ) := ‖l i z‖^2 / (M i i).re
+    let w (s : ℝ) (z : Fin d → ℂ) := g z * ‖f z‖^(2*s)
+    let gap (s b : ℝ) := m * ((∫ t in Set.Ioi (0:ℝ), t^s * Real.exp (-t) / (t+b)^2) /
+        Real.Gamma (1+s)) -
+      ∑ i, (∫ z, w s z / (u i z+b)^2) / (∫ z, w s z)
+    (∀ s : ℝ, 0 < s →
+      (∀ b, 0 < b → 0 ≤ gap s b) ∧
+      IntegrableOn (fun b => b * gap s b / (2 * s + 2 * b + 1)) (Set.Ioi 0) ∧
+      0 ≤ (∫ b in (1:ℝ)..2, gap s b) ∧ ((0 < ∫ b in (1:ℝ)..2, gap s b) ↔ ¬diag) ∧
+      0 ≤ (∫ b in Set.Ioi (0:ℝ), b * gap s b / (2 * s + 2 * b + 1)) ∧
+      ((0 < ∫ b in Set.Ioi (0:ℝ), b * gap s b / (2 * s + 2 * b + 1)) ↔ ¬diag) ∧
+      1 / (2 * s + 3) * (∫ b in (1:ℝ)..2, gap s b) ≤
+        (∫ b in Set.Ioi (0:ℝ), b * gap s b / (2 * s + 2 * b + 1)) ∧
+      (∫ b in Set.Ioi (0:ℝ), b * gap s b / (2 * s + 2 * b + 1)) ≤ Real.log R - deriv L s ∧
+      (diag → deriv L s = Real.log R)) ∧
+    (∀ a b : ℝ, 0 ≤ a → a ≤ b → q b ≤ R^(b-a)*q a ∧
+      (a < b → (q b = R^(b-a)*q a ↔ diag)))) := rfl
+
+theorem lock_weighted_sphere : weighted_sphere = (
+  ∀ m d : ℕ, 0 < m → 0 < d →
+    ∀ (M : Matrix (Fin m) (Fin m) ℂ) (v : Fin m → Fin d → ℂ),
+    (∀ i j, M i j = ∑ x, star (v i x) * v j x) →
+    (∀ i, 0 < (M i i).re) →
+    ∀ α : Fin m → ℝ, (∀ i, 0 < α i) →
+    let l (i : Fin m) (z : Fin d → ℂ) := ∑ j, star (v i j) * z j
+    let g (z : Fin d → ℂ) := ∏ j, Real.exp (-(‖z j‖^2)) / π
+    let A := ∑ i, α i
+    let Uα := sSup {r : ℝ | ∃ z : Fin d → ℂ, (∑ j, ‖z j‖^2) = 1 ∧ (∏ i, (‖l i z‖^2)^(α i)) = r}
+    let Rα := (A ^ A / ∏ i, (α i) ^ (α i)) * Uα
+    let Qα (t : ℝ) := (∫ z, g z * ∏ i, (‖l i z‖^2)^(t * α i)) / ∏ i, Real.Gamma (1 + t * α i)
+    let lower := (Real.Gamma (1 + A) / A ^ A) * (∏ i, (α i) ^ (α i) / Real.Gamma (1 + α i)) * Rα
+    let diag := ∀ i j, i ≠ j → M i j = 0
+    IsGreatest {r : ℝ | ∃ z : Fin d → ℂ, (∑ j, ‖z j‖^2) = A ∧ (∏ i, (‖l i z‖^2 / α i)^(α i)) = r} Rα ∧
+    lower ≤ Qα 1 ∧ (lower = Qα 1 ↔ M.rank = 1) ∧
+    Qα 1 ≤ Rα ∧ (Qα 1 = Rα ↔ diag) ∧
+    ∀ a b : ℝ, 0 ≤ a → a < b →
+      Qα b ≤ Rα ^ (b - a) * Qα a ∧ (Qα b = Rα ^ (b - a) * Qα a ↔ diag)) := rfl
+
+theorem lock_conditional_centering : conditional_centering = (
+  ∀ m d : ℕ, 0 < m → 0 < d →
+    ∀ (M : Matrix (Fin m) (Fin m) ℂ) (v : Fin m → Fin d → ℂ),
+    (∀ i j, M i j = ∑ x, star (v i x) * v j x) →
+    (∀ i, 0 < (M i i).re) →
+    let l (i : Fin m) (z : Fin d → ℂ) := ∑ j, star (v i j) * z j
+    let g (z : Fin d → ℂ) := ∏ j, Real.exp (-(‖z j‖^2)) / π
+    let diag := ∀ i j, i ≠ j → M i j = 0
+    let rS (S : Finset (Fin m)) := Module.finrank ℂ (Submodule.span ℂ (v '' (S : Set (Fin m))))
+    let inDom (p : Fin m → ℝ) := (∀ i, 0 < p i) ∧ ∀ S : Finset (Fin m), S.Nonempty → ∑ i ∈ S, p i < (rS S : ℝ)
+    let H (y : Fin m → ℝ) := ((1 + ∑ i, (Real.exp (y i) : ℂ) • Matrix.vecMulVec (v i) (star (v i))).det).re
+    let Z (p : Fin m → ℝ) := ∫ y : Fin m → ℝ, Real.exp (∑ i, p i * y i) / H y
+    let calL (p : Fin m → ℝ) := Real.log (Z p) - ∑ i, Real.log (Real.Gamma (p i) * Real.Gamma (1 - p i))
+    (∀ p : Fin m → ℝ, (∀ i, 0 < p i) →
+      (Integrable (fun z : Fin d → ℂ => g z * ∏ i, (‖l i z‖^2)^(-p i)) ↔ inDom p)) ∧
+    (∀ p : Fin m → ℝ, inDom p →
+      (∏ i, Real.Gamma (p i)) * (∫ z : Fin d → ℂ, g z * ∏ i, (‖l i z‖^2)^(-p i)) = Z p ∧
+      ∀ h : Fin m → ℝ, (∀ i, 0 ≤ h i) →
+        0 ≤ iteratedDeriv 2 (fun t : ℝ => calL (fun i => p i + t * h i)) 0 ∧
+        ((∀ i, 0 < h i) → ¬diag →
+          0 < iteratedDeriv 2 (fun t : ℝ => calL (fun i => p i + t * h i)) 0))) := rfl
+
+theorem lock_origin_curvature_formula : origin_curvature_formula = (
+  ∀ m d : ℕ, 0 < m → 0 < d →
+    ∀ (M : Matrix (Fin m) (Fin m) ℂ) (v : Fin m → Fin d → ℂ),
+    (∀ i j, M i j = ∑ x, star (v i x) * v j x) →
+    (∀ i, 0 < (M i i).re) →
+    ∀ α : Fin m → ℝ, (∀ i, 0 < α i) →
+    let l (i : Fin m) (z : Fin d → ℂ) := ∑ j, star (v i j) * z j
+    let g (z : Fin d → ℂ) := ∏ j, Real.exp (-(‖z j‖^2)) / π
+    let L (t : ℝ) := Real.log ((∫ z, g z * ∏ i, (‖l i z‖^2)^(t * α i)) / ∏ i, Real.Gamma (1 + t * α i))
+    let diag := ∀ i j, i ≠ j → M i j = 0
+    deriv L 0 = ∑ i, α i * Real.log (M i i).re ∧
+    iteratedDeriv 2 L 0 =
+      ∑ i, ∑ j ∈ Finset.univ.erase i, α i * α j *
+        ∑' k : ℕ, (‖M i j‖^2 / ((M i i).re * (M j j).re))^(k + 1) / ((k + 1 : ℝ)^2) ∧
+    0 ≤ iteratedDeriv 2 L 0 ∧
+    (¬diag → 0 < iteratedDeriv 2 L 0)) := rfl
+
+theorem lock_negative_powers_and_inversion : negative_powers_and_inversion = (
+  (∀ m d : ℕ, 0 < m → 0 < d →
+    ∀ (M : Matrix (Fin m) (Fin m) ℂ) (v : Fin m → Fin d → ℂ),
+    (∀ i j, M i j = ∑ x, star (v i x) * v j x) →
+    (∀ i, 0 < (M i i).re) →
+    ∀ α : Fin m → ℝ, (∀ i, 0 < α i) →
+    let l (i : Fin m) (z : Fin d → ℂ) := ∑ j, star (v i j) * z j
+    let g (z : Fin d → ℂ) := ∏ j, Real.exp (-(‖z j‖^2)) / π
+    let w (t : ℝ) (z : Fin d → ℂ) := g z * ∏ i, (‖l i z‖^2)^(t * α i)
+    let L (t : ℝ) := Real.log ((∫ z, w t z) / ∏ i, Real.Gamma (1 + t * α i))
+    let diag := ∀ i j, i ≠ j → M i j = 0
+    let rS (S : Finset (Fin m)) := Module.finrank ℂ (Submodule.span ℂ (v '' (S : Set (Fin m))))
+    ∃ tStar : ℝ, 0 < tStar ∧
+      (∀ S : Finset (Fin m), S.Nonempty → tStar ≤ (rS S : ℝ) / ∑ i ∈ S, α i) ∧
+      (∃ S : Finset (Fin m), S.Nonempty ∧ tStar = (rS S : ℝ) / ∑ i ∈ S, α i) ∧
+      (∀ t : ℝ, Integrable (w t) ↔ -tStar < t) ∧
+      AnalyticOnNhd ℝ L (Set.Ioi (-tStar)) ∧
+      ConvexOn ℝ (Set.Ioi (-tStar)) L ∧
+      (∀ t : ℝ, -tStar < t →
+        0 ≤ iteratedDeriv 2 L t ∧ (¬diag → 0 < iteratedDeriv 2 L t)) ∧
+      (diag → ∀ t : ℝ, -tStar < t → L t = t * ∑ i, α i * Real.log (M i i).re)) ∧
+  (∀ m d d' : ℕ, 0 < m → 0 < d → 0 < d' →
+    ∀ (M : Matrix (Fin m) (Fin m) ℂ), M.PosDef →
+      ∀ (v : Fin m → Fin d → ℂ) (w : Fin m → Fin d' → ℂ),
+      (∀ i j, M i j = ∑ x, star (v i x) * v j x) →
+      (∀ i j, M⁻¹ i j = ∑ x, star (w i x) * w j x) →
+      let lv (i : Fin m) (z : Fin d → ℂ) := ∑ j, star (v i j) * z j
+      let lw (i : Fin m) (z : Fin d' → ℂ) := ∑ j, star (w i j) * z j
+      let gv (z : Fin d → ℂ) := ∏ j, Real.exp (-(‖z j‖^2)) / π
+      let gw (z : Fin d' → ℂ) := ∏ j, Real.exp (-(‖z j‖^2)) / π
+      let qM (t : ℝ) := (∫ z, gv z * ‖∏ i, lv i z‖^(2*t)) / Real.Gamma (1+t)^m
+      let qMinv (t : ℝ) := (∫ z, gw z * ‖∏ i, lw i z‖^(2*t)) / Real.Gamma (1+t)^m
+      let diag := ∀ i j, i ≠ j → M i j = 0
+      ∃ F_M F_Minv : ℂ → ℂ,
+        Differentiable ℂ F_M ∧ Differentiable ℂ F_Minv ∧
+        (∀ s : ℂ, F_M s = (M.det)⁻¹ * F_Minv (-1 - s)) ∧
+        (∀ s : ℝ, -1 < s → F_M (s : ℂ) = (qM s : ℂ)) ∧
+        (∀ s : ℝ, -1 < s → F_Minv (s : ℂ) = (qMinv s : ℂ)) ∧
+        (∀ s : ℝ, 0 < (F_M (s : ℂ)).re ∧ (F_M (s : ℂ)).im = 0) ∧
+        (∀ s : ℝ, (F_M (s : ℂ)).re = ((M.det).re)⁻¹ * (F_Minv ((-1 - s : ℝ) : ℂ)).re) ∧
+        let L_full (s : ℝ) := Real.log (F_M (s : ℂ)).re
+        AnalyticOnNhd ℝ L_full Set.univ ∧
+        ConvexOn ℝ Set.univ L_full ∧
+        (∀ s : ℝ, 0 ≤ iteratedDeriv 2 L_full s ∧ (¬diag → 0 < iteratedDeriv 2 L_full s)) ∧
+        (diag → ∀ s : ℝ, L_full s = s * Real.log M.permanent.re))) := rfl
+
+theorem lock_reciprocal_representation : reciprocal_representation = (
+  (∀ m d : ℕ, 0 < m → 0 < d →
+    ∀ (M : Matrix (Fin m) (Fin m) ℂ) (v : Fin m → Fin d → ℂ),
+    (∀ i j, M i j = ∑ x, star (v i x) * v j x) →
+    let l (i : Fin m) (z : Fin d → ℂ) := ∑ j, star (v i j) * z j
+    let f (z : Fin d → ℂ) := ∏ i, l i z
+    let g (z : Fin d → ℂ) := ∏ j, Real.exp (-(‖z j‖^2)) / π
+    let q (t : ℝ) := (∫ z, g z * ‖f z‖^(2*t)) / Real.Gamma (1+t)^m
+    let R := (m : ℝ)^m * sSup {r : ℝ | ∃ z : Fin d → ℂ, (∑ j, ‖z j‖^2) = 1 ∧ ‖f z‖^2 = r}
+    ∀ (ν : Measure ℝ) [IsProbabilityMeasure ν],
+      ν (Set.Iio 0) = 0 →
+      (∀ k : ℕ, Integrable (fun x : ℝ => x ^ k) ν ∧ (∫ x, x ^ k ∂ν) = q k) →
+      (∀ s : ℝ, 0 < s → Integrable (fun x : ℝ => x ^ s) ν ∧ (∫ x, x ^ s ∂ν) = q s) ∧
+      (∀ (μ : Measure ℝ) [IsProbabilityMeasure μ],
+        μ (Set.Iio 0) = 0 →
+        (∀ k : ℕ, Integrable (fun x : ℝ => x ^ k) μ ∧ (∫ x, x ^ k ∂μ) = q k) →
+        μ = ν) ∧
+      ((∀ i, 0 < (M i i).re) →
+        ν {0} = 0 ∧ ν (Set.Ioi R) = 0 ∧ ∀ ε > 0, 0 < ν (Set.Ioc (R - ε) R))) ∧
+  (∀ m d d' : ℕ, 0 < m → 0 < d → 0 < d' →
+    ∀ (M : Matrix (Fin m) (Fin m) ℂ), M.PosDef →
+      ∀ (v : Fin m → Fin d → ℂ) (w : Fin m → Fin d' → ℂ),
+      (∀ i j, M i j = ∑ x, star (v i x) * v j x) →
+      (∀ i j, M⁻¹ i j = ∑ x, star (w i x) * w j x) →
+      let lv (i : Fin m) (z : Fin d → ℂ) := ∑ j, star (v i j) * z j
+      let lw (i : Fin m) (z : Fin d' → ℂ) := ∑ j, star (w i j) * z j
+      let gv (z : Fin d → ℂ) := ∏ j, Real.exp (-(‖z j‖^2)) / π
+      let gw (z : Fin d' → ℂ) := ∏ j, Real.exp (-(‖z j‖^2)) / π
+      let qM (t : ℝ) := (∫ z, gv z * ‖∏ i, lv i z‖^(2*t)) / Real.Gamma (1+t)^m
+      let qMinv (t : ℝ) := (∫ z, gw z * ‖∏ i, lw i z‖^(2*t)) / Real.Gamma (1+t)^m
+      let RM := (m : ℝ)^m * sSup {r : ℝ | ∃ z : Fin d → ℂ, (∑ j, ‖z j‖^2) = 1 ∧ ‖∏ i, lv i z‖^2 = r}
+      let RMinv := (m : ℝ)^m * sSup {r : ℝ | ∃ z : Fin d' → ℂ, (∑ j, ‖z j‖^2) = 1 ∧ ‖∏ i, lw i z‖^2 = r}
+      (∀ (ν : Measure ℝ) [IsProbabilityMeasure ν],
+        ν (Set.Iio 0) = 0 →
+        (∀ k : ℕ, Integrable (fun x : ℝ => x ^ k) ν ∧ (∫ x, x ^ k ∂ν) = qM k) →
+        (∀ s : ℝ, 0 < s → Integrable (fun x : ℝ => x ^ s) ν ∧ (∫ x, x ^ s ∂ν) = qM s) ∧
+        (∃ F_M : ℂ → ℂ, Differentiable ℂ F_M ∧
+          (∀ s : ℝ, -1 < s → F_M (s : ℂ) = (qM s : ℂ)) ∧
+          ∀ r : ℝ, 0 < r → Integrable (fun x : ℝ => x ^ (-r)) ν ∧
+            (∫ x, x ^ (-r) ∂ν) = (F_M ((-r : ℝ) : ℂ)).re) ∧
+        (∃! ν_inv : Measure ℝ,
+          IsProbabilityMeasure ν_inv ∧
+          ν_inv (Set.Iio 0) = 0 ∧
+          (∀ k : ℕ, Integrable (fun y : ℝ => y ^ k) ν_inv ∧ (∫ y, y ^ k ∂ν_inv) = qMinv k) ∧
+          (∀ (φ : ℝ → ℝ) (C : ℝ), Measurable φ → (∀ y, ‖φ y‖ ≤ C) →
+            (∫ y, φ y ∂ν_inv) = (M.det).re * ∫ x, φ x⁻¹ * x⁻¹ ∂ν)) ∧
+        (0 < RM ∧ 0 < RMinv ∧
+          ν (Set.Iio (1 / RMinv)) = 0 ∧
+          (∀ ε > 0, 0 < ν (Set.Ico (1 / RMinv) (1 / RMinv + ε))) ∧
+          ν (Set.Ioi RM) = 0 ∧
+          (∀ ε > 0, 0 < ν (Set.Ioc (RM - ε) RM)))) ∧
+      ((∃ ν : Measure ℝ, IsProbabilityMeasure ν ∧ ν (Set.Iio 0) = 0 ∧
+          ∀ k : ℕ, Integrable (fun x : ℝ => x ^ k) ν ∧ (∫ x, x ^ k ∂ν) = qM k) ↔
+       (∃ ν_inv : Measure ℝ, IsProbabilityMeasure ν_inv ∧ ν_inv (Set.Iio 0) = 0 ∧
+          ∀ k : ℕ, Integrable (fun y : ℝ => y ^ k) ν_inv ∧ (∫ y, y ^ k ∂ν_inv) = qMinv k)))) := rfl
+
+theorem lock_sphere_maximum_decay : sphere_maximum_decay = (
+  (∀ m d : ℕ, 0 < m → 0 < d →
+    ∀ (M : Matrix (Fin m) (Fin m) ℂ) (v : Fin m → Fin d → ℂ),
+    (∀ i j, M i j = ∑ x, star (v i x) * v j x) →
+    (∀ i, 0 < (M i i).re) →
+    let l (i : Fin m) (z : Fin d → ℂ) := ∑ j, star (v i j) * z j
+    let f (z : Fin d → ℂ) := ∏ i, l i z
+    let g (z : Fin d → ℂ) := ∏ j, Real.exp (-(‖z j‖^2)) / π
+    let q (t : ℝ) := (∫ z, g z * ‖f z‖^(2*t)) / Real.Gamma (1+t)^m
+    let L (t : ℝ) := Real.log (q t)
+    let R := (m : ℝ)^m * sSup {r : ℝ | ∃ z : Fin d → ℂ, (∑ j, ‖z j‖^2) = 1 ∧ ‖f z‖^2 = r}
+    let diag := ∀ i j, i ≠ j → M i j = 0
+    let cM := (7 / 24 : ℝ) * (1 - (∏ i, (M i i).re) / R)
+    0 ≤ cM ∧
+    (¬diag → 0 < cM) ∧
+    (cM : EReal) ≤ Filter.liminf (fun s : ℝ => (s^2 * iteratedDeriv 2 L s : EReal)) atTop ∧
+    (∀ ε > 0, ∀ᶠ s : ℝ in atTop, cM - ε ≤ s^2 * iteratedDeriv 2 L s) ∧
+    (∃ C > 0, ∀ s : ℝ, 2 ≤ s → q s / R^s ≤ C * s^(-cM)) ∧
+    Asymptotics.IsBigO atTop (fun s : ℝ => q s / R^s) (fun s : ℝ => s^(-cM)) ∧
+    (¬diag → ∀ (ν : Measure ℝ) [IsProbabilityMeasure ν],
+      ν (Set.Iio 0) = 0 →
+      (∀ k : ℕ, Integrable (fun x : ℝ => x ^ k) ν ∧ (∫ x, x ^ k ∂ν) = q k) →
+      ν {R} = 0)) ∧
+  (∀ m d d' : ℕ, 0 < m → 0 < d → 0 < d' →
+    ∀ (M : Matrix (Fin m) (Fin m) ℂ), M.PosDef →
+      ∀ (v : Fin m → Fin d → ℂ) (w : Fin m → Fin d' → ℂ),
+      (∀ i j, M i j = ∑ x, star (v i x) * v j x) →
+      (∀ i j, M⁻¹ i j = ∑ x, star (w i x) * w j x) →
+      let lv (i : Fin m) (z : Fin d → ℂ) := ∑ j, star (v i j) * z j
+      let lw (i : Fin m) (z : Fin d' → ℂ) := ∑ j, star (w i j) * z j
+      let gv (z : Fin d → ℂ) := ∏ j, Real.exp (-(‖z j‖^2)) / π
+      let qM (t : ℝ) := (∫ z, gv z * ‖∏ i, lv i z‖^(2*t)) / Real.Gamma (1+t)^m
+      let RMinv := (m : ℝ)^m * sSup {r : ℝ | ∃ z : Fin d' → ℂ, (∑ j, ‖z j‖^2) = 1 ∧ ‖∏ i, lw i z‖^2 = r}
+      let diag := ∀ i j, i ≠ j → M i j = 0
+      ¬diag → ∀ (ν : Measure ℝ) [IsProbabilityMeasure ν],
+        ν (Set.Iio 0) = 0 →
+        (∀ k : ℕ, Integrable (fun x : ℝ => x ^ k) ν ∧ (∫ x, x ^ k ∂ν) = qM k) →
+        ν {1 / RMinv} = 0)) := rfl
 
 end PateAllOrders.SpecGate
 

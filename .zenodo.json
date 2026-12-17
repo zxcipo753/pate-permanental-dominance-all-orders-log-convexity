@@ -1,9 +1,9 @@
 {
-  "title": "Log-Convexity of Normalized Complex Gaussian Moments and the Permanent Conjectures of Pate and Yuan–Parrilo",
+  "title": "Log-Convexity of Normalized Complex Gaussian Moments and the Permanent Conjectures of Pate and Yuan\u2013Parrilo",
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-18",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "creators": [
     {
       "name": "Peng, Qian",
@@ -24,7 +24,7 @@
     "permanent",
     "positive semidefinite matrices",
     "Pate conjecture",
-    "Yuan–Parrilo conjecture",
+    "Yuan\u2013Parrilo conjecture",
     "Kronecker product",
     "complex Gaussian moments",
     "log-convexity",

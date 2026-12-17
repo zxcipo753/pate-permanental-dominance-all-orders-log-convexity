@@ -1,6 +1,6 @@
 PateAllOrders leanchecker --from-export
 Lean v4.35.0
-Export SHA-256: ef968c3bc44bc5e128d784e32d88a711745c6d3e4fa849c6be6a59e203a0d206
+Export SHA-256: 2fbc471683c680c9bfc42711af22d1280b1aa4023c75320fb390a6624291297b
 Exit code: 0
-Seconds: 248.71
+Seconds: 209.06
 Lean default kernel accepts the solution

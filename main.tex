@@ -39,7 +39,7 @@
 \newcommand{\ps}{\psi'(1+s)}
 \title{Log-Convexity of Normalized Complex Gaussian Moments and the Permanent Conjectures of Pate and Yuan--Parrilo}
 \author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
-\date{December 18, 2026}
+\date{December 14, 2026; expanded December 18, 2026}
 
 \begin{document}
 \maketitle
@@ -2292,36 +2292,42 @@ the finite identities and examples alone.
 \subsection{Formal verification in Lean~4}
 
 The companion Lean~4 project \texttt{PateAllOrders} (Lean 4.35.0,
-Mathlib revision \texttt{56a00585}) proves the permanent and sphere
-comparisons of Theorem~\ref{th:per}, the slope and growth comparisons of
-Theorem~\ref{th:slope}, and log-convexity and the criterion for positive
-curvature in Theorems~\ref{th:curv} and~\ref{th:ray}. For quantitative
-curvature its specifications use, in place of \(\kappa(s)\),
-\[
- K(s)=\begin{cases}
- \displaystyle\frac{\rho}{s^2}\min\left\{\frac{s}{12\tau},
- \frac{s^4+4s^3-5s+3}{12(s+2)(s^2+5s+5)}\right\},&0<s<1,\\[5pt]
- 1/(12s^2),&s\ge1.
- \end{cases}
-\]
-Here \(\rho=s/(s+1)\), \(\tau=(s+2)/(s+1)\). The small-exponent
-numerator equals \((2s-1)^2(s+1)+s^4+2(1-s)>0\); near zero the
-minimum gives \(K(s)=1/[12(s+2)]\to1/24\). Thus \(0<K\le\kappa\),
-with equality only at one. For the slope gap the formal bound is
-\(\tfrac12 e^{-4}4^{-2s}\int_1^2 g_M(b)\dd b\), obtained by restricting
-\(a,b\) in \eqref{eq:Bres} to \([1/2,1]\times[1,2]\) in \eqref{eq:logdiff}.
-The sharper bounds \eqref{eq:high}, \eqref{eq:ray} and \eqref{eq:slope}, the strict first
-inequality in \eqref{eq:ray} for nondiagonal matrices,
-Corollary~\ref{cor:weighted} and Section~\ref{sec:negative} are
-proved here without a claim of formal verification.
+Mathlib revision \texttt{56a00585}; 220 modules, 36,003 lines)
+formally verifies all main theorems and corollaries of this paper:
+Theorem~\ref{th:curv} (including both the unified curvature factor
+\(\kappa(s)=1/[4(1+s+s^2)]\) for \(s>0\) and the high-order bound
+\eqref{eq:high} for \(s\ge1\), together with off-diagonal strictness),
+Theorem~\ref{th:per}, Theorem~\ref{th:ray} (including the unified ray
+bounds \eqref{eq:ray}, strictness of both inequalities for nondiagonal
+matrices, and diagonal affinity), Theorem~\ref{th:slope} (including
+the full-triangle resolvent slope integral \eqref{eq:slope}),
+Corollary~\ref{cor:weighted} (real-weight sphere bounds and equality
+cases), and all results of Section~\ref{sec:negative}: the rank-domain
+characterization and Mellin--determinant identity,
+Proposition~\ref{prop:conditional}, the origin dilogarithm curvature
+formula, Theorem~\ref{th:dual} (negative-exponent threshold \(-t_*\)
+and, for \(M>0\), entire continuations \(F_M, F_{M^{-1}}\) with
+functional reciprocity \(F_M(s)=(\det M)^{-1}F_{M^{-1}}(-1-s)\)),
+Corollary~\ref{cor:reciprocal} (general positive semidefinite
+real-moment identity and uniqueness, plus the positive definite
+reciprocal measure identity and exact support \([1/R(M^{-1}),R(M)]\)),
+and Corollary~\ref{cor:decay} (asymptotic curvature lower bound
+\(c_M\), polynomial decay, and absence of atoms at both support
+endpoints). In addition, it retains the seven legacy specification
+gates (using the lower bound \(K\le\kappa\) and restricted slope
+window) alongside all nine unified gates.
 
-The statements in \texttt{SpecGates.lean} use Mathlib definitions;
-\texttt{Audit.verified\_bundle} collects seven principal proofs and
-28 component proofs. The accompanying audit records a warning-free
-build and axiom reports for 1,460 targets using only \texttt{propext},
-\texttt{Classical.choice} and \texttt{Quot.sound}. It also records
-successful replays of the 75,480-declaration export by \texttt{leanchecker},
-\texttt{leanchecker-paranoid} and the Rust checker \texttt{nanoda\_bin}.
+Every specification in \texttt{SpecGates.lean} is stated directly in
+terms of Mathlib definitions and locked by definitional equality;
+\texttt{Audit.verified\_bundle} bundles all 16 principal theorem proofs
+and 28 component proofs (44 native gates in total). The accompanying
+audit records a warning-free build under \texttt{--wfail}, zero
+forbidden constructs, and axiom reports for all 1,598 audited targets
+using only \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. It further records independent verification of the
+78,694-declaration proof export by \texttt{leanchecker},
+\texttt{leanchecker-paranoid}, \texttt{leanchecker --fresh}, and the
+independent Rust kernel \texttt{nanoda\_bin} with zero errors.
 
 \section*{Author Contributions and Use of AI}
 Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.

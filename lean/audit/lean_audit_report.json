@@ -1,7 +1,11 @@
 {
-  "acyclic_reachable_modules": 210,
-  "archive_sha256": "4147f11e70a80c6a219133b87b9d93744cffd6e313abcce45dd513106e8cc742",
+  "acyclic_reachable_modules": 220,
   "axioms": {
+    "PateAllOrders.Audit.spec_gate_conditional_centering": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PateAllOrders.Audit.spec_gate_curvature_coefficient": [
       "Classical.choice",
       "Quot.sound",
@@ -87,6 +91,16 @@
       "Quot.sound",
       "propext"
     ],
+    "PateAllOrders.Audit.spec_gate_negative_powers_and_inversion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Audit.spec_gate_origin_curvature_formula": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PateAllOrders.Audit.spec_gate_pate_all_orders": [
       "Classical.choice",
       "Quot.sound",
@@ -127,12 +141,22 @@
       "Quot.sound",
       "propext"
     ],
+    "PateAllOrders.Audit.spec_gate_reciprocal_representation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PateAllOrders.Audit.spec_gate_resolvent_integration": [
       "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "PateAllOrders.Audit.spec_gate_resolvent_slope": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Audit.spec_gate_resolvent_slope_triangle": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -152,6 +176,11 @@
       "Quot.sound",
       "propext"
     ],
+    "PateAllOrders.Audit.spec_gate_sphere_maximum_decay": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PateAllOrders.Audit.spec_gate_successive_ratios": [
       "Classical.choice",
       "Quot.sound",
@@ -162,7 +191,22 @@
       "Quot.sound",
       "propext"
     ],
+    "PateAllOrders.Audit.spec_gate_unified_curvature": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Audit.spec_gate_unified_fixed_positive_rays": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PateAllOrders.Audit.spec_gate_variance_criterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Audit.spec_gate_weighted_sphere": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -1190,7 +1234,77 @@
       "Quot.sound",
       "propext"
     ],
+    "PateAllOrders.Fock.Hdet_continuous": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Fock.Hdet_eq_gram": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Fock.Hdet_exponential_decay": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Fock.Hdet_lower_of_indep": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Fock.Hdet_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Fock.Hdet_upper_on_box": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Fock.Hmat_posDef": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Fock.Hmat_quad": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Fock.Q_ray_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Fock.Q_ray_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Fock.R_ray_isGreatest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Fock.R_ray_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PateAllOrders.Fock.U_nonneg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Fock.U_ray_ge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Fock.U_ray_pos": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -1216,6 +1330,16 @@
       "propext"
     ],
     "PateAllOrders.Fock.angular_limit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Fock.angular_ray_limit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Fock.area_open_pos": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -1250,7 +1374,22 @@
       "Quot.sound",
       "propext"
     ],
+    "PateAllOrders.Fock.circle_avg_log_norm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Fock.circle_avg_prod_ge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PateAllOrders.Fock.coherent_pair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Fock.conditional_centering": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -1305,6 +1444,11 @@
       "Quot.sound",
       "propext"
     ],
+    "PateAllOrders.Fock.cov_log_pair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PateAllOrders.Fock.curvature_assembly": [
       "Classical.choice",
       "Quot.sound",
@@ -1350,6 +1494,26 @@
       "Quot.sound",
       "propext"
     ],
+    "PateAllOrders.Fock.density_integral_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Fock.detZ_integrable_of_rankDomain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Fock.detZ_poly_integrable_of_rankDomain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Fock.detZ_pos_of_rankDomain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PateAllOrders.Fock.diagonal_integral": [
       "Classical.choice",
       "Quot.sound",
@@ -1380,6 +1544,16 @@
       "Quot.sound",
       "propext"
     ],
+    "PateAllOrders.Fock.entire_reciprocity_theorem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Fock.equal_weight_sphere_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PateAllOrders.Fock.equality_polynomial": [
       "Classical.choice",
       "Quot.sound",
@@ -1401,6 +1575,11 @@
       "propext"
     ],
     "PateAllOrders.Fock.factorial_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Fock.finrank_ballSpace": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -1515,12 +1694,32 @@
       "Quot.sound",
       "propext"
     ],
+    "PateAllOrders.Fock.high_curvature_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PateAllOrders.Fock.homogeneous": [
       "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "PateAllOrders.Fock.homogeneous_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Fock.integrable_exp_neg_abs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Fock.integrable_prod_exp_neg_abs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Fock.integral_density_scale": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -1670,6 +1869,21 @@
       "Quot.sound",
       "propext"
     ],
+    "PateAllOrders.Fock.mellin_determinant_ennreal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Fock.mellin_determinant_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Fock.mellin_gamma_real": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PateAllOrders.Fock.mgf_mass": [
       "Classical.choice",
       "Quot.sound",
@@ -1775,12 +1989,22 @@
       "Quot.sound",
       "propext"
     ],
+    "PateAllOrders.Fock.not_integrable_of_not_rankDomain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PateAllOrders.Fock.off_diagonal_integral": [
       "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "PateAllOrders.Fock.origin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Fock.origin_curvature": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -1805,12 +2029,57 @@
       "Quot.sound",
       "propext"
     ],
+    "PateAllOrders.Fock.polar_ray_moment": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PateAllOrders.Fock.polar_separate": [
       "Classical.choice",
       "Quot.sound",
       "propext"
     ],
+    "PateAllOrders.Fock.posDef_det_eq_ofReal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Fock.posDef_det_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Fock.posDef_det_rank_one_update": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Fock.posDef_det_real_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Fock.posDef_gaussian_integral": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Fock.posDef_gram_of_linIndep": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Fock.posDef_vecMulVec_psd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PateAllOrders.Fock.positive_integral": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Fock.pow_sum_abs_mul_exp_bound": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -1826,6 +2095,11 @@
       "propext"
     ],
     "PateAllOrders.Fock.product_integrable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Fock.psd_sum": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -1905,12 +2179,62 @@
       "Quot.sound",
       "propext"
     ],
+    "PateAllOrders.Fock.radius_rpow_moment": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Fock.rankDomain_exists_margin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Fock.rankDomain_lt_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Fock.rankDomain_ray_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PateAllOrders.Fock.rank_one_moment": [
       "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "PateAllOrders.Fock.ratio_growth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Fock.rayLog_div_limit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Fock.rayLog_eq_log_Q_ray": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Fock.rayLog_neg_curvature": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Fock.rayProd_continuous": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Fock.rayProd_nonneg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Fock.rayProd_scale": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -1950,6 +2274,11 @@
       "Quot.sound",
       "propext"
     ],
+    "PateAllOrders.Fock.ray_integrable_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PateAllOrders.Fock.ray_interior": [
       "Classical.choice",
       "Quot.sound",
@@ -1960,12 +2289,22 @@
       "Quot.sound",
       "propext"
     ],
+    "PateAllOrders.Fock.ray_negative_theorem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PateAllOrders.Fock.ray_pos": [
       "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "PateAllOrders.Fock.ray_smooth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Fock.ray_sphere_max": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -1990,12 +2329,27 @@
       "Quot.sound",
       "propext"
     ],
+    "PateAllOrders.Fock.reciprocal_representation_theorem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PateAllOrders.Fock.reflectAlong_inner": [
       "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "PateAllOrders.Fock.removed_psd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Fock.representing_general_psd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Fock.representing_positive_real_moments": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -2011,6 +2365,11 @@
       "propext"
     ],
     "PateAllOrders.Fock.resolved_strict": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Fock.resolved_triangle": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -2080,12 +2439,42 @@
       "Quot.sound",
       "propext"
     ],
+    "PateAllOrders.Fock.spanRank_eq_card_of_posDef": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Fock.spanRank_eq_submatrix_rank": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Fock.spanRank_pos_of_nonempty": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Fock.spanRank_singleton_of_ne_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PateAllOrders.Fock.sphere_lower": [
       "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "PateAllOrders.Fock.sphere_max": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Fock.sphere_maximum_decay_theorem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Fock.sphere_minimum_no_atom": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -2155,6 +2544,31 @@
       "Quot.sound",
       "propext"
     ],
+    "PateAllOrders.Fock.tStar_eq_one_of_posDef": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Fock.tStar_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Fock.unified_curvature_theorem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Fock.unified_ray_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Fock.unified_ray_theorem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PateAllOrders.Fock.unit_law": [
       "Classical.choice",
       "Quot.sound",
@@ -2205,6 +2619,11 @@
       "Quot.sound",
       "propext"
     ],
+    "PateAllOrders.Fock.volumeIoiPow_integral": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PateAllOrders.Fock.weighted_integrable": [
       "Classical.choice",
       "Quot.sound",
@@ -2216,6 +2635,21 @@
       "propext"
     ],
     "PateAllOrders.Fock.weighted_off": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Fock.weighted_sphere_corollary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Fock.weighted_sphere_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Fock.weighted_sphere_upper": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -2311,6 +2745,46 @@
       "propext"
     ],
     "PateAllOrders.Forms.weak_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.GammaAsymp.gamma_ratio_log_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.GammaAsymp.log_Gamma_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.GammaAsymp.log_Gamma_stirling_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.GammaAsymp.log_stirlingSeq_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.GammaAsymp.tendsto_log_Gamma_linear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.GammaAsymp.tendsto_log_Gamma_prefactor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.GammaAsymp.xlogx_sub_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.GammaAsymp.xlogx_sub_step": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -2650,6 +3124,26 @@
       "Quot.sound",
       "propext"
     ],
+    "PateAllOrders.Radial.bonusFor_eq_add": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Radial.bonusFor_meas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Radial.bonusHigh_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Radial.bonusUnif_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PateAllOrders.Radial.bonus_meas": [
       "Classical.choice",
       "Quot.sound",
@@ -2875,7 +3369,27 @@
       "Quot.sound",
       "propext"
     ],
+    "PateAllOrders.Radial.highCoeff_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Radial.highCoeff_ge_kappaUnif": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Radial.highCoeff_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PateAllOrders.Radial.hinge_deriv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Radial.kappaUnif_pos": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -2951,6 +3465,16 @@
       "propext"
     ],
     "PateAllOrders.Radial.loss_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Radial.margin_high": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Radial.margin_low": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -3095,6 +3619,11 @@
       "Quot.sound",
       "propext"
     ],
+    "PateAllOrders.Radial.raw_margin_ge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PateAllOrders.Radial.resolvent_subtract": [
       "Classical.choice",
       "Quot.sound",
@@ -3106,6 +3635,11 @@
       "propext"
     ],
     "PateAllOrders.Radial.rho_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Radial.rho_sq_div_three_ge": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -3226,6 +3760,11 @@
       "propext"
     ],
     "PateAllOrders.Radial.strict_margin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Radial.strict_unified_margin": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -3685,6 +4224,16 @@
       "Quot.sound",
       "propext"
     ],
+    "PateAllOrders.Resolvent.green_slice_int": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Resolvent.green_slice_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PateAllOrders.Resolvent.h_bound": [
       "Classical.choice",
       "Quot.sound",
@@ -3840,6 +4389,11 @@
       "Quot.sound",
       "propext"
     ],
+    "PateAllOrders.Resolvent.triangle_slope_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PateAllOrders.Secant.linear_lower": [
       "Classical.choice",
       "Quot.sound",
@@ -3870,7 +4424,22 @@
       "Quot.sound",
       "propext"
     ],
+    "PateAllOrders.SpecGate.lock_conditional_centering": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PateAllOrders.SpecGate.lock_fixed_positive_rays": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.SpecGate.lock_negative_powers_and_inversion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.SpecGate.lock_origin_curvature_formula": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -3895,7 +4464,37 @@
       "Quot.sound",
       "propext"
     ],
+    "PateAllOrders.SpecGate.lock_reciprocal_representation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PateAllOrders.SpecGate.lock_resolvent_slope": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.SpecGate.lock_resolvent_slope_triangle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.SpecGate.lock_sphere_maximum_decay": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.SpecGate.lock_unified_curvature": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.SpecGate.lock_unified_fixed_positive_rays": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.SpecGate.lock_weighted_sphere": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -4330,6 +4929,11 @@
       "Quot.sound",
       "propext"
     ],
+    "PateAllOrders.Tilt.Model.bonusFor_int": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PateAllOrders.Tilt.Model.bonus_int": [
       "Classical.choice",
       "Quot.sound",
@@ -4735,6 +5339,11 @@
       "Quot.sound",
       "propext"
     ],
+    "PateAllOrders.Tilt.Model.difference_triangle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PateAllOrders.Tilt.Model.directional_equation": [
       "Classical.choice",
       "Quot.sound",
@@ -4840,12 +5449,27 @@
       "Quot.sound",
       "propext"
     ],
+    "PateAllOrders.Tilt.Model.factor_bonusFor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PateAllOrders.Tilt.Model.factor_contribution": [
       "Classical.choice",
       "Quot.sound",
       "propext"
     ],
+    "PateAllOrders.Tilt.Model.factor_contributionFor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PateAllOrders.Tilt.Model.factor_gain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Tilt.Model.factor_gainFor": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -5350,6 +5974,11 @@
       "Quot.sound",
       "propext"
     ],
+    "PateAllOrders.Tilt.Model.ray_floorFor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PateAllOrders.Tilt.Model.ray_rescale": [
       "Classical.choice",
       "Quot.sound",
@@ -5386,6 +6015,11 @@
       "propext"
     ],
     "PateAllOrders.Tilt.Model.rescaled_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Tilt.Model.rescaled_boundFor": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -5461,6 +6095,11 @@
       "propext"
     ],
     "PateAllOrders.Tilt.Model.slope_strict": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Tilt.Model.slope_triangle": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -5666,6 +6305,11 @@
       "propext"
     ],
     "PateAllOrders.Tilt.Model.tilted_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.Tilt.Model.tilted_boundFor": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -6609,6 +7253,11 @@
       "Quot.sound",
       "propext"
     ],
+    "PateAllOrders.conditional_centering": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PateAllOrders.convex_from_curvature": [
       "Classical.choice",
       "Quot.sound",
@@ -6834,6 +7483,11 @@
       "Quot.sound",
       "propext"
     ],
+    "PateAllOrders.negative_powers_and_inversion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PateAllOrders.nonzero_diag": [
       "Classical.choice",
       "Quot.sound",
@@ -6870,6 +7524,11 @@
       "propext"
     ],
     "PateAllOrders.orbit_sum_nonneg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.origin_curvature_formula": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -7104,6 +7763,11 @@
       "Quot.sound",
       "propext"
     ],
+    "PateAllOrders.reciprocal_representation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PateAllOrders.rectangular": [
       "Classical.choice",
       "Quot.sound",
@@ -7125,6 +7789,11 @@
       "propext"
     ],
     "PateAllOrders.resolvent_slope": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.resolvent_slope_triangle": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -7223,6 +7892,11 @@
       "Quot.sound",
       "propext"
     ],
+    "PateAllOrders.sphere_maximum_decay": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PateAllOrders.stopping_test": [
       "Classical.choice",
       "Quot.sound",
@@ -7278,7 +7952,22 @@
       "Quot.sound",
       "propext"
     ],
+    "PateAllOrders.unified_curvature": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.unified_fixed_positive_rays": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PateAllOrders.variance_criterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PateAllOrders.weighted_sphere": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -7301,12 +7990,13 @@
   },
   "build": {
     "exit_code": 0,
-    "seconds": 369.4,
+    "seconds": 5.23,
     "warnings": 0
   },
   "component_proofs": 28,
-  "elapsed_seconds": 1201.56,
+  "elapsed_seconds": 2966.26,
   "explicit_audit_targets": [
+    "PateAllOrders.Audit.spec_gate_conditional_centering",
     "PateAllOrders.Audit.spec_gate_curvature_coefficient",
     "PateAllOrders.Audit.spec_gate_diagonal_limits",
     "PateAllOrders.Audit.spec_gate_extreme_grams",
@@ -7324,6 +8014,8 @@
     "PateAllOrders.Audit.spec_gate_low_rank_midpoints",
     "PateAllOrders.Audit.spec_gate_monomial_pairing",
     "PateAllOrders.Audit.spec_gate_multiplier_cost",
+    "PateAllOrders.Audit.spec_gate_negative_powers_and_inversion",
+    "PateAllOrders.Audit.spec_gate_origin_curvature_formula",
     "PateAllOrders.Audit.spec_gate_pate_all_orders",
     "PateAllOrders.Audit.spec_gate_polar_integration",
     "PateAllOrders.Audit.spec_gate_quantitative_curvature",
@@ -7332,14 +8024,20 @@
     "PateAllOrders.Audit.spec_gate_ray_variance_identity",
     "PateAllOrders.Audit.spec_gate_real_comparisons",
     "PateAllOrders.Audit.spec_gate_real_log_convexity",
+    "PateAllOrders.Audit.spec_gate_reciprocal_representation",
     "PateAllOrders.Audit.spec_gate_resolvent_integration",
     "PateAllOrders.Audit.spec_gate_resolvent_slope",
+    "PateAllOrders.Audit.spec_gate_resolvent_slope_triangle",
     "PateAllOrders.Audit.spec_gate_scalar_margin",
     "PateAllOrders.Audit.spec_gate_small_rank_convexity",
     "PateAllOrders.Audit.spec_gate_sphere_limit_and_equality",
+    "PateAllOrders.Audit.spec_gate_sphere_maximum_decay",
     "PateAllOrders.Audit.spec_gate_successive_ratios",
     "PateAllOrders.Audit.spec_gate_unconditional_power_ranges",
+    "PateAllOrders.Audit.spec_gate_unified_curvature",
+    "PateAllOrders.Audit.spec_gate_unified_fixed_positive_rays",
     "PateAllOrders.Audit.spec_gate_variance_criterion",
+    "PateAllOrders.Audit.spec_gate_weighted_sphere",
     "PateAllOrders.Audit.spec_gate_yuan_parrilo",
     "PateAllOrders.Audit.spec_gate_zero_entry_case",
     "PateAllOrders.Audit.verified_bundle",
@@ -7545,19 +8243,38 @@
     "PateAllOrders.F_blocks",
     "PateAllOrders.F_one",
     "PateAllOrders.F_zero",
+    "PateAllOrders.Fock.Hdet_continuous",
+    "PateAllOrders.Fock.Hdet_eq_gram",
+    "PateAllOrders.Fock.Hdet_exponential_decay",
+    "PateAllOrders.Fock.Hdet_lower_of_indep",
+    "PateAllOrders.Fock.Hdet_pos",
+    "PateAllOrders.Fock.Hdet_upper_on_box",
+    "PateAllOrders.Fock.Hmat_posDef",
+    "PateAllOrders.Fock.Hmat_quad",
+    "PateAllOrders.Fock.Q_ray_pos",
+    "PateAllOrders.Fock.Q_ray_zero",
+    "PateAllOrders.Fock.R_ray_isGreatest",
+    "PateAllOrders.Fock.R_ray_pos",
     "PateAllOrders.Fock.U_nonneg",
+    "PateAllOrders.Fock.U_ray_ge",
+    "PateAllOrders.Fock.U_ray_pos",
     "PateAllOrders.Fock.affine_positive",
     "PateAllOrders.Fock.align_gram",
     "PateAllOrders.Fock.align_pair",
     "PateAllOrders.Fock.all_nonzero",
     "PateAllOrders.Fock.angular_limit",
+    "PateAllOrders.Fock.angular_ray_limit",
+    "PateAllOrders.Fock.area_open_pos",
     "PateAllOrders.Fock.area_pos",
     "PateAllOrders.Fock.asymptotic_slope",
     "PateAllOrders.Fock.bump_degree",
     "PateAllOrders.Fock.bump_kernel",
     "PateAllOrders.Fock.bump_mon",
     "PateAllOrders.Fock.bump_weight",
+    "PateAllOrders.Fock.circle_avg_log_norm",
+    "PateAllOrders.Fock.circle_avg_prod_ge",
     "PateAllOrders.Fock.coherent_pair",
+    "PateAllOrders.Fock.conditional_centering",
     "PateAllOrders.Fock.conjugate_shift",
     "PateAllOrders.Fock.constant_variance",
     "PateAllOrders.Fock.continuous_log",
@@ -7568,6 +8285,7 @@
     "PateAllOrders.Fock.convex_ray",
     "PateAllOrders.Fock.copy_power",
     "PateAllOrders.Fock.count_pairs",
+    "PateAllOrders.Fock.cov_log_pair",
     "PateAllOrders.Fock.curvature_assembly",
     "PateAllOrders.Fock.curvature_identity",
     "PateAllOrders.Fock.curvature_theorem",
@@ -7577,17 +8295,24 @@
     "PateAllOrders.Fock.deficit_real",
     "PateAllOrders.Fock.degree_word",
     "PateAllOrders.Fock.density_expansion",
+    "PateAllOrders.Fock.density_integral_one",
+    "PateAllOrders.Fock.detZ_integrable_of_rankDomain",
+    "PateAllOrders.Fock.detZ_poly_integrable_of_rankDomain",
+    "PateAllOrders.Fock.detZ_pos_of_rankDomain",
     "PateAllOrders.Fock.diagonal_integral",
     "PateAllOrders.Fock.diagonal_kernel",
     "PateAllOrders.Fock.diagonal_log",
     "PateAllOrders.Fock.diagonal_ray",
     "PateAllOrders.Fock.diagonal_resolvent",
     "PateAllOrders.Fock.diagonal_slope",
+    "PateAllOrders.Fock.entire_reciprocity_theorem",
+    "PateAllOrders.Fock.equal_weight_sphere_lower",
     "PateAllOrders.Fock.equality_polynomial",
     "PateAllOrders.Fock.evaluation",
     "PateAllOrders.Fock.exists_unit",
     "PateAllOrders.Fock.extend_bijective",
     "PateAllOrders.Fock.factorial_lower",
+    "PateAllOrders.Fock.finrank_ballSpace",
     "PateAllOrders.Fock.form_ae",
     "PateAllOrders.Fock.form_pos",
     "PateAllOrders.Fock.functional_gram",
@@ -7610,8 +8335,12 @@
     "PateAllOrders.Fock.herm_star",
     "PateAllOrders.Fock.herm_sub",
     "PateAllOrders.Fock.herm_sub_right",
+    "PateAllOrders.Fock.high_curvature_lower",
     "PateAllOrders.Fock.homogeneous",
     "PateAllOrders.Fock.homogeneous_bound",
+    "PateAllOrders.Fock.integrable_exp_neg_abs",
+    "PateAllOrders.Fock.integrable_prod_exp_neg_abs",
+    "PateAllOrders.Fock.integral_density_scale",
     "PateAllOrders.Fock.integral_join",
     "PateAllOrders.Fock.integrated_value",
     "PateAllOrders.Fock.interior_Y",
@@ -7641,6 +8370,9 @@
     "PateAllOrders.Fock.mass_succ",
     "PateAllOrders.Fock.mass_zero_weight",
     "PateAllOrders.Fock.matching",
+    "PateAllOrders.Fock.mellin_determinant_ennreal",
+    "PateAllOrders.Fock.mellin_determinant_eq",
+    "PateAllOrders.Fock.mellin_gamma_real",
     "PateAllOrders.Fock.mgf_mass",
     "PateAllOrders.Fock.mgf_ray",
     "PateAllOrders.Fock.midpoint",
@@ -7662,17 +8394,29 @@
     "PateAllOrders.Fock.normalized_one",
     "PateAllOrders.Fock.normalized_pos",
     "PateAllOrders.Fock.normalized_zero",
+    "PateAllOrders.Fock.not_integrable_of_not_rankDomain",
     "PateAllOrders.Fock.off_diagonal_integral",
     "PateAllOrders.Fock.origin",
+    "PateAllOrders.Fock.origin_curvature",
     "PateAllOrders.Fock.orthogonal_moment",
     "PateAllOrders.Fock.pairing_self",
     "PateAllOrders.Fock.pairing_single",
     "PateAllOrders.Fock.polar_moment",
+    "PateAllOrders.Fock.polar_ray_moment",
     "PateAllOrders.Fock.polar_separate",
+    "PateAllOrders.Fock.posDef_det_eq_ofReal",
+    "PateAllOrders.Fock.posDef_det_mono",
+    "PateAllOrders.Fock.posDef_det_rank_one_update",
+    "PateAllOrders.Fock.posDef_det_real_pos",
+    "PateAllOrders.Fock.posDef_gaussian_integral",
+    "PateAllOrders.Fock.posDef_gram_of_linIndep",
+    "PateAllOrders.Fock.posDef_vecMulVec_psd",
     "PateAllOrders.Fock.positive_integral",
+    "PateAllOrders.Fock.pow_sum_abs_mul_exp_bound",
     "PateAllOrders.Fock.power_evaluation",
     "PateAllOrders.Fock.powers",
     "PateAllOrders.Fock.product_integrable",
+    "PateAllOrders.Fock.psd_sum",
     "PateAllOrders.Fock.radial_continuous",
     "PateAllOrders.Fock.radial_cs",
     "PateAllOrders.Fock.radial_exp",
@@ -7688,8 +8432,18 @@
     "PateAllOrders.Fock.radial_upper",
     "PateAllOrders.Fock.radius_exp",
     "PateAllOrders.Fock.radius_moment",
+    "PateAllOrders.Fock.radius_rpow_moment",
+    "PateAllOrders.Fock.rankDomain_exists_margin",
+    "PateAllOrders.Fock.rankDomain_lt_one",
+    "PateAllOrders.Fock.rankDomain_ray_iff",
     "PateAllOrders.Fock.rank_one_moment",
     "PateAllOrders.Fock.ratio_growth",
+    "PateAllOrders.Fock.rayLog_div_limit",
+    "PateAllOrders.Fock.rayLog_eq_log_Q_ray",
+    "PateAllOrders.Fock.rayLog_neg_curvature",
+    "PateAllOrders.Fock.rayProd_continuous",
+    "PateAllOrders.Fock.rayProd_nonneg",
+    "PateAllOrders.Fock.rayProd_scale",
     "PateAllOrders.Fock.ray_cgf",
     "PateAllOrders.Fock.ray_coeff",
     "PateAllOrders.Fock.ray_conclusion",
@@ -7697,19 +8451,26 @@
     "PateAllOrders.Fock.ray_continuous",
     "PateAllOrders.Fock.ray_diagonal",
     "PateAllOrders.Fock.ray_gain_nonneg",
+    "PateAllOrders.Fock.ray_integrable_iff",
     "PateAllOrders.Fock.ray_interior",
     "PateAllOrders.Fock.ray_lower",
+    "PateAllOrders.Fock.ray_negative_theorem",
     "PateAllOrders.Fock.ray_pos",
     "PateAllOrders.Fock.ray_smooth",
+    "PateAllOrders.Fock.ray_sphere_max",
     "PateAllOrders.Fock.ray_variance",
     "PateAllOrders.Fock.ray_weight_eq",
     "PateAllOrders.Fock.real_power",
     "PateAllOrders.Fock.real_super",
+    "PateAllOrders.Fock.reciprocal_representation_theorem",
     "PateAllOrders.Fock.reflectAlong_inner",
     "PateAllOrders.Fock.removed_psd",
+    "PateAllOrders.Fock.representing_general_psd",
+    "PateAllOrders.Fock.representing_positive_real_moments",
     "PateAllOrders.Fock.resolved",
     "PateAllOrders.Fock.resolved_growth",
     "PateAllOrders.Fock.resolved_strict",
+    "PateAllOrders.Fock.resolved_triangle",
     "PateAllOrders.Fock.rising_lower",
     "PateAllOrders.Fock.scalar_gamma",
     "PateAllOrders.Fock.scaled_radius",
@@ -7723,8 +8484,14 @@
     "PateAllOrders.Fock.slope_bound",
     "PateAllOrders.Fock.small_rank_or_diagonal",
     "PateAllOrders.Fock.smooth_log",
+    "PateAllOrders.Fock.spanRank_eq_card_of_posDef",
+    "PateAllOrders.Fock.spanRank_eq_submatrix_rank",
+    "PateAllOrders.Fock.spanRank_pos_of_nonempty",
+    "PateAllOrders.Fock.spanRank_singleton_of_ne_zero",
     "PateAllOrders.Fock.sphere_lower",
     "PateAllOrders.Fock.sphere_max",
+    "PateAllOrders.Fock.sphere_maximum_decay_theorem",
+    "PateAllOrders.Fock.sphere_minimum_no_atom",
     "PateAllOrders.Fock.sphere_of_eq_powers",
     "PateAllOrders.Fock.sphere_of_power",
     "PateAllOrders.Fock.sphere_pos",
@@ -7738,6 +8505,11 @@
     "PateAllOrders.Fock.sum_pairs",
     "PateAllOrders.Fock.sym_norm",
     "PateAllOrders.Fock.sym_pair",
+    "PateAllOrders.Fock.tStar_eq_one_of_posDef",
+    "PateAllOrders.Fock.tStar_pos",
+    "PateAllOrders.Fock.unified_curvature_theorem",
+    "PateAllOrders.Fock.unified_ray_lower",
+    "PateAllOrders.Fock.unified_ray_theorem",
     "PateAllOrders.Fock.unit_law",
     "PateAllOrders.Fock.unit_radius",
     "PateAllOrders.Fock.unit_step",
@@ -7748,9 +8520,13 @@
     "PateAllOrders.Fock.values_bdd",
     "PateAllOrders.Fock.vanishing",
     "PateAllOrders.Fock.variance_convex",
+    "PateAllOrders.Fock.volumeIoiPow_integral",
     "PateAllOrders.Fock.weighted_integrable",
     "PateAllOrders.Fock.weighted_integral",
     "PateAllOrders.Fock.weighted_off",
+    "PateAllOrders.Fock.weighted_sphere_corollary",
+    "PateAllOrders.Fock.weighted_sphere_lower",
+    "PateAllOrders.Fock.weighted_sphere_upper",
     "PateAllOrders.Fock.weighted_step",
     "PateAllOrders.Fock.wick_gram",
     "PateAllOrders.Fock.wick_permanent",
@@ -7770,6 +8546,14 @@
     "PateAllOrders.Forms.symmetry",
     "PateAllOrders.Forms.variance_test",
     "PateAllOrders.Forms.weak_cost",
+    "PateAllOrders.GammaAsymp.gamma_ratio_log_bound",
+    "PateAllOrders.GammaAsymp.log_Gamma_mono",
+    "PateAllOrders.GammaAsymp.log_Gamma_stirling_bounds",
+    "PateAllOrders.GammaAsymp.log_stirlingSeq_bounds",
+    "PateAllOrders.GammaAsymp.tendsto_log_Gamma_linear",
+    "PateAllOrders.GammaAsymp.tendsto_log_Gamma_prefactor",
+    "PateAllOrders.GammaAsymp.xlogx_sub_mono",
+    "PateAllOrders.GammaAsymp.xlogx_sub_step",
     "PateAllOrders.GammaBlocks.convex_block",
     "PateAllOrders.GammaBlocks.convex_offset",
     "PateAllOrders.GammaBlocks.first_deriv",
@@ -7837,6 +8621,10 @@
     "PateAllOrders.Radial.beta_recurrence",
     "PateAllOrders.Radial.beta_shape",
     "PateAllOrders.Radial.beta_smooth",
+    "PateAllOrders.Radial.bonusFor_eq_add",
+    "PateAllOrders.Radial.bonusFor_meas",
+    "PateAllOrders.Radial.bonusHigh_pos",
+    "PateAllOrders.Radial.bonusUnif_pos",
     "PateAllOrders.Radial.bonus_meas",
     "PateAllOrders.Radial.bonus_pos",
     "PateAllOrders.Radial.bval_cont",
@@ -7882,7 +8670,11 @@
     "PateAllOrders.Radial.flux_zero",
     "PateAllOrders.Radial.gamma_gap",
     "PateAllOrders.Radial.gap_integral",
+    "PateAllOrders.Radial.highCoeff_eq",
+    "PateAllOrders.Radial.highCoeff_ge_kappaUnif",
+    "PateAllOrders.Radial.highCoeff_pos",
     "PateAllOrders.Radial.hinge_deriv",
+    "PateAllOrders.Radial.kappaUnif_pos",
     "PateAllOrders.Radial.kappa_pos",
     "PateAllOrders.Radial.kernel_bound",
     "PateAllOrders.Radial.kernel_deriv",
@@ -7898,6 +8690,8 @@
     "PateAllOrders.Radial.log_gap",
     "PateAllOrders.Radial.log_weight_norm",
     "PateAllOrders.Radial.loss_bound",
+    "PateAllOrders.Radial.margin_high",
+    "PateAllOrders.Radial.margin_low",
     "PateAllOrders.Radial.minorant_deriv",
     "PateAllOrders.Radial.mult_bounds",
     "PateAllOrders.Radial.mult_deriv",
@@ -7926,9 +8720,11 @@
     "PateAllOrders.Radial.rate_deriv",
     "PateAllOrders.Radial.rate_loss",
     "PateAllOrders.Radial.ratio_pos",
+    "PateAllOrders.Radial.raw_margin_ge",
     "PateAllOrders.Radial.resolvent_subtract",
     "PateAllOrders.Radial.rho_lt",
     "PateAllOrders.Radial.rho_pos",
+    "PateAllOrders.Radial.rho_sq_div_three_ge",
     "PateAllOrders.Radial.root_mass",
     "PateAllOrders.Radial.scale_floor",
     "PateAllOrders.Radial.shapePrimitive_cont",
@@ -7953,6 +8749,7 @@
     "PateAllOrders.Radial.square_energy",
     "PateAllOrders.Radial.square_source",
     "PateAllOrders.Radial.strict_margin",
+    "PateAllOrders.Radial.strict_unified_margin",
     "PateAllOrders.Radial.tau_pos",
     "PateAllOrders.Radial.transK_meas",
     "PateAllOrders.Radial.unit_ae",
@@ -8044,6 +8841,8 @@
     "PateAllOrders.Resolvent.forward",
     "PateAllOrders.Resolvent.green_bound",
     "PateAllOrders.Resolvent.green_ratio",
+    "PateAllOrders.Resolvent.green_slice_int",
+    "PateAllOrders.Resolvent.green_slice_lower",
     "PateAllOrders.Resolvent.h_bound",
     "PateAllOrders.Resolvent.harmonic",
     "PateAllOrders.Resolvent.integrated_equation",
@@ -8075,18 +8874,28 @@
     "PateAllOrders.Resolvent.trace_bound",
     "PateAllOrders.Resolvent.trace_ineq",
     "PateAllOrders.Resolvent.trace_uniform",
+    "PateAllOrders.Resolvent.triangle_slope_factor",
     "PateAllOrders.Secant.linear_lower",
     "PateAllOrders.Secant.linear_strict",
     "PateAllOrders.Secant.monotone_step",
     "PateAllOrders.Secant.strict_of_midpoint",
     "PateAllOrders.Secant.strict_step",
     "PateAllOrders.Secant.upper",
+    "PateAllOrders.SpecGate.lock_conditional_centering",
     "PateAllOrders.SpecGate.lock_fixed_positive_rays",
+    "PateAllOrders.SpecGate.lock_negative_powers_and_inversion",
+    "PateAllOrders.SpecGate.lock_origin_curvature_formula",
     "PateAllOrders.SpecGate.lock_pate_all_orders",
     "PateAllOrders.SpecGate.lock_quantitative_curvature",
     "PateAllOrders.SpecGate.lock_real_comparisons",
     "PateAllOrders.SpecGate.lock_real_log_convexity",
+    "PateAllOrders.SpecGate.lock_reciprocal_representation",
     "PateAllOrders.SpecGate.lock_resolvent_slope",
+    "PateAllOrders.SpecGate.lock_resolvent_slope_triangle",
+    "PateAllOrders.SpecGate.lock_sphere_maximum_decay",
+    "PateAllOrders.SpecGate.lock_unified_curvature",
+    "PateAllOrders.SpecGate.lock_unified_fixed_positive_rays",
+    "PateAllOrders.SpecGate.lock_weighted_sphere",
     "PateAllOrders.SpecGate.lock_yuan_parrilo",
     "PateAllOrders.Stoch.BoundedTest.nonneg",
     "PateAllOrders.Stoch.average_bound",
@@ -8173,6 +8982,7 @@
     "PateAllOrders.Tilt.Model.bdd_int",
     "PateAllOrders.Tilt.Model.beta_integrable",
     "PateAllOrders.Tilt.Model.beta_stein",
+    "PateAllOrders.Tilt.Model.bonusFor_int",
     "PateAllOrders.Tilt.Model.bonus_int",
     "PateAllOrders.Tilt.Model.bounded_dominance",
     "PateAllOrders.Tilt.Model.bump_cross",
@@ -8254,6 +9064,7 @@
     "PateAllOrders.Tilt.Model.difference_log",
     "PateAllOrders.Tilt.Model.difference_ode",
     "PateAllOrders.Tilt.Model.difference_slope",
+    "PateAllOrders.Tilt.Model.difference_triangle",
     "PateAllOrders.Tilt.Model.directional_equation",
     "PateAllOrders.Tilt.Model.div_re",
     "PateAllOrders.Tilt.Model.divergence",
@@ -8275,8 +9086,11 @@
     "PateAllOrders.Tilt.Model.expand_bonus",
     "PateAllOrders.Tilt.Model.expectation_beta",
     "PateAllOrders.Tilt.Model.factor_bonus",
+    "PateAllOrders.Tilt.Model.factor_bonusFor",
     "PateAllOrders.Tilt.Model.factor_contribution",
+    "PateAllOrders.Tilt.Model.factor_contributionFor",
     "PateAllOrders.Tilt.Model.factor_gain",
+    "PateAllOrders.Tilt.Model.factor_gainFor",
     "PateAllOrders.Tilt.Model.fee_identity",
     "PateAllOrders.Tilt.Model.fee_integrable",
     "PateAllOrders.Tilt.Model.field_along",
@@ -8377,6 +9191,7 @@
     "PateAllOrders.Tilt.Model.radius_int",
     "PateAllOrders.Tilt.Model.radius_nn",
     "PateAllOrders.Tilt.Model.ray_floor",
+    "PateAllOrders.Tilt.Model.ray_floorFor",
     "PateAllOrders.Tilt.Model.ray_rescale",
     "PateAllOrders.Tilt.Model.rdot_int",
     "PateAllOrders.Tilt.Model.reference_deriv",
@@ -8385,6 +9200,7 @@
     "PateAllOrders.Tilt.Model.regular_graph",
     "PateAllOrders.Tilt.Model.remainder_nn",
     "PateAllOrders.Tilt.Model.rescaled_bound",
+    "PateAllOrders.Tilt.Model.rescaled_boundFor",
     "PateAllOrders.Tilt.Model.residual_cost",
     "PateAllOrders.Tilt.Model.residual_equation",
     "PateAllOrders.Tilt.Model.residual_pair",
@@ -8400,6 +9216,7 @@
     "PateAllOrders.Tilt.Model.shape_int",
     "PateAllOrders.Tilt.Model.slope_estimate",
     "PateAllOrders.Tilt.Model.slope_strict",
+    "PateAllOrders.Tilt.Model.slope_triangle",
     "PateAllOrders.Tilt.Model.smooth_Hscore",
     "PateAllOrders.Tilt.Model.smooth_Y",
     "PateAllOrders.Tilt.Model.smooth_cut",
@@ -8441,6 +9258,7 @@
     "PateAllOrders.Tilt.Model.test_total",
     "PateAllOrders.Tilt.Model.test_zero",
     "PateAllOrders.Tilt.Model.tilted_bound",
+    "PateAllOrders.Tilt.Model.tilted_boundFor",
     "PateAllOrders.Tilt.Model.timesQ_bound",
     "PateAllOrders.Tilt.Model.timesQ_eq",
     "PateAllOrders.Tilt.Model.totalU_bound",
@@ -8629,6 +9447,7 @@
     "PateAllOrders.cap_pos",
     "PateAllOrders.centered_psd",
     "PateAllOrders.comparison_reduction",
+    "PateAllOrders.conditional_centering",
     "PateAllOrders.convex_from_curvature",
     "PateAllOrders.convex_from_ray",
     "PateAllOrders.copies_psd",
@@ -8674,6 +9493,7 @@
     "PateAllOrders.mono_transport",
     "PateAllOrders.monomial_pairing",
     "PateAllOrders.multiplier_cost",
+    "PateAllOrders.negative_powers_and_inversion",
     "PateAllOrders.nonzero_diag",
     "PateAllOrders.norm_square",
     "PateAllOrders.normalize_lc",
@@ -8682,6 +9502,7 @@
     "PateAllOrders.orbit_mono_psd",
     "PateAllOrders.orbit_row",
     "PateAllOrders.orbit_sum_nonneg",
+    "PateAllOrders.origin_curvature_formula",
     "PateAllOrders.pate_all_orders",
     "PateAllOrders.pate_from_log",
     "PateAllOrders.per_transport",
@@ -8728,11 +9549,13 @@
     "PateAllOrders.real_log_convexity",
     "PateAllOrders.real_mul_re",
     "PateAllOrders.real_weights",
+    "PateAllOrders.reciprocal_representation",
     "PateAllOrders.rectangular",
     "PateAllOrders.reflected_pair",
     "PateAllOrders.represent_log",
     "PateAllOrders.resolvent_integration",
     "PateAllOrders.resolvent_slope",
+    "PateAllOrders.resolvent_slope_triangle",
     "PateAllOrders.risingStep_pos",
     "PateAllOrders.rising_lower_rank",
     "PateAllOrders.root_of_ratios",
@@ -8752,6 +9575,7 @@
     "PateAllOrders.small_rank_convexity",
     "PateAllOrders.sphere_from_log",
     "PateAllOrders.sphere_limit_and_equality",
+    "PateAllOrders.sphere_maximum_decay",
     "PateAllOrders.stopping_test",
     "PateAllOrders.strict_pair",
     "PateAllOrders.successive_ratios",
@@ -8763,7 +9587,10 @@
     "PateAllOrders.tensor_swap",
     "PateAllOrders.threshold_eq",
     "PateAllOrders.unconditional_power_ranges",
+    "PateAllOrders.unified_curvature",
+    "PateAllOrders.unified_fixed_positive_rays",
     "PateAllOrders.variance_criterion",
+    "PateAllOrders.weighted_sphere",
     "PateAllOrders.yuan_parrilo",
     "PateAllOrders.zero_diagonal",
     "PateAllOrders.zero_entry_case"
@@ -8774,16 +9601,16 @@
       "Quot.sound",
       "propext"
     ],
-    "bytes": 646209601,
+    "bytes": 713083401,
     "decl_counts": {
       "axiom": 3,
-      "ctors": 1252,
-      "def": 13617,
+      "ctors": 1269,
+      "def": 13967,
       "opaque": 56,
       "quot": 4,
-      "recs": 1150,
-      "thm": 58250,
-      "types": 1148
+      "recs": 1163,
+      "thm": 61071,
+      "types": 1161
     },
     "exporter": {
       "name": "lean4export",
@@ -8794,10 +9621,11 @@
     },
     "lean_githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
     "lean_version": "4.35.0",
-    "lines": 12034023,
-    "seconds": 100.57,
-    "sha256": "ef968c3bc44bc5e128d784e32d88a711745c6d3e4fa849c6be6a59e203a0d206",
+    "lines": 13263397,
+    "seconds": 89.83,
+    "sha256": "2fbc471683c680c9bfc42711af22d1280b1aa4023c75320fb390a6624291297b",
     "targets": [
+      "PateAllOrders.Audit.spec_gate_conditional_centering",
       "PateAllOrders.Audit.spec_gate_curvature_coefficient",
       "PateAllOrders.Audit.spec_gate_diagonal_limits",
       "PateAllOrders.Audit.spec_gate_extreme_grams",
@@ -8815,6 +9643,8 @@
       "PateAllOrders.Audit.spec_gate_low_rank_midpoints",
       "PateAllOrders.Audit.spec_gate_monomial_pairing",
       "PateAllOrders.Audit.spec_gate_multiplier_cost",
+      "PateAllOrders.Audit.spec_gate_negative_powers_and_inversion",
+      "PateAllOrders.Audit.spec_gate_origin_curvature_formula",
       "PateAllOrders.Audit.spec_gate_pate_all_orders",
       "PateAllOrders.Audit.spec_gate_polar_integration",
       "PateAllOrders.Audit.spec_gate_quantitative_curvature",
@@ -8823,14 +9653,20 @@
       "PateAllOrders.Audit.spec_gate_ray_variance_identity",
       "PateAllOrders.Audit.spec_gate_real_comparisons",
       "PateAllOrders.Audit.spec_gate_real_log_convexity",
+      "PateAllOrders.Audit.spec_gate_reciprocal_representation",
       "PateAllOrders.Audit.spec_gate_resolvent_integration",
       "PateAllOrders.Audit.spec_gate_resolvent_slope",
+      "PateAllOrders.Audit.spec_gate_resolvent_slope_triangle",
       "PateAllOrders.Audit.spec_gate_scalar_margin",
       "PateAllOrders.Audit.spec_gate_small_rank_convexity",
       "PateAllOrders.Audit.spec_gate_sphere_limit_and_equality",
+      "PateAllOrders.Audit.spec_gate_sphere_maximum_decay",
       "PateAllOrders.Audit.spec_gate_successive_ratios",
       "PateAllOrders.Audit.spec_gate_unconditional_power_ranges",
+      "PateAllOrders.Audit.spec_gate_unified_curvature",
+      "PateAllOrders.Audit.spec_gate_unified_fixed_positive_rays",
       "PateAllOrders.Audit.spec_gate_variance_criterion",
+      "PateAllOrders.Audit.spec_gate_weighted_sphere",
       "PateAllOrders.Audit.spec_gate_yuan_parrilo",
       "PateAllOrders.Audit.spec_gate_zero_entry_case",
       "PateAllOrders.Audit.verified_bundle",
@@ -9036,19 +9872,38 @@
       "PateAllOrders.F_blocks",
       "PateAllOrders.F_one",
       "PateAllOrders.F_zero",
+      "PateAllOrders.Fock.Hdet_continuous",
+      "PateAllOrders.Fock.Hdet_eq_gram",
+      "PateAllOrders.Fock.Hdet_exponential_decay",
+      "PateAllOrders.Fock.Hdet_lower_of_indep",
+      "PateAllOrders.Fock.Hdet_pos",
+      "PateAllOrders.Fock.Hdet_upper_on_box",
+      "PateAllOrders.Fock.Hmat_posDef",
+      "PateAllOrders.Fock.Hmat_quad",
+      "PateAllOrders.Fock.Q_ray_pos",
+      "PateAllOrders.Fock.Q_ray_zero",
+      "PateAllOrders.Fock.R_ray_isGreatest",
+      "PateAllOrders.Fock.R_ray_pos",
       "PateAllOrders.Fock.U_nonneg",
+      "PateAllOrders.Fock.U_ray_ge",
+      "PateAllOrders.Fock.U_ray_pos",
       "PateAllOrders.Fock.affine_positive",
       "PateAllOrders.Fock.align_gram",
       "PateAllOrders.Fock.align_pair",
       "PateAllOrders.Fock.all_nonzero",
       "PateAllOrders.Fock.angular_limit",
+      "PateAllOrders.Fock.angular_ray_limit",
+      "PateAllOrders.Fock.area_open_pos",
       "PateAllOrders.Fock.area_pos",
       "PateAllOrders.Fock.asymptotic_slope",
       "PateAllOrders.Fock.bump_degree",
       "PateAllOrders.Fock.bump_kernel",
       "PateAllOrders.Fock.bump_mon",
       "PateAllOrders.Fock.bump_weight",
+      "PateAllOrders.Fock.circle_avg_log_norm",
+      "PateAllOrders.Fock.circle_avg_prod_ge",
       "PateAllOrders.Fock.coherent_pair",
+      "PateAllOrders.Fock.conditional_centering",
       "PateAllOrders.Fock.conjugate_shift",
       "PateAllOrders.Fock.constant_variance",
       "PateAllOrders.Fock.continuous_log",
@@ -9059,6 +9914,7 @@
       "PateAllOrders.Fock.convex_ray",
       "PateAllOrders.Fock.copy_power",
       "PateAllOrders.Fock.count_pairs",
+      "PateAllOrders.Fock.cov_log_pair",
       "PateAllOrders.Fock.curvature_assembly",
       "PateAllOrders.Fock.curvature_identity",
       "PateAllOrders.Fock.curvature_theorem",
@@ -9068,17 +9924,24 @@
       "PateAllOrders.Fock.deficit_real",
       "PateAllOrders.Fock.degree_word",
       "PateAllOrders.Fock.density_expansion",
+      "PateAllOrders.Fock.density_integral_one",
+      "PateAllOrders.Fock.detZ_integrable_of_rankDomain",
+      "PateAllOrders.Fock.detZ_poly_integrable_of_rankDomain",
+      "PateAllOrders.Fock.detZ_pos_of_rankDomain",
       "PateAllOrders.Fock.diagonal_integral",
       "PateAllOrders.Fock.diagonal_kernel",
       "PateAllOrders.Fock.diagonal_log",
       "PateAllOrders.Fock.diagonal_ray",
       "PateAllOrders.Fock.diagonal_resolvent",
       "PateAllOrders.Fock.diagonal_slope",
+      "PateAllOrders.Fock.entire_reciprocity_theorem",
+      "PateAllOrders.Fock.equal_weight_sphere_lower",
       "PateAllOrders.Fock.equality_polynomial",
       "PateAllOrders.Fock.evaluation",
       "PateAllOrders.Fock.exists_unit",
       "PateAllOrders.Fock.extend_bijective",
       "PateAllOrders.Fock.factorial_lower",
+      "PateAllOrders.Fock.finrank_ballSpace",
       "PateAllOrders.Fock.form_ae",
       "PateAllOrders.Fock.form_pos",
       "PateAllOrders.Fock.functional_gram",
@@ -9101,8 +9964,12 @@
       "PateAllOrders.Fock.herm_star",
       "PateAllOrders.Fock.herm_sub",
       "PateAllOrders.Fock.herm_sub_right",
+      "PateAllOrders.Fock.high_curvature_lower",
       "PateAllOrders.Fock.homogeneous",
       "PateAllOrders.Fock.homogeneous_bound",
+      "PateAllOrders.Fock.integrable_exp_neg_abs",
+      "PateAllOrders.Fock.integrable_prod_exp_neg_abs",
+      "PateAllOrders.Fock.integral_density_scale",
       "PateAllOrders.Fock.integral_join",
       "PateAllOrders.Fock.integrated_value",
       "PateAllOrders.Fock.interior_Y",
@@ -9132,6 +9999,9 @@
       "PateAllOrders.Fock.mass_succ",
       "PateAllOrders.Fock.mass_zero_weight",
       "PateAllOrders.Fock.matching",
+      "PateAllOrders.Fock.mellin_determinant_ennreal",
+      "PateAllOrders.Fock.mellin_determinant_eq",
+      "PateAllOrders.Fock.mellin_gamma_real",
       "PateAllOrders.Fock.mgf_mass",
       "PateAllOrders.Fock.mgf_ray",
       "PateAllOrders.Fock.midpoint",
@@ -9153,17 +10023,29 @@
       "PateAllOrders.Fock.normalized_one",
       "PateAllOrders.Fock.normalized_pos",
       "PateAllOrders.Fock.normalized_zero",
+      "PateAllOrders.Fock.not_integrable_of_not_rankDomain",
       "PateAllOrders.Fock.off_diagonal_integral",
       "PateAllOrders.Fock.origin",
+      "PateAllOrders.Fock.origin_curvature",
       "PateAllOrders.Fock.orthogonal_moment",
       "PateAllOrders.Fock.pairing_self",
       "PateAllOrders.Fock.pairing_single",
       "PateAllOrders.Fock.polar_moment",
+      "PateAllOrders.Fock.polar_ray_moment",
       "PateAllOrders.Fock.polar_separate",
+      "PateAllOrders.Fock.posDef_det_eq_ofReal",
+      "PateAllOrders.Fock.posDef_det_mono",
+      "PateAllOrders.Fock.posDef_det_rank_one_update",
+      "PateAllOrders.Fock.posDef_det_real_pos",
+      "PateAllOrders.Fock.posDef_gaussian_integral",
+      "PateAllOrders.Fock.posDef_gram_of_linIndep",
+      "PateAllOrders.Fock.posDef_vecMulVec_psd",
       "PateAllOrders.Fock.positive_integral",
+      "PateAllOrders.Fock.pow_sum_abs_mul_exp_bound",
       "PateAllOrders.Fock.power_evaluation",
       "PateAllOrders.Fock.powers",
       "PateAllOrders.Fock.product_integrable",
+      "PateAllOrders.Fock.psd_sum",
       "PateAllOrders.Fock.radial_continuous",
       "PateAllOrders.Fock.radial_cs",
       "PateAllOrders.Fock.radial_exp",
@@ -9179,8 +10061,18 @@
       "PateAllOrders.Fock.radial_upper",
       "PateAllOrders.Fock.radius_exp",
       "PateAllOrders.Fock.radius_moment",
+      "PateAllOrders.Fock.radius_rpow_moment",
+      "PateAllOrders.Fock.rankDomain_exists_margin",
+      "PateAllOrders.Fock.rankDomain_lt_one",
+      "PateAllOrders.Fock.rankDomain_ray_iff",
       "PateAllOrders.Fock.rank_one_moment",
       "PateAllOrders.Fock.ratio_growth",
+      "PateAllOrders.Fock.rayLog_div_limit",
+      "PateAllOrders.Fock.rayLog_eq_log_Q_ray",
+      "PateAllOrders.Fock.rayLog_neg_curvature",
+      "PateAllOrders.Fock.rayProd_continuous",
+      "PateAllOrders.Fock.rayProd_nonneg",
+      "PateAllOrders.Fock.rayProd_scale",
       "PateAllOrders.Fock.ray_cgf",
       "PateAllOrders.Fock.ray_coeff",
       "PateAllOrders.Fock.ray_conclusion",
@@ -9188,19 +10080,26 @@
       "PateAllOrders.Fock.ray_continuous",
       "PateAllOrders.Fock.ray_diagonal",
       "PateAllOrders.Fock.ray_gain_nonneg",
+      "PateAllOrders.Fock.ray_integrable_iff",
       "PateAllOrders.Fock.ray_interior",
       "PateAllOrders.Fock.ray_lower",
+      "PateAllOrders.Fock.ray_negative_theorem",
       "PateAllOrders.Fock.ray_pos",
       "PateAllOrders.Fock.ray_smooth",
+      "PateAllOrders.Fock.ray_sphere_max",
       "PateAllOrders.Fock.ray_variance",
       "PateAllOrders.Fock.ray_weight_eq",
       "PateAllOrders.Fock.real_power",
       "PateAllOrders.Fock.real_super",
+      "PateAllOrders.Fock.reciprocal_representation_theorem",
       "PateAllOrders.Fock.reflectAlong_inner",
       "PateAllOrders.Fock.removed_psd",
+      "PateAllOrders.Fock.representing_general_psd",
+      "PateAllOrders.Fock.representing_positive_real_moments",
       "PateAllOrders.Fock.resolved",
       "PateAllOrders.Fock.resolved_growth",
       "PateAllOrders.Fock.resolved_strict",
+      "PateAllOrders.Fock.resolved_triangle",
       "PateAllOrders.Fock.rising_lower",
       "PateAllOrders.Fock.scalar_gamma",
       "PateAllOrders.Fock.scaled_radius",
@@ -9214,8 +10113,14 @@
       "PateAllOrders.Fock.slope_bound",
       "PateAllOrders.Fock.small_rank_or_diagonal",
       "PateAllOrders.Fock.smooth_log",
+      "PateAllOrders.Fock.spanRank_eq_card_of_posDef",
+      "PateAllOrders.Fock.spanRank_eq_submatrix_rank",
+      "PateAllOrders.Fock.spanRank_pos_of_nonempty",
+      "PateAllOrders.Fock.spanRank_singleton_of_ne_zero",
       "PateAllOrders.Fock.sphere_lower",
       "PateAllOrders.Fock.sphere_max",
+      "PateAllOrders.Fock.sphere_maximum_decay_theorem",
+      "PateAllOrders.Fock.sphere_minimum_no_atom",
       "PateAllOrders.Fock.sphere_of_eq_powers",
       "PateAllOrders.Fock.sphere_of_power",
       "PateAllOrders.Fock.sphere_pos",
@@ -9229,6 +10134,11 @@
       "PateAllOrders.Fock.sum_pairs",
       "PateAllOrders.Fock.sym_norm",
       "PateAllOrders.Fock.sym_pair",
+      "PateAllOrders.Fock.tStar_eq_one_of_posDef",
+      "PateAllOrders.Fock.tStar_pos",
+      "PateAllOrders.Fock.unified_curvature_theorem",
+      "PateAllOrders.Fock.unified_ray_lower",
+      "PateAllOrders.Fock.unified_ray_theorem",
       "PateAllOrders.Fock.unit_law",
       "PateAllOrders.Fock.unit_radius",
       "PateAllOrders.Fock.unit_step",
@@ -9239,9 +10149,13 @@
       "PateAllOrders.Fock.values_bdd",
       "PateAllOrders.Fock.vanishing",
       "PateAllOrders.Fock.variance_convex",
+      "PateAllOrders.Fock.volumeIoiPow_integral",
       "PateAllOrders.Fock.weighted_integrable",
       "PateAllOrders.Fock.weighted_integral",
       "PateAllOrders.Fock.weighted_off",
+      "PateAllOrders.Fock.weighted_sphere_corollary",
+      "PateAllOrders.Fock.weighted_sphere_lower",
+      "PateAllOrders.Fock.weighted_sphere_upper",
       "PateAllOrders.Fock.weighted_step",
       "PateAllOrders.Fock.wick_gram",
       "PateAllOrders.Fock.wick_permanent",
@@ -9261,6 +10175,14 @@
       "PateAllOrders.Forms.symmetry",
       "PateAllOrders.Forms.variance_test",
       "PateAllOrders.Forms.weak_cost",
+      "PateAllOrders.GammaAsymp.gamma_ratio_log_bound",
+      "PateAllOrders.GammaAsymp.log_Gamma_mono",
+      "PateAllOrders.GammaAsymp.log_Gamma_stirling_bounds",
+      "PateAllOrders.GammaAsymp.log_stirlingSeq_bounds",
+      "PateAllOrders.GammaAsymp.tendsto_log_Gamma_linear",
+      "PateAllOrders.GammaAsymp.tendsto_log_Gamma_prefactor",
+      "PateAllOrders.GammaAsymp.xlogx_sub_mono",
+      "PateAllOrders.GammaAsymp.xlogx_sub_step",
       "PateAllOrders.GammaBlocks.convex_block",
       "PateAllOrders.GammaBlocks.convex_offset",
       "PateAllOrders.GammaBlocks.first_deriv",
@@ -9328,6 +10250,10 @@
       "PateAllOrders.Radial.beta_recurrence",
       "PateAllOrders.Radial.beta_shape",
       "PateAllOrders.Radial.beta_smooth",
+      "PateAllOrders.Radial.bonusFor_eq_add",
+      "PateAllOrders.Radial.bonusFor_meas",
+      "PateAllOrders.Radial.bonusHigh_pos",
+      "PateAllOrders.Radial.bonusUnif_pos",
       "PateAllOrders.Radial.bonus_meas",
       "PateAllOrders.Radial.bonus_pos",
       "PateAllOrders.Radial.bval_cont",
@@ -9373,7 +10299,11 @@
       "PateAllOrders.Radial.flux_zero",
       "PateAllOrders.Radial.gamma_gap",
       "PateAllOrders.Radial.gap_integral",
+      "PateAllOrders.Radial.highCoeff_eq",
+      "PateAllOrders.Radial.highCoeff_ge_kappaUnif",
+      "PateAllOrders.Radial.highCoeff_pos",
       "PateAllOrders.Radial.hinge_deriv",
+      "PateAllOrders.Radial.kappaUnif_pos",
       "PateAllOrders.Radial.kappa_pos",
       "PateAllOrders.Radial.kernel_bound",
       "PateAllOrders.Radial.kernel_deriv",
@@ -9389,6 +10319,8 @@
       "PateAllOrders.Radial.log_gap",
       "PateAllOrders.Radial.log_weight_norm",
       "PateAllOrders.Radial.loss_bound",
+      "PateAllOrders.Radial.margin_high",
+      "PateAllOrders.Radial.margin_low",
       "PateAllOrders.Radial.minorant_deriv",
       "PateAllOrders.Radial.mult_bounds",
       "PateAllOrders.Radial.mult_deriv",
@@ -9417,9 +10349,11 @@
       "PateAllOrders.Radial.rate_deriv",
       "PateAllOrders.Radial.rate_loss",
       "PateAllOrders.Radial.ratio_pos",
+      "PateAllOrders.Radial.raw_margin_ge",
       "PateAllOrders.Radial.resolvent_subtract",
       "PateAllOrders.Radial.rho_lt",
       "PateAllOrders.Radial.rho_pos",
+      "PateAllOrders.Radial.rho_sq_div_three_ge",
       "PateAllOrders.Radial.root_mass",
       "PateAllOrders.Radial.scale_floor",
       "PateAllOrders.Radial.shapePrimitive_cont",
@@ -9444,6 +10378,7 @@
       "PateAllOrders.Radial.square_energy",
       "PateAllOrders.Radial.square_source",
       "PateAllOrders.Radial.strict_margin",
+      "PateAllOrders.Radial.strict_unified_margin",
       "PateAllOrders.Radial.tau_pos",
       "PateAllOrders.Radial.transK_meas",
       "PateAllOrders.Radial.unit_ae",
@@ -9535,6 +10470,8 @@
       "PateAllOrders.Resolvent.forward",
       "PateAllOrders.Resolvent.green_bound",
       "PateAllOrders.Resolvent.green_ratio",
+      "PateAllOrders.Resolvent.green_slice_int",
+      "PateAllOrders.Resolvent.green_slice_lower",
       "PateAllOrders.Resolvent.h_bound",
       "PateAllOrders.Resolvent.harmonic",
       "PateAllOrders.Resolvent.integrated_equation",
@@ -9566,18 +10503,28 @@
       "PateAllOrders.Resolvent.trace_bound",
       "PateAllOrders.Resolvent.trace_ineq",
       "PateAllOrders.Resolvent.trace_uniform",
+      "PateAllOrders.Resolvent.triangle_slope_factor",
       "PateAllOrders.Secant.linear_lower",
       "PateAllOrders.Secant.linear_strict",
       "PateAllOrders.Secant.monotone_step",
       "PateAllOrders.Secant.strict_of_midpoint",
       "PateAllOrders.Secant.strict_step",
       "PateAllOrders.Secant.upper",
+      "PateAllOrders.SpecGate.lock_conditional_centering",
       "PateAllOrders.SpecGate.lock_fixed_positive_rays",
+      "PateAllOrders.SpecGate.lock_negative_powers_and_inversion",
+      "PateAllOrders.SpecGate.lock_origin_curvature_formula",
       "PateAllOrders.SpecGate.lock_pate_all_orders",
       "PateAllOrders.SpecGate.lock_quantitative_curvature",
       "PateAllOrders.SpecGate.lock_real_comparisons",
       "PateAllOrders.SpecGate.lock_real_log_convexity",
+      "PateAllOrders.SpecGate.lock_reciprocal_representation",
       "PateAllOrders.SpecGate.lock_resolvent_slope",
+      "PateAllOrders.SpecGate.lock_resolvent_slope_triangle",
+      "PateAllOrders.SpecGate.lock_sphere_maximum_decay",
+      "PateAllOrders.SpecGate.lock_unified_curvature",
+      "PateAllOrders.SpecGate.lock_unified_fixed_positive_rays",
+      "PateAllOrders.SpecGate.lock_weighted_sphere",
       "PateAllOrders.SpecGate.lock_yuan_parrilo",
       "PateAllOrders.Stoch.BoundedTest.nonneg",
       "PateAllOrders.Stoch.average_bound",
@@ -9664,6 +10611,7 @@
       "PateAllOrders.Tilt.Model.bdd_int",
       "PateAllOrders.Tilt.Model.beta_integrable",
       "PateAllOrders.Tilt.Model.beta_stein",
+      "PateAllOrders.Tilt.Model.bonusFor_int",
       "PateAllOrders.Tilt.Model.bonus_int",
       "PateAllOrders.Tilt.Model.bounded_dominance",
       "PateAllOrders.Tilt.Model.bump_cross",
@@ -9745,6 +10693,7 @@
       "PateAllOrders.Tilt.Model.difference_log",
       "PateAllOrders.Tilt.Model.difference_ode",
       "PateAllOrders.Tilt.Model.difference_slope",
+      "PateAllOrders.Tilt.Model.difference_triangle",
       "PateAllOrders.Tilt.Model.directional_equation",
       "PateAllOrders.Tilt.Model.div_re",
       "PateAllOrders.Tilt.Model.divergence",
@@ -9766,8 +10715,11 @@
       "PateAllOrders.Tilt.Model.expand_bonus",
       "PateAllOrders.Tilt.Model.expectation_beta",
       "PateAllOrders.Tilt.Model.factor_bonus",
+      "PateAllOrders.Tilt.Model.factor_bonusFor",
       "PateAllOrders.Tilt.Model.factor_contribution",
+      "PateAllOrders.Tilt.Model.factor_contributionFor",
       "PateAllOrders.Tilt.Model.factor_gain",
+      "PateAllOrders.Tilt.Model.factor_gainFor",
       "PateAllOrders.Tilt.Model.fee_identity",
       "PateAllOrders.Tilt.Model.fee_integrable",
       "PateAllOrders.Tilt.Model.field_along",
@@ -9868,6 +10820,7 @@
       "PateAllOrders.Tilt.Model.radius_int",
       "PateAllOrders.Tilt.Model.radius_nn",
       "PateAllOrders.Tilt.Model.ray_floor",
+      "PateAllOrders.Tilt.Model.ray_floorFor",
       "PateAllOrders.Tilt.Model.ray_rescale",
       "PateAllOrders.Tilt.Model.rdot_int",
       "PateAllOrders.Tilt.Model.reference_deriv",
@@ -9876,6 +10829,7 @@
       "PateAllOrders.Tilt.Model.regular_graph",
       "PateAllOrders.Tilt.Model.remainder_nn",
       "PateAllOrders.Tilt.Model.rescaled_bound",
+      "PateAllOrders.Tilt.Model.rescaled_boundFor",
       "PateAllOrders.Tilt.Model.residual_cost",
       "PateAllOrders.Tilt.Model.residual_equation",
       "PateAllOrders.Tilt.Model.residual_pair",
@@ -9891,6 +10845,7 @@
       "PateAllOrders.Tilt.Model.shape_int",
       "PateAllOrders.Tilt.Model.slope_estimate",
       "PateAllOrders.Tilt.Model.slope_strict",
+      "PateAllOrders.Tilt.Model.slope_triangle",
       "PateAllOrders.Tilt.Model.smooth_Hscore",
       "PateAllOrders.Tilt.Model.smooth_Y",
       "PateAllOrders.Tilt.Model.smooth_cut",
@@ -9932,6 +10887,7 @@
       "PateAllOrders.Tilt.Model.test_total",
       "PateAllOrders.Tilt.Model.test_zero",
       "PateAllOrders.Tilt.Model.tilted_bound",
+      "PateAllOrders.Tilt.Model.tilted_boundFor",
       "PateAllOrders.Tilt.Model.timesQ_bound",
       "PateAllOrders.Tilt.Model.timesQ_eq",
       "PateAllOrders.Tilt.Model.totalU_bound",
@@ -10120,6 +11076,7 @@
       "PateAllOrders.cap_pos",
       "PateAllOrders.centered_psd",
       "PateAllOrders.comparison_reduction",
+      "PateAllOrders.conditional_centering",
       "PateAllOrders.convex_from_curvature",
       "PateAllOrders.convex_from_ray",
       "PateAllOrders.copies_psd",
@@ -10165,6 +11122,7 @@
       "PateAllOrders.mono_transport",
       "PateAllOrders.monomial_pairing",
       "PateAllOrders.multiplier_cost",
+      "PateAllOrders.negative_powers_and_inversion",
       "PateAllOrders.nonzero_diag",
       "PateAllOrders.norm_square",
       "PateAllOrders.normalize_lc",
@@ -10173,6 +11131,7 @@
       "PateAllOrders.orbit_mono_psd",
       "PateAllOrders.orbit_row",
       "PateAllOrders.orbit_sum_nonneg",
+      "PateAllOrders.origin_curvature_formula",
       "PateAllOrders.pate_all_orders",
       "PateAllOrders.pate_from_log",
       "PateAllOrders.per_transport",
@@ -10219,11 +11178,13 @@
       "PateAllOrders.real_log_convexity",
       "PateAllOrders.real_mul_re",
       "PateAllOrders.real_weights",
+      "PateAllOrders.reciprocal_representation",
       "PateAllOrders.rectangular",
       "PateAllOrders.reflected_pair",
       "PateAllOrders.represent_log",
       "PateAllOrders.resolvent_integration",
       "PateAllOrders.resolvent_slope",
+      "PateAllOrders.resolvent_slope_triangle",
       "PateAllOrders.risingStep_pos",
       "PateAllOrders.rising_lower_rank",
       "PateAllOrders.root_of_ratios",
@@ -10243,6 +11204,7 @@
       "PateAllOrders.small_rank_convexity",
       "PateAllOrders.sphere_from_log",
       "PateAllOrders.sphere_limit_and_equality",
+      "PateAllOrders.sphere_maximum_decay",
       "PateAllOrders.stopping_test",
       "PateAllOrders.strict_pair",
       "PateAllOrders.successive_ratios",
@@ -10254,39 +11216,47 @@
       "PateAllOrders.tensor_swap",
       "PateAllOrders.threshold_eq",
       "PateAllOrders.unconditional_power_ranges",
+      "PateAllOrders.unified_curvature",
+      "PateAllOrders.unified_fixed_positive_rays",
       "PateAllOrders.variance_criterion",
+      "PateAllOrders.weighted_sphere",
       "PateAllOrders.yuan_parrilo",
       "PateAllOrders.zero_diagonal",
       "PateAllOrders.zero_entry_case"
     ],
-    "total_exported_decls": 75480
+    "total_exported_decls": 78694
   },
-  "file_count": 210,
+  "file_count": 220,
   "forbidden_constructs": 0,
   "leanchecker-paranoid_from_export": {
     "exit_code": 0,
     "output": "Lean default kernel accepts the solution",
-    "seconds": 320.28
+    "seconds": 249.3
+  },
+  "leanchecker_fresh": {
+    "exit_code": 0,
+    "output": "",
+    "seconds": 2360.52
   },
   "leanchecker_from_export": {
     "exit_code": 0,
     "output": "Lean default kernel accepts the solution",
-    "seconds": 248.71
+    "seconds": 209.06
   },
   "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
   "nanoda_bin": {
-    "declarations": 75480,
+    "declarations": 78694,
     "errors": 0,
     "exit_code": 0,
-    "output": "axiom propext {a b : Prop} : Iff a b \u2192 Eq a b\n\naxiom Quot.sound.{u} {\u03b1 : Sort u} {r : \u03b1 \u2192 \u03b1 \u2192 Prop} {a b : \u03b1} : r a b \u2192 Eq (Quot.mk r a) (Quot.mk r b)\n\naxiom Classical.choice.{u} {\u03b1 : Sort u} : Nonempty \u03b1 \u2192 \u03b1\n\nChecked 75480 declarations with no errors",
-    "seconds": 45.26,
+    "output": "axiom propext {a b : Prop} : Iff a b \u2192 Eq a b\n\naxiom Quot.sound.{u} {\u03b1 : Sort u} {r : \u03b1 \u2192 \u03b1 \u2192 Prop} {a b : \u03b1} : r a b \u2192 Eq (Quot.mk r a) (Quot.mk r b)\n\naxiom Classical.choice.{u} {\u03b1 : Sort u} : Nonempty \u03b1 \u2192 \u03b1\n\nChecked 78694 declarations with no errors",
+    "seconds": 36.92,
     "threads": 8
   },
-  "native_rfl_source_gates": 35,
+  "native_rfl_source_gates": 44,
   "per_file_lines": {
     "PateAllOrders.lean": 5,
     "PateAllOrders/Arrow.lean": 172,
-    "PateAllOrders/Audit.lean": 2120,
+    "PateAllOrders/Audit.lean": 2560,
     "PateAllOrders/BetaCalculus.lean": 95,
     "PateAllOrders/BetaFlux.lean": 87,
     "PateAllOrders/BetaMajorant.lean": 87,
@@ -10336,6 +11306,7 @@
     "PateAllOrders/FormCommutator.lean": 75,
     "PateAllOrders/FormGraph.lean": 115,
     "PateAllOrders/FormVariance.lean": 59,
+    "PateAllOrders/GammaAsymptotics.lean": 440,
     "PateAllOrders/GammaBlocks.lean": 154,
     "PateAllOrders/GammaConvergence.lean": 52,
     "PateAllOrders/GammaFlux.lean": 121,
@@ -10368,7 +11339,7 @@
     "PateAllOrders/LogMultiplier.lean": 86,
     "PateAllOrders/LogVariance.lean": 182,
     "PateAllOrders/LowOrders.lean": 97,
-    "PateAllOrders/Main.lean": 389,
+    "PateAllOrders/Main.lean": 573,
     "PateAllOrders/MarkedWick.lean": 148,
     "PateAllOrders/MatrixBounds.lean": 69,
     "PateAllOrders/MatrixExpectation.lean": 84,
@@ -10384,17 +11355,22 @@
     "PateAllOrders/MixedLaws.lean": 157,
     "PateAllOrders/MixedMoments.lean": 131,
     "PateAllOrders/MomentLimit.lean": 137,
+    "PateAllOrders/MomentRepresentations.lean": 2140,
     "PateAllOrders/MomentSlope.lean": 71,
     "PateAllOrders/Moments.lean": 94,
     "PateAllOrders/Multiplier.lean": 142,
     "PateAllOrders/MultiplierBounds.lean": 75,
     "PateAllOrders/MultiplierPrice.lean": 73,
+    "PateAllOrders/NegativeConvexity.lean": 2230,
+    "PateAllOrders/NegativeDomain.lean": 1298,
+    "PateAllOrders/NegativeDual.lean": 2744,
     "PateAllOrders/NumberOperator.lean": 174,
     "PateAllOrders/OmitFactor.lean": 75,
     "PateAllOrders/PermanentIdentities.lean": 213,
     "PateAllOrders/PointEnergy.lean": 68,
     "PateAllOrders/PointPrice.lean": 62,
     "PateAllOrders/Polar.lean": 115,
+    "PateAllOrders/PosDefDet.lean": 424,
     "PateAllOrders/PriceComparison.lean": 70,
     "PateAllOrders/PriceIntegral.lean": 66,
     "PateAllOrders/ProjectedWeights.lean": 136,
@@ -10437,6 +11413,7 @@
     "PateAllOrders/Resolvent.lean": 164,
     "PateAllOrders/ResolventEstimate.lean": 75,
     "PateAllOrders/ResolventGrowth.lean": 60,
+    "PateAllOrders/ResolventTriangle.lean": 270,
     "PateAllOrders/ScalarEquation.lean": 68,
     "PateAllOrders/ScalarModel.lean": 62,
     "PateAllOrders/ScoreSquare.lean": 97,
@@ -10449,7 +11426,7 @@
     "PateAllOrders/SmoothCap.lean": 78,
     "PateAllOrders/SmoothRamp.lean": 76,
     "PateAllOrders/SoftLog.lean": 62,
-    "PateAllOrders/SpecGates.lean": 732,
+    "PateAllOrders/SpecGates.lean": 1299,
     "PateAllOrders/SpectralLog.lean": 79,
     "PateAllOrders/SpectralSupport.lean": 93,
     "PateAllOrders/Sphere.lean": 153,
@@ -10487,18 +11464,21 @@
     "PateAllOrders/TraceForm.lean": 147,
     "PateAllOrders/TwoCopies.lean": 140,
     "PateAllOrders/TwoSites.lean": 173,
+    "PateAllOrders/UnifiedCurvature.lean": 223,
+    "PateAllOrders/UnifiedMargin.lean": 262,
     "PateAllOrders/VarianceTest.lean": 100,
     "PateAllOrders/WaveAdjoint.lean": 77,
     "PateAllOrders/WeakCost.lean": 53,
     "PateAllOrders/WeakGradient.lean": 63,
     "PateAllOrders/WeakPrimitive.lean": 58,
     "PateAllOrders/WeakRadial.lean": 57,
+    "PateAllOrders/WeightedSphere.lean": 1155,
     "PateAllOrders/Wick.lean": 225
   },
   "source_sha256": {
     "PateAllOrders.lean": "5359d561b6347a2e45898c86732f597fef9fdb080fb7e403f728c4563f9d5dcc",
     "PateAllOrders/Arrow.lean": "b837705c44f53176caff8459dd707c27045686d87b38588470c9f225184cf3d8",
-    "PateAllOrders/Audit.lean": "cfed624d0204788e2ef67e479e2a70b106ded14ed02836d82569c145867eef5a",
+    "PateAllOrders/Audit.lean": "e6547022c26f32e27e5a36dc4efce5123659eb528860d7fde34d3e0cfc8c434f",
     "PateAllOrders/BetaCalculus.lean": "4f959ed3ebfc082e4a1e7abfac1b7680e4b429c53a0a90ec4f0255cd7c50634b",
     "PateAllOrders/BetaFlux.lean": "fe2bc7ee882b5229628e0a492ded24720e63c1aa29d59017bcc92505fce84314",
     "PateAllOrders/BetaMajorant.lean": "353b370df27a063cab5ceeab94dbfedc0eac2868ec00c0efffd32fd3ed27a0ed",
@@ -10548,6 +11528,7 @@
     "PateAllOrders/FormCommutator.lean": "4dcf43b32d07d5a2e6cd647a0294882eeb1f4feafab6f8bc55fd3c6e747969e4",
     "PateAllOrders/FormGraph.lean": "436bdeecc62f07f7f1253615717c3787b6574508840bbdb2666d80914bfc440a",
     "PateAllOrders/FormVariance.lean": "e6163ad2ec3a46b40ef5401420f58c8e4262bc6c39b4f061cce693cbd8e889fb",
+    "PateAllOrders/GammaAsymptotics.lean": "4b3f0cfa1d52f7cd4e9676b00b02ccf9f2f879abb0bc651eadb4d8d10293ca39",
     "PateAllOrders/GammaBlocks.lean": "00656df2e78be05198e84b24bbe10b89ce3e89197122b1604074aa9e5a40bb2e",
     "PateAllOrders/GammaConvergence.lean": "f073fdc5252bdb5695d00d496a8f0a77435902cd79da362881cf318ff2153436",
     "PateAllOrders/GammaFlux.lean": "45568cba50814c555f251b82e03bf239663fb643a0d46404bbef0797337c76c0",
@@ -10580,7 +11561,7 @@
     "PateAllOrders/LogMultiplier.lean": "b82c98e4c9c3d5e8c944b79f5d6e6f8052bb1d318b40876a6498a350d687636f",
     "PateAllOrders/LogVariance.lean": "aba7f32c17a01bb5bdeb4339edade1a22f6765fbcdebdcaa9c76d4ab8638edd1",
     "PateAllOrders/LowOrders.lean": "45a47584874ef0a3d2e1a0fa1c16a48bd5c2b1d9a896db631831474185b22005",
-    "PateAllOrders/Main.lean": "d093c737a90a85c1f84471b41d47be894736673c7f7f1476b1616437012a3fba",
+    "PateAllOrders/Main.lean": "79a9bf36422df513088a3d4956298a6d45ca91b48b508bf5c8ccc5fd1ef5e448",
     "PateAllOrders/MarkedWick.lean": "87c01ab1acac39405a0674fa8a42570aacfdcb6caaa9ae628dbde3b1801d0c79",
     "PateAllOrders/MatrixBounds.lean": "e52481b4a7a01e38e6b28fb553507e4ce9ae18828fd94649b81311307239cce7",
     "PateAllOrders/MatrixExpectation.lean": "81ae78b573b37167fbb6aaa34eb970cb5ed7cd38d3cf02976b3b8eedba82a666",
@@ -10596,17 +11577,22 @@
     "PateAllOrders/MixedLaws.lean": "96d7eb2fb1774c42b5fbe2e0b8d4013a4da63dfd2b712e699e6a1d277f98288e",
     "PateAllOrders/MixedMoments.lean": "6e4edfc7c7cbf2092c7621acdafd8557c13d0ffac6bf6e14a6dbfacbaa0531e8",
     "PateAllOrders/MomentLimit.lean": "8ae6919d1493586a193c152cc1150f80e6fc01d739b45e2cdf9977669f5fdf2b",
+    "PateAllOrders/MomentRepresentations.lean": "ec3d7ad0c4a714684fcbd6bd89d181e9398d893985169ea112de794ef2fc2363",
     "PateAllOrders/MomentSlope.lean": "ceab0c247d774418376a82368bf39535c02b6dbe12f3b099489b840e88796618",
     "PateAllOrders/Moments.lean": "a8e2b39da0297637e5dd02904a98c51d2101a8e059aa8128a84a3818b2e8a55d",
     "PateAllOrders/Multiplier.lean": "177f33bd8f66c412174556ecf9e1aaa40b605c8a75c67646a828293299d375fb",
     "PateAllOrders/MultiplierBounds.lean": "5e21aa8fe3d7075549499f6c118dafb8a4119876689c26d3bc0ae40399ecdb07",
     "PateAllOrders/MultiplierPrice.lean": "40b5f7e1c8ccb3acec28661099005cfa6fbd674fc2f5b01e4fe77e9c0bd67cb4",
+    "PateAllOrders/NegativeConvexity.lean": "9536d04af92000110ee2a613112aa9370361e0b8a938909615eefa20ce7c81a7",
+    "PateAllOrders/NegativeDomain.lean": "4f7f99ca239ade72e74a05defd5736c362db1220f22c0fb56ad7cec485aec63f",
+    "PateAllOrders/NegativeDual.lean": "b09b7eca77c98ce4a01ab1edd0b91da1a9843d4c1b8e19a73ea9c2ceb1a05cca",
     "PateAllOrders/NumberOperator.lean": "aa1081f5dc11b118a787b9cb2cc78d6ff3f0070c2ce846d1d42275a8b0416440",
     "PateAllOrders/OmitFactor.lean": "3115018a52243d6c7cb71ed9f0cd761e150ea090067af2469da216d69d078ce1",
     "PateAllOrders/PermanentIdentities.lean": "ed5cfbcbc386851b7deda518d6e454bde3708dfbebc94184865e4fc9f7a6b809",
     "PateAllOrders/PointEnergy.lean": "318b4edba86bf8046a25eec639758d9fdb74832b20343cd36211551c321a3068",
     "PateAllOrders/PointPrice.lean": "ef5b9030f6975a06bb5c18553f183bb3a52f1962c8fbf2d7ab1c020b7b6194d0",
     "PateAllOrders/Polar.lean": "bbeb6ca60f71feae80d07853a63a3bc7dd47903d7fb0df9560ee98ba8cd80dfe",
+    "PateAllOrders/PosDefDet.lean": "1abad40cd0524f5d0a8cac90cef47d8a47b8c230a4406b7b5ecc6dc957ce212f",
     "PateAllOrders/PriceComparison.lean": "a7fd6205db4930c08262443383dee5612e928992a2a5517a912f2217b9d0b58c",
     "PateAllOrders/PriceIntegral.lean": "9983731608a1bceb353851d6349719fdcdc7fff83ca256715a83aef95d506da7",
     "PateAllOrders/ProjectedWeights.lean": "5c264d6939f137266196306288233b78dded21ba4b59416c12050b0bdf8b232f",
@@ -10649,6 +11635,7 @@
     "PateAllOrders/Resolvent.lean": "a01989958d0aa2edf22aa0d36eec310b5138a06cdf2b69c7b1bcad33c6e6087b",
     "PateAllOrders/ResolventEstimate.lean": "c9595eb8c5ba0b4231e177a85ca4f2cacd072069905a130c7e2a50b1b5314866",
     "PateAllOrders/ResolventGrowth.lean": "e2c27ee332bb101668cd8f199c1ffa56f5c2eead205cc9305d790ba6172b1cfa",
+    "PateAllOrders/ResolventTriangle.lean": "e4d4e125f719ab430c51188129deab8447d8b2227f74db21320ce81285c09c6a",
     "PateAllOrders/ScalarEquation.lean": "79ec4641c9577c764e48826a29f917e3f4c3cd78fb8222feb41a852caf40d880",
     "PateAllOrders/ScalarModel.lean": "d4dfeca699b8c0144ac0e22a3de4f014fc227e97fc01bac927405891acb80606",
     "PateAllOrders/ScoreSquare.lean": "ab91c84da8fa67a39ce7d3c1d68fa621a654623c77001625fcfb350b72dac722",
@@ -10661,7 +11648,7 @@
     "PateAllOrders/SmoothCap.lean": "20f5d729a150bbe5cf18ed5a5ec9b9d6b1fbfdf6858f8fb5818a7eeb686fcb29",
     "PateAllOrders/SmoothRamp.lean": "6b31bfff1d683c4ddca8a27b0937e2e5c7518affaa657e471816790943189d2c",
     "PateAllOrders/SoftLog.lean": "77dc2960d0be7defeab58dcb7e9ec1add0e1f77f62f0539ca05bc1bee15d8f09",
-    "PateAllOrders/SpecGates.lean": "92e051893e9fda5a53abc1f4a905b9131bfeb457bc792c08bcf3f6a0d4c811c5",
+    "PateAllOrders/SpecGates.lean": "e151d5c71073fb9768ffe8d7ea1858a1d2fe93337e7ffe92374d75e23b30a938",
     "PateAllOrders/SpectralLog.lean": "f51c5c4ba84cbe25a7d2dd42ca41f152c80c7cd334c82e78b4fa5319a4b28dc4",
     "PateAllOrders/SpectralSupport.lean": "07401fb00f05483f89d62dd9e0a3f3e66b733a9fcae17ce17a129e930e46bb7f",
     "PateAllOrders/Sphere.lean": "c108b8c57e32cd5efc3e06fc848bddd61c022f66b12283dac3f0cad07d556d45",
@@ -10699,16 +11686,19 @@
     "PateAllOrders/TraceForm.lean": "2dfee56d928fe4d941882c491f8e360a12132243072350eed86c627d8754ef2d",
     "PateAllOrders/TwoCopies.lean": "6c4d17d7139e01caff43d36fa45480833ef96edc06614f2915d4b49c34e3c7de",
     "PateAllOrders/TwoSites.lean": "c09e874b8fde86408ccf507a2768e2908af937e89759f14ab03852be55177cae",
+    "PateAllOrders/UnifiedCurvature.lean": "adf76450822aee16a189a99ea7d41317611ffe4079c5192cba72f2446ccd9df3",
+    "PateAllOrders/UnifiedMargin.lean": "1e2c446d82224144f3a1e4de26718c1ca9bc232a4285516e70d6e2158fa6c730",
     "PateAllOrders/VarianceTest.lean": "c8e131cb014ae432a625207a92f5994dd9d2d29baa12e99a5512229481580e0f",
     "PateAllOrders/WaveAdjoint.lean": "74106820cf7c968d4d02f7c525c66aa5aca5cd04798247dacb7a554fe6759e7b",
     "PateAllOrders/WeakCost.lean": "8d723ca7b6644cb8725a6135a13a09907d55492c45ef0099b585bb64f7874949",
     "PateAllOrders/WeakGradient.lean": "d6ff52eb5f6e212de3669ab633cf01b1a1b61e9a8d9b25413b551dcaa888b380",
     "PateAllOrders/WeakPrimitive.lean": "be3e3eae0bf569295a9702a5be9e808c1ebca0c3a54750f92c4074eab02d1c6e",
     "PateAllOrders/WeakRadial.lean": "c8c2cdf78ed4af8e09a06bb9fcc4b51a476c59b9fc9fcbef60b26f68c9695cdf",
+    "PateAllOrders/WeightedSphere.lean": "165d448b33cefbc2907f08f21294f7d1573c3259593e36f32572eb826cadb77b",
     "PateAllOrders/Wick.lean": "2e3236b289518e51e6786fb7835e24697ffc898fbea1313cc51c2d864dfbcfc8"
   },
-  "static_targets": 1460,
-  "theorem_declarations": 1460,
-  "total_lines": 23626,
+  "static_targets": 1598,
+  "theorem_declarations": 1598,
+  "total_lines": 36003,
   "unproved_paper_statements": []
 }
